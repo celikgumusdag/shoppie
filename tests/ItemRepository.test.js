@@ -23,6 +23,14 @@ function createFakeDb() {
       }
     },
     exec(sql) {
+      if (sql.includes('SELECT id, name, picture, done FROM items WHERE done = 0')) {
+        return [{
+          values: rows
+            .filter(r => !r.done)
+            .sort((a, b) => b.id - a.id)
+            .map(r => [r.id, r.name, r.picture, r.done])
+        }];
+      }
       if (sql.includes('SELECT name FROM items WHERE done = 0')) {
         return [{ values: rows.filter(r => !r.done).map(r => [r.name]) }];
       }
@@ -53,5 +61,6 @@ assert.ok(items[0] instanceof ShoppingItem);
 
 await repo.toggleDone(items[0].id);
 assert.deepEqual(repo.listUnboughtNames(), ['Milk']);
+assert.deepEqual(repo.listUnboughtItems().map(item => item.name), ['Milk']);
 assert.equal(savedSnapshots.length, 3);
 console.log('ItemRepository tests passed.');

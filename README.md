@@ -39,8 +39,16 @@ without an account or a server-side application.
   the selected language; item names you enter are kept as written. The choice
   is remembered in browser storage.
 - Follow the device's light or dark appearance preference.
-- Share unbought items using the device's native share dialog, or copy them to
-  the clipboard when native sharing is unavailable.
+- Share a Shoppie page link containing the unbought items at the time of
+  sharing, including compressed thumbnails of item pictures. The shared page
+  uses the same shopping-list layout and swipe-right bought/unbought interaction.
+  Status is saved only in the recipient's browser; later changes to the sender's
+  list are not synced to that snapshot.
+- Use the home icon on a shared page to return to the recipient's own list.
+- Send the link through the device's native share dialog, or copy it to the
+  clipboard when native sharing is unavailable.
+- Share links require a hosted Shoppie address that your contact can reach;
+  `localhost` development links are not shareable with other devices.
 
 Picture search follows the selected language too. It starts with the matching
 Wikipedia language:
@@ -69,9 +77,12 @@ available, so results can include images shared across languages.
 
 The shopping list is stored in the browser on the current device; there is no
 Shoppie account or application server. Selecting a picture-search suggestion
-sends the item name to external picture search services. Sharing sends the
-unbought item names to the native share target or clipboard only after you
-choose to share.
+sends the item name to external picture search services. A shared snapshot
+stores unbought item names and compressed picture thumbnails in the link's URL
+fragment, not on a Shoppie server; anyone with the link can view that snapshot.
+Links have a size limit, so sharing may require fewer items or pictures. Bought
+status changed on the shared page is stored locally on the recipient's device
+and is not sent back to the sender.
 
 The app's SQLite statements are fixed strings. Item names, image data, and IDs
 are passed as bound values rather than interpolated into SQL.
@@ -107,13 +118,18 @@ shoppie/
 │   ├── media/
 │   │   ├── ImageProcessor.js      # Local image loading and compression
 │   │   └── PictureSuggestService.js # External picture search
+│   ├── share/
+│   │   ├── SharedListLink.js      # Snapshot link encoding and validation
+│   │   └── SharedListProgress.js # Recipient-local bought status
 │   ├── styles/
 │   │   └── app.css                # Layout, themes, and component styling
 │   └── ui/
 │       ├── GestureController.js   # Swipe, hold, and keyboard interactions
 │       └── ListRenderer.js        # Shopping list and count rendering
 └── tests/
-    └── ItemRepository.test.js     # Repository tests
+    ├── ItemRepository.test.js     # Repository tests
+    ├── SharedListLink.test.js     # Snapshot link tests
+    └── SharedListProgress.test.js # Recipient-local status tests
 ```
 
 The app is organized into small ES modules with class-based responsibilities:
@@ -138,10 +154,12 @@ Then open <http://localhost:8080>.
 
 ## Run tests
 
-The repository test uses a lightweight fake database and can be run with Node:
+The tests use lightweight fakes for SQLite and browser storage. Run them with Node:
 
 ```sh
 node tests/ItemRepository.test.js
+node tests/SharedListLink.test.js
+node tests/SharedListProgress.test.js
 ```
 
 ## Deploy to GitHub Pages

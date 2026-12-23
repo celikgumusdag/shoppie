@@ -5,8 +5,15 @@ export class ImageProcessor {
     this.mimeType = mimeType;
   }
 
-  shrinkImageElement(img) {
-    const scale = Math.min(1, this.maxDimension / Math.max(img.naturalWidth, img.naturalHeight));
+  shrinkImageElement(
+    img,
+    {
+      maxDimension = this.maxDimension,
+      quality = this.quality,
+      mimeType = this.mimeType
+    } = {}
+  ) {
+    const scale = Math.min(1, maxDimension / Math.max(img.naturalWidth, img.naturalHeight));
     const canvas = document.createElement('canvas');
     canvas.width = Math.round(img.naturalWidth * scale);
     canvas.height = Math.round(img.naturalHeight * scale);
@@ -14,7 +21,20 @@ export class ImageProcessor {
     ctx.fillStyle = '#fff';
     ctx.fillRect(0, 0, canvas.width, canvas.height);
     ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-    return canvas.toDataURL(this.mimeType, this.quality);
+    return canvas.toDataURL(mimeType, quality);
+  }
+
+  async shrinkDataUrl(dataUrl, options) {
+    if (typeof dataUrl !== 'string' || !dataUrl.startsWith('data:image/')) {
+      throw new Error('UNREADABLE_IMAGE');
+    }
+    const img = await new Promise((resolve, reject) => {
+      const image = new Image();
+      image.onload = () => resolve(image);
+      image.onerror = () => reject(new Error('UNREADABLE_IMAGE'));
+      image.src = dataUrl;
+    });
+    return this.shrinkImageElement(img, options);
   }
 
   loadFileAsDataUrl(file) {

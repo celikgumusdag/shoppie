@@ -36,6 +36,14 @@ export class ItemRepository {
     return res.length ? res[0].values.map(r => r[0]) : [];
   }
 
+  listUnboughtItems() {
+    const res = this.db.exec(
+      'SELECT id, name, picture, done FROM items WHERE done = 0 ORDER BY id DESC'
+    );
+    const rows = res.length ? res[0].values : [];
+    return rows.map(([id, name, picture, done]) => new ShoppingItem({ id, name, picture, done }));
+  }
+
   async add(name, picture = null) {
     this.db.run('INSERT INTO items(name, picture) VALUES(?, ?)', [name, picture]);
     await this.#persist();

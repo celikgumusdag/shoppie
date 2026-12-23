@@ -5,6 +5,8 @@ import { PictureSuggestService } from '../media/PictureSuggestService.js';
 import { GestureController } from '../ui/GestureController.js';
 import { ListRenderer } from '../ui/ListRenderer.js';
 import { t } from '../languages/index.js';
+import { SharedListLink } from '../share/SharedListLink.js';
+import { SharedListProgress } from '../share/SharedListProgress.js';
 
 const $ = id => document.getElementById(id);
 
@@ -13,7 +15,10 @@ export class ShoppieApp {
     this.storage = new IndexedDbStorage();
     this.images = new ImageProcessor();
     this.pictures = new PictureSuggestService();
+    this.sharedListLink = new SharedListLink();
+    this.sharedListProgress = new SharedListProgress();
     this.repo = null;
+    this.sharedItems = null;
 
     this.editingId = null;
     this.currentPicture = null;
@@ -54,6 +59,10 @@ export class ShoppieApp {
     document.querySelectorAll('[data-i18n-alt]').forEach(el => {
       el.alt = t(lang, el.dataset.i18nAlt);
     });
+    const shared = Boolean(this.sharedItems);
+    $('share').setAttribute('aria-label', t(lang, shared ? 'home' : 'share'));
+    $('shareIcon').toggleAttribute('hidden', shared);
+    $('homeIcon').toggleAttribute('hidden', !shared);
   }
 
   toast(message, ok = false) {
@@ -116,6 +125,18 @@ export class ShoppieApp {
 
   async toggleItem(item) {
     await this.repo.toggleDone(item.id);
+    this.render();
+  }
+
+  toggleSharedItem(item) {
+    item.done = !item.done;
+    try {
+      this.sharedListProgress.save(location.href, this.sharedItems);
+    } catch {
+      item.done = !item.done;
+      this.toast(t($('lang').value, 'sharedProgressSaveFailed'));
+      return;
+    }
     this.render();
   }
 
@@ -218,14 +239,45 @@ export class ShoppieApp {
     $('editor').onclose = () => this.resetSuggestions();
 
     $('share').onclick = async () => {
+      if (this.sharedItems) {
+        const homeUrl = new URL(location.href);
+        homeUrl.search = '';
+        homeUrl.hash = '';
+        location.assign(homeUrl.href);
+        return;
+      }
+
       const lang = $('lang').value;
-      const names = this.repo.listUnboughtNames();
-      if (!names.length) return this.toast(t(lang, 'shareEmpty'));
-      const text = t(lang, 'shareList') + '\n' + names.map(n => '• ' + n).join('\n');
+      const items = this.sharedItems
+        ? this.sharedItems.filter(item => !item.done)
+        : this.repo.listUnboughtItems();
+      if (!items.length) return this.toast(t(lang, 'shareEmpty'));
+      if (['localhost', '127.0.0.1', '[::1]'].includes(location.hostname)) {
+        return this.toast(t(lang, 'shareRequiresHostedSite'));
+      }
+
+      let url;
       try {
-        if (navigator.share) await navigator.share({ title: 'Shoppie', text });
+        const sharedItems = [];
+        for (const item of items) {
+          const picture = item.picture
+            ? await this.images.shrinkDataUrl(item.picture, { maxDimension: 96, quality: 0.5 })
+            : null;
+          sharedItems.push({ name: item.name, picture });
+        }
+        url = this.sharedListLink.create(sharedItems);
+      } catch (err) {
+        if (err instanceof RangeError) return this.toast(t(lang, 'shareTooLarge'));
+        if (err instanceof Error && err.message === 'UNREADABLE_IMAGE') {
+          return this.toast(t(lang, 'sharePicturesFailed'));
+        }
+        throw err;
+      }
+
+      try {
+        if (navigator.share) await navigator.share({ title: t(lang, 'title'), url });
         else {
-          await navigator.clipboard.writeText(text);
+          await navigator.clipboard.writeText(url);
           this.toast(t(lang, 'copyMessage'), true);
         }
       } catch (err) {
@@ -313,11 +365,47 @@ export class ShoppieApp {
   }
 
   render() {
+    if (this.sharedItems) {
+      this.renderer.render(this.sharedItems, {
+        onSharedToggle: item => this.toggleSharedItem(item)
+      });
+      return;
+    }
     this.renderer.render(this.repo.listAll());
   }
 
   async init() {
     this.bindEvents();
+    let sharedSnapshot;
+    try {
+      sharedSnapshot = this.sharedListLink.read();
+    } catch (err) {
+      if (!(err instanceof TypeError || err instanceof RangeError)) throw err;
+      const lang = $('lang').value;
+      $('count').textContent = t(lang, err instanceof RangeError ? 'shareTooLarge' : 'invalidSharedList');
+      $('list').replaceChildren();
+      $('empty').hidden = $('clear').hidden = $('hint').hidden = true;
+      $('add').hidden = $('share').hidden = $('langbox').hidden = true;
+      return;
+    }
+
+    if (sharedSnapshot) {
+      try {
+        this.sharedItems = this.sharedListProgress
+          .load(location.href, sharedSnapshot.map(item => item.name))
+          .map((item, index) => ({ ...item, picture: sharedSnapshot[index].picture }));
+      } catch {
+        this.sharedItems = sharedSnapshot.map(({ name, picture }) => ({ name, done: false, picture }));
+        this.toast(t($('lang').value, 'sharedProgressLoadFailed'));
+      }
+      this.applyLanguage($('lang').value);
+      $('sharedNote').hidden = false;
+      $('add').hidden = true;
+      $('share').disabled = false;
+      this.render();
+      return;
+    }
+
     try {
       const cdn = 'https://cdnjs.cloudflare.com/ajax/libs/sql.js/1.10.3/';
       const SQL = await window.initSqlJs({ locateFile: f => cdn + f });

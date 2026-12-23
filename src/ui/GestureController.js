@@ -8,7 +8,15 @@ export class GestureController {
     this.onOpenEditor = onOpenEditor;
   }
 
-  attach(li, card, item) {
+  attach(li, card, item, handlers = {}) {
+    const {
+      onToggle = this.onToggle,
+      onEdit = this.onEdit,
+      onDelete = this.onDelete,
+      onOpenEditor = this.onOpenEditor
+    } = handlers;
+    const canDelete = typeof onDelete === 'function';
+
     let startX = 0;
     let startY = 0;
     let dx = 0;
@@ -32,22 +40,24 @@ export class GestureController {
       startX = e.clientX;
       startY = e.clientY;
 
-      holdTimer = setTimeout(() => {
-        reset();
-        navigator.vibrate?.(30);
-        const editor = document.getElementById('editor');
-        editor.style.pointerEvents = 'none';
-        const release = () => {
-          removeEventListener('pointerup', release);
-          removeEventListener('pointercancel', release);
-          setTimeout(() => {
-            editor.style.pointerEvents = '';
-          }, 350);
-        };
-        addEventListener('pointerup', release);
-        addEventListener('pointercancel', release);
-        this.onOpenEditor(item);
-      }, 550);
+      if (typeof onOpenEditor === 'function') {
+        holdTimer = setTimeout(() => {
+          reset();
+          navigator.vibrate?.(30);
+          const editor = document.getElementById('editor');
+          editor.style.pointerEvents = 'none';
+          const release = () => {
+            removeEventListener('pointerup', release);
+            removeEventListener('pointercancel', release);
+            setTimeout(() => {
+              editor.style.pointerEvents = '';
+            }, 350);
+          };
+          addEventListener('pointerup', release);
+          addEventListener('pointercancel', release);
+          onOpenEditor(item);
+        }, 550);
+      }
 
       card.classList.add('held');
     };
@@ -62,12 +72,18 @@ export class GestureController {
         clearTimeout(holdTimer);
         card.classList.remove('held');
         if (Math.abs(mx) <= Math.abs(my)) return reset();
+        if (mx < 0 && !canDelete) return reset();
         swiping = true;
         card.classList.add('drag');
         card.setPointerCapture(e.pointerId);
       }
 
-      dx = mx;
+      dx = !canDelete && mx < 0 ? 0 : mx;
+      if (dx === 0) {
+        card.style.transform = '';
+        li.classList.remove('undo', 'right', 'left');
+        return;
+      }
       card.style.transform = `translateX(${dx}px)`;
       li.classList.toggle('undo', Boolean(item.done));
       li.classList.toggle('right', dx > 0);
@@ -84,19 +100,24 @@ export class GestureController {
       const moved = swiping ? dx : 0;
       const threshold = Math.min(110, card.offsetWidth * 0.3);
       reset();
-      if (moved > threshold) this.onToggle(item);
-      else if (moved < -threshold) this.onDelete(item);
+      if (moved > threshold && typeof onToggle === 'function') onToggle(item);
+      else if (moved < -threshold && canDelete) onDelete(item);
     };
 
     card.onpointercancel = reset;
     card.oncontextmenu = e => e.preventDefault();
 
     card.onkeydown = e => {
-      if (!['Enter', ' ', 'Delete'].includes(e.key)) return;
-      e.preventDefault();
-      if (e.key === 'Enter') this.onEdit(item);
-      else if (e.key === ' ') this.onToggle(item);
-      else this.onDelete(item);
+      if (e.key === 'Enter' && typeof onEdit === 'function') {
+        e.preventDefault();
+        onEdit(item);
+      } else if (e.key === ' ' && typeof onToggle === 'function') {
+        e.preventDefault();
+        onToggle(item);
+      } else if (e.key === 'Delete' && canDelete) {
+        e.preventDefault();
+        onDelete(item);
+      }
     };
   }
 }

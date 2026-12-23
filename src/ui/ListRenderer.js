@@ -13,8 +13,9 @@ export class ListRenderer {
     return node;
   }
 
-  render(items) {
+  render(items, { readOnly = false, onSharedToggle = null } = {}) {
     const lang = document.documentElement.lang || 'en';
+    const shared = typeof onSharedToggle === 'function';
     const nodes = items.map(item => {
       const li = this.#createElement('li', item.done ? 'done' : '');
       const card = this.#createElement('div', 'card');
@@ -28,16 +29,27 @@ export class ListRenderer {
         pic.alt = item.name;
       }
 
-      card.tabIndex = 0;
+      card.tabIndex = readOnly ? -1 : 0;
       card.setAttribute(
         'aria-label',
-        t(lang, 'itemAria', {
-          name: item.name,
-          status: item.done ? `, ${t(lang, 'bought')}` : ''
-        })
+        readOnly
+          ? item.name
+          : t(lang, shared ? 'sharedItemAria' : 'itemAria', {
+              name: item.name,
+              status: item.done ? `, ${t(lang, 'bought')}` : ''
+            })
       );
       card.append(pic, this.#createElement('span', 'name', item.name));
-      this.gestures.attach(li, card, item);
+      if (shared) {
+        this.gestures.attach(li, card, item, {
+          onToggle: onSharedToggle,
+          onEdit: null,
+          onDelete: null,
+          onOpenEditor: null
+        });
+      } else if (!readOnly) {
+        this.gestures.attach(li, card, item);
+      }
       li.append(card);
       return li;
     });
@@ -48,6 +60,12 @@ export class ListRenderer {
       ? t(lang, 'count', { remaining, total: items.length })
       : t(lang, 'emptyCount');
     this.el.empty.hidden = Boolean(items.length);
-    this.el.clear.hidden = this.el.hint.hidden = !items.length;
+    this.el.clear.hidden = readOnly || shared || !items.length;
+    if (shared) {
+      this.el.hint.textContent = t(lang, 'sharedHint');
+      this.el.hint.hidden = false;
+    } else {
+      this.el.hint.hidden = readOnly || !items.length;
+    }
   }
 }
