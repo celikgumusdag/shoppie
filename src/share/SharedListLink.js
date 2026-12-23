@@ -1,5 +1,5 @@
 const PARAMETER = 'shoppie';
-const MAX_URL_LENGTH = 8000;
+const MAX_URL_LENGTH = 48000;
 const MAX_ITEMS = 200;
 const MAX_NAME_LENGTH = 80;
 
@@ -65,7 +65,7 @@ export class SharedListLink {
       if (
         picture !== null &&
         (typeof picture !== 'string' ||
-          !/^data:image\/jpeg;base64,[A-Za-z0-9+/]+={0,2}$/.test(picture))
+          !/^data:image\/(?:jpeg|webp);base64,[A-Za-z0-9+/]+={0,2}$/.test(picture))
       ) {
         throw new TypeError('The shared list contains an invalid picture.');
       }

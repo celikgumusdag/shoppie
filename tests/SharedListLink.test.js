@@ -23,6 +23,10 @@ assert.deepEqual(
 const picture = 'data:image/jpeg;base64,SGVsbG8=';
 const pictureUrl = link.create([{ name: 'Milk', picture }]);
 assert.deepEqual(link.read(pictureUrl), [{ name: 'Milk', picture }]);
+assert.deepEqual(
+  link.read(link.create([{ name: 'Bread', picture: 'data:image/webp;base64,SGVsbG8=' }])),
+  [{ name: 'Bread', picture: 'data:image/webp;base64,SGVsbG8=' }]
+);
 
 assert.throws(() => link.read(`${baseUrl}#shoppie=%7Bbroken`), TypeError);
 const invalidPictureUrl = `${baseUrl}#shoppie=${encodeURIComponent(
@@ -32,10 +36,20 @@ assert.throws(() => link.read(invalidPictureUrl), TypeError);
 assert.throws(() => link.create(['']), TypeError);
 assert.throws(() => link.create([{ name: 'Milk', picture: 'https://example.test/image.jpg' }]), TypeError);
 assert.throws(
-  () => link.create([{ name: 'Milk', picture: `data:image/jpeg;base64,${'A'.repeat(9000)}` }]),
+  () => link.create([{ name: 'Milk', picture: `data:image/jpeg;base64,${'A'.repeat(60000)}` }]),
   RangeError
 );
 assert.throws(() => link.create(Array(201).fill('item')), RangeError);
-assert.throws(() => link.create(Array(200).fill('a'.repeat(80))), RangeError);
+assert.ok(link.create(Array(200).fill('a'.repeat(80))).length < 48000);
+const tenThumbnails = Array.from({ length: 10 }, (_, index) => ({
+  name: `item ${index}`,
+  picture: `data:image/jpeg;base64,${'A'.repeat(2300)}`
+}));
+assert.ok(link.create(tenThumbnails).length < 48000);
+const twentyThumbnails = Array.from({ length: 20 }, (_, index) => ({
+  name: `item ${index}`,
+  picture: `data:image/webp;base64,${'A'.repeat(1791)}`
+}));
+assert.ok(link.create(twentyThumbnails).length < 48000);
 
 console.log('SharedListLink tests passed.');

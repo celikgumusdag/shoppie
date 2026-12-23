@@ -261,7 +261,11 @@ export class ShoppieApp {
         const sharedItems = [];
         for (const item of items) {
           const picture = item.picture
-            ? await this.images.shrinkDataUrl(item.picture, { maxDimension: 96, quality: 0.5 })
+            ? await this.images.shrinkDataUrl(item.picture, {
+                maxDimension: 96,
+                quality: 0.5,
+                mimeType: 'image/webp'
+              })
             : null;
           sharedItems.push({ name: item.name, picture });
         }

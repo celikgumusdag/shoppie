@@ -21,7 +21,10 @@ export class ImageProcessor {
     ctx.fillStyle = '#fff';
     ctx.fillRect(0, 0, canvas.width, canvas.height);
     ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-    return canvas.toDataURL(mimeType, quality);
+    const dataUrl = canvas.toDataURL(mimeType, quality);
+    return dataUrl.startsWith(`data:${mimeType};base64,`)
+      ? dataUrl
+      : canvas.toDataURL('image/jpeg', quality);
   }
 
   async shrinkDataUrl(dataUrl, options) {

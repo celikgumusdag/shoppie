@@ -80,9 +80,9 @@ Shoppie account or application server. Selecting a picture-search suggestion
 sends the item name to external picture search services. A shared snapshot
 stores unbought item names and compressed picture thumbnails in the link's URL
 fragment, not on a Shoppie server; anyone with the link can view that snapshot.
-Links have a size limit, so sharing may require fewer items or pictures. Bought
-status changed on the shared page is stored locally on the recipient's device
-and is not sent back to the sender.
+Links are capped at 48 KB, so exceptionally large lists may require fewer items
+or pictures. Bought status changed on the shared page is stored locally on the
+recipient's device and is not sent back to the sender.
 
 The app's SQLite statements are fixed strings. Item names, image data, and IDs
 are passed as bound values rather than interpolated into SQL.
