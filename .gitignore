@@ -1,0 +1,11 @@
+# OS & editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+
+# Logs & local build artifacts
+*.log
+coverage/
+dist/

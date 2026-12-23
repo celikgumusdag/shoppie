@@ -1,0 +1,41 @@
+export class ImageProcessor {
+  constructor({ maxDimension = 600, quality = 0.75, mimeType = 'image/jpeg' } = {}) {
+    this.maxDimension = maxDimension;
+    this.quality = quality;
+    this.mimeType = mimeType;
+  }
+
+  shrinkImageElement(img) {
+    const scale = Math.min(1, this.maxDimension / Math.max(img.naturalWidth, img.naturalHeight));
+    const canvas = document.createElement('canvas');
+    canvas.width = Math.round(img.naturalWidth * scale);
+    canvas.height = Math.round(img.naturalHeight * scale);
+    const ctx = canvas.getContext('2d');
+    ctx.fillStyle = '#fff';
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+    return canvas.toDataURL(this.mimeType, this.quality);
+  }
+
+  loadFileAsDataUrl(file) {
+    return new Promise((resolve, reject) => {
+      const url = URL.createObjectURL(file);
+      const img = new Image();
+      img.onload = () => {
+        try {
+          const dataUrl = this.shrinkImageElement(img);
+          resolve(dataUrl);
+        } catch (err) {
+          reject(err);
+        } finally {
+          URL.revokeObjectURL(url);
+        }
+      };
+      img.onerror = () => {
+        URL.revokeObjectURL(url);
+        reject(new Error('UNREADABLE_IMAGE'));
+      };
+      img.src = url;
+    });
+  }
+}

@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Shoppie</title>
+<meta name="apple-mobile-web-app-title" content="Shoppie">
+<meta name="theme-color" content="#14523f">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./src/styles/app.css">
+</head>
+<body>
+<header>
+  <div class="wrap top">
+    <div>
+      <h1>
+        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M2 3h3l2.7 12h11.1L21 7H6"/></svg>
+        Shoppie
+      </h1>
+      <p id="count" data-i18n="loading">Loading…</p>
+    </div>
+    <div class="actions">
+      <div id="langbox">
+        <button id="langToggle" type="button" aria-label="Picture search language" data-i18n-aria="language" aria-haspopup="menu" aria-expanded="false">
+          <span id="flag" aria-hidden="true"></span>
+        </button>
+        <div id="langMenu" role="menu" hidden>
+          <button type="button" role="menuitem" data-lang="en">
+            <svg viewBox="0 0 60 30" aria-hidden="true"><clipPath id="gb-c"><rect width="60" height="30"/></clipPath><rect width="60" height="30" fill="#012169"/><path d="M0 0l60 30M60 0L0 30" stroke="#fff" stroke-width="6"/><path d="M0 0l60 30M60 0L0 30" stroke="#c8102e" stroke-width="2" clip-path="url(#gb-c)"/><path d="M30 0v30M0 15h60" stroke="#fff" stroke-width="10"/><path d="M30 0v30M0 15h60" stroke="#c8102e" stroke-width="6"/></svg>
+            <span>English</span>
+          </button>
+          <button type="button" role="menuitem" data-lang="nl">
+            <svg viewBox="0 0 60 30" aria-hidden="true"><rect width="60" height="10" fill="#ae1c28"/><rect y="10" width="60" height="10" fill="#fff"/><rect y="20" width="60" height="10" fill="#21468b"/></svg>
+            <span>Nederlands</span>
+          </button>
+          <button type="button" role="menuitem" data-lang="tr">
+            <svg viewBox="0 0 60 40" aria-hidden="true"><rect width="60" height="40" fill="#e30a17"/><circle cx="25" cy="20" r="11" fill="#fff"/><circle cx="29" cy="20" r="9" fill="#e30a17"/><path d="M38 20l2.2 1.6 2.6-.85-1.6 2.25 1.55 2.25-2.55-.85-2.2 1.6.85-2.55-2.25-1.6 2.55-.85z" fill="#fff"/></svg>
+            <span>Türkçe</span>
+          </button>
+        </div>
+        <select id="lang" aria-label="Picture search language" data-i18n-aria="language" hidden>
+          <option value="en">English</option>
+          <option value="nl">Nederlands</option>
+          <option value="tr">Türkçe</option>
+        </select>
+      </div>
+      <button id="share" aria-label="Share list" data-i18n-aria="share" disabled>
+        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 10.5 6.8-4M8.6 13.5l6.8 4"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <p id="hint" data-i18n="hint" hidden>Swipe right when bought, left to delete. Hold to edit.</p>
+  <ul id="list"></ul>
+  <p id="empty" hidden><strong data-i18n="emptyStrong">Your list is empty.</strong><br><span data-i18n="emptyHint">Tap the + button to add your first item.</span></p>
+  <button id="clear" data-i18n="clear" hidden>Empty the whole list</button>
+</main>
+
+<button class="primary" id="add" aria-label="Add item" data-i18n-aria="addItem" disabled>
+  <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v16M4 12h16"/></svg>
+</button>
+
+<dialog id="editor">
+  <form id="form">
+    <h2 id="title"></h2>
+    <input id="name" maxlength="80" required autocomplete="off" autocapitalize="sentences" enterkeyhint="done" placeholder="Item to add" data-i18n-placeholder="namePlaceholder" aria-label="Item to add" data-i18n-aria="namePlaceholder">
+    <label class="file"><span data-i18n="choosePicture">Take or choose a picture</span><input id="photo" type="file" accept="image/*"></label>
+    <img id="preview" alt="Picture preview" data-i18n-alt="preview" hidden>
+    <button type="button" id="nopic" class="del" data-i18n="removePicture" hidden>Remove picture</button>
+    <div id="suggest" hidden>
+      <p id="status" role="status"></p>
+      <div id="picks"></div>
+      <div id="help" class="row" hidden>
+        <button type="button" id="retry" data-i18n="retry">Try again</button>
+        <a id="web" class="file" target="_blank" rel="noopener" data-i18n="openGoogle">Open Google Images</a>
+      </div>
+      <small data-i18n="pictureSources">Pictures from Wikipedia, Wikimedia Commons and Openverse</small>
+    </div>
+    <div class="row">
+      <button type="button" id="cancel" data-i18n="cancel">Cancel</button>
+      <button class="primary" id="save" data-i18n="save">Save</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="ask">
+  <h2 id="question"></h2>
+  <form method="dialog" class="row">
+    <button value="no" data-i18n="cancel">Cancel</button>
+    <button value="yes" class="del" id="yes"></button>
+  </form>
+</dialog>
+
+<p id="toast" role="alert" hidden></p>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/sql.js/1.10.3/sql-wasm.js"></script>
+<script type="module">
+  import { ShoppieApp } from './src/app/ShoppieApp.js';
+  const app = new ShoppieApp();
+  app.init();
+</script>
+</body>
+</html>
