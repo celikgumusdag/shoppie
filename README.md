@@ -1,8 +1,9 @@
 # Shoppie
 
 Shoppie is a mobile-first shopping list web app. Create and manage a list, add
-optional pictures, and keep the list stored locally in your browser. It runs
-without an account or a server-side application.
+optional pictures, and keep the list stored locally in your browser. Users need
+no account. The app is a static site; an optional Supabase project stores shared
+lists so that share links stay short.
 
 ## Features
 
@@ -39,14 +40,17 @@ without an account or a server-side application.
   the selected language; item names you enter are kept as written. The choice
   is remembered in browser storage.
 - Follow the device's light or dark appearance preference.
-- Share a Shoppie page link containing the unbought items at the time of
-  sharing, including compressed thumbnails of item pictures. The shared page
-  uses the same shopping-list layout and swipe-right bought/unbought interaction.
-  Status is saved only in the recipient's browser; later changes to the sender's
-  list are not synced to that snapshot.
+- Share the unbought items, with pictures, as a short link (`#s=<id>`) when
+  Supabase is configured. If it is not configured or the upload fails, the list
+  is encoded in the link itself, and pictures are left out when that link would
+  exceed 4,000 characters. Older long links still open.
+- A shared list is a snapshot: the recipient can swipe right to mark items
+  bought, which is saved only in their browser and not synced back.
+- Tap a picture in a shared list to see it larger; tap again to close it.
 - Use the home icon on a shared page to return to the recipient's own list.
 - Send the link through the device's native share dialog, or copy it to the
   clipboard when native sharing is unavailable.
+- On iPhone, a second tap on share may be needed after the upload.
 - Share links require a hosted Shoppie address that your contact can reach;
   `localhost` development links are not shareable with other devices.
 
@@ -75,17 +79,30 @@ available, so results can include images shared across languages.
 
 ## Data and privacy
 
-The shopping list is stored in the browser on the current device; there is no
-Shoppie account or application server. Selecting a picture-search suggestion
-sends the item name to external picture search services. A shared snapshot
-stores unbought item names and compressed picture thumbnails in the link's URL
-fragment, not on a Shoppie server; anyone with the link can view that snapshot.
-Links are capped at 48 KB, so exceptionally large lists may require fewer items
-or pictures. Bought status changed on the shared page is stored locally on the
-recipient's device and is not sent back to the sender.
+Your own list stays in the browser on your device. Picture search sends the item
+name to external picture services.
+
+With Supabase configured, sharing uploads the unbought item names and pictures
+to your Supabase project. Anyone who has the link can view that list. Links stop
+opening after 30 days, but the rows remain in the database until you delete
+them. Without Supabase, the shared data is carried in the link's URL fragment.
 
 The app's SQLite statements are fixed strings. Item names, image data, and IDs
 are passed as bound values rather than interpolated into SQL.
+
+## Set up short share links (optional)
+
+1. Create a project at [supabase.com](https://supabase.com).
+2. In **SQL Editor**, run [`supabase/setup.sql`](supabase/setup.sql).
+3. Put your project URL and **publishable** key at the top of
+   `src/share/ShortLinkStore.js`. If you fork this repository, replace the
+   values that are there with your own.
+
+The publishable key is designed to be public. Never commit the secret key or the
+database password. The SQL script blocks direct table access and only allows
+creating a list or reading one by its ID. Anyone with the publishable key can
+still create lists, so watch your usage. Free Supabase projects may be paused
+after a period of inactivity.
 
 ## Project structure
 
@@ -95,6 +112,7 @@ shoppie/
 │   └── workflows/
 │       └── pages.yml              # GitHub Pages deployment
 ├── .gitignore
+├── LICENSE                        # MIT license
 ├── docs/
 │   └── screenshots/
 │       ├── shopping-list-en.jpg
@@ -119,13 +137,17 @@ shoppie/
 │   │   ├── ImageProcessor.js      # Local image loading and compression
 │   │   └── PictureSuggestService.js # External picture search
 │   ├── share/
+│   │   ├── ShortLinkStore.js      # Short links through Supabase
 │   │   ├── SharedListLink.js      # Snapshot link encoding and validation
 │   │   └── SharedListProgress.js # Recipient-local bought status
 │   ├── styles/
 │   │   └── app.css                # Layout, themes, and component styling
 │   └── ui/
+│       ├── PictureViewer.js       # Enlarged shared-list pictures
 │       ├── GestureController.js   # Swipe, hold, and keyboard interactions
 │       └── ListRenderer.js        # Shopping list and count rendering
+├── supabase/
+│   └── setup.sql                  # Shared-list table and functions
 └── tests/
     ├── ItemRepository.test.js     # Repository tests
     ├── SharedListLink.test.js     # Snapshot link tests
@@ -169,9 +191,19 @@ changes are pushed to `main`; it can also be started manually from the Actions
 tab. In the repository settings, set **Settings → Pages → Build and deployment
 → Source** to **GitHub Actions**.
 
+### Updates and caching
+
+On each deployment the workflow renames `src/` to `src-<commit>/`, updates the
+paths in `index.html`, and writes `version.json`. This stops browsers reusing
+old app files. An open page checks the version when you return to it and reloads
+if a newer one exists. Locally, this check is inactive.
+
+If a deployment fails with "Deployment failed, try again later", check
+[GitHub Status](https://www.githubstatus.com) and re-run the workflow.
+
 ## Requirements and limitations
 
-- The app is client-side and has no server-side build step.
+- The app runs in the browser; only shared short links use a hosted database.
 - sql.js, Google Fonts, and picture search services are loaded from external
   sources and require network access when fetched. Picture search always
   requires a connection.
@@ -179,3 +211,9 @@ tab. In the repository settings, set **Settings → Pages → Build and deployme
   which is suitable for personal shopping lists rather than large datasets.
 - Persisted browser storage is specific to the browser and device where the
   list was created. Clearing site data removes the local list.
+
+## License
+
+The code is released under the [MIT License](LICENSE). Pictures from Wikipedia,
+Wikimedia Commons, and Openverse, including those visible in the screenshots,
+keep their own licenses.
