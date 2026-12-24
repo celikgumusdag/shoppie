@@ -6,6 +6,7 @@ import { GestureController } from '../ui/GestureController.js';
 import { ListRenderer } from '../ui/ListRenderer.js';
 import { t } from '../languages/index.js';
 import { SharedListLink } from '../share/SharedListLink.js';
+import { createShareUrl, readShortLink } from '../share/ShortLinkStore.js';
 import { SharedListProgress } from '../share/SharedListProgress.js';
 
 const $ = id => document.getElementById(id);
@@ -256,8 +257,10 @@ export class ShoppieApp {
         return this.toast(t(lang, 'shareRequiresHostedSite'));
       }
 
-      let url;
-      try {
+      const key = JSON.stringify(items);
+      let url = this.pendingShare?.key === key ? this.pendingShare.url : null;
+      this.pendingShare = null;
+      if (!url) try {
         const sharedItems = [];
         for (const item of items) {
           const picture = item.picture
@@ -269,7 +272,9 @@ export class ShoppieApp {
             : null;
           sharedItems.push({ name: item.name, picture });
         }
-        url = this.sharedListLink.create(sharedItems);
+        const result = await createShareUrl(sharedItems, this.sharedListLink);
+        url = result.url;
+        if (result.withoutPictures) this.toast(t(lang, 'shareNoPictures'));
       } catch (err) {
         if (err instanceof RangeError) return this.toast(t(lang, 'shareTooLarge'));
         if (err instanceof Error && err.message === 'UNREADABLE_IMAGE') {
@@ -285,7 +290,11 @@ export class ShoppieApp {
           this.toast(t(lang, 'copyMessage'), true);
         }
       } catch (err) {
-        if (err.name !== 'AbortError') this.toast(t(lang, 'shareFailed'));
+        // iPhone can refuse to open the share menu after the upload: the next tap uses the ready link
+        if (err.name === 'NotAllowedError') {
+          this.pendingShare = { key, url };
+          this.toast(t(lang, 'shareReady'), true);
+        } else if (err.name !== 'AbortError') this.toast(t(lang, 'shareFailed'));
       }
     };
 
@@ -382,7 +391,7 @@ export class ShoppieApp {
     this.bindEvents();
     let sharedSnapshot;
     try {
-      sharedSnapshot = this.sharedListLink.read();
+      sharedSnapshot = (await readShortLink()) ?? this.sharedListLink.read();
     } catch (err) {
       if (!(err instanceof TypeError || err instanceof RangeError)) throw err;
       const lang = $('lang').value;

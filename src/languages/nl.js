@@ -31,6 +31,8 @@ export default {
   servicesUnavailable: 'De fotodiensten zijn hier niet bereikbaar. Je kunt het item toch opslaan.',
   offline: 'Je bent offline. Je kunt het item toch opslaan.',
   badPicture: 'Die foto kon niet worden gelezen. Probeer een JPG of PNG.',
+  shareNoPictures: 'Gedeeld zonder foto’s.',
+  shareReady: 'Link klaar. Tik nogmaals op delen.',
   shareEmpty: 'Voeg een item toe om te kopen voordat je deelt.',
   shareRequiresHostedSite: 'Open de gehoste Shoppie-pagina om een link te maken die je contact kan openen.',
   shareTooLarge: 'Deze lijst en de foto’s zijn te groot om als link te delen. Probeer minder items of foto’s.',

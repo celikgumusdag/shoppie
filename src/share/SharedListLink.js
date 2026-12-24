@@ -18,7 +18,7 @@ export class SharedListLink {
       ? normalized.map(({ name, picture }) => picture ? { name, picture } : name)
       : normalized.map(item => item.name);
     url.hash = new URLSearchParams({ [PARAMETER]: JSON.stringify(payload) }).toString();
-    if (url.href.length > MAX_URL_LENGTH) {
+    if (url.href.length > (this.maxUrlLength ?? MAX_URL_LENGTH)) {
       throw new RangeError('The shared list link exceeds the supported length.');
     }
     return url.href;
@@ -29,7 +29,7 @@ export class SharedListLink {
     const source = new URL(url);
     const encodedItems = new URLSearchParams(source.hash.slice(1)).get(PARAMETER);
     if (encodedItems === null) return null;
-    if (source.href.length > MAX_URL_LENGTH) {
+    if (source.href.length > (this.maxUrlLength ?? MAX_URL_LENGTH)) {
       throw new RangeError('The shared list link exceeds the supported length.');
     }
 

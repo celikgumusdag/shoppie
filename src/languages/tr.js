@@ -31,6 +31,8 @@ export default {
   servicesUnavailable: 'Resim servislerine buradan ulaşılamıyor. Öğeyi yine de kaydedebilirsiniz.',
   offline: 'Çevrimdışısınız. Öğeyi yine de kaydedebilirsiniz.',
   badPicture: 'Bu resim okunamadı. JPG veya PNG deneyin.',
+  shareNoPictures: 'Resimler olmadan paylaşıldı.',
+  shareReady: 'Bağlantı hazır. Paylaş’a tekrar dokunun.',
   shareEmpty: 'Paylaşmadan önce alınacak bir öğe ekleyin.',
   shareRequiresHostedSite: 'Kişinizin açabileceği bir bağlantı oluşturmak için Shoppie’nin yayınlanan sayfasını açın.',
   shareTooLarge: 'Bu liste ve resimleri bağlantı için çok uzun. Daha az öğe veya resim paylaşmayı deneyin.',

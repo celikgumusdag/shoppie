@@ -31,6 +31,8 @@ export default {
   servicesUnavailable: 'The picture services can’t be reached from here. You can still save the item.',
   offline: 'You’re offline. You can still save the item.',
   badPicture: 'That picture could not be read. Try a JPG or PNG.',
+  shareNoPictures: 'Shared without pictures.',
+  shareReady: 'Link ready. Tap share again.',
   shareEmpty: 'Add an item to buy before sharing.',
   shareRequiresHostedSite: 'Open the hosted Shoppie page to create a link your contact can open.',
   shareTooLarge: 'This list and its pictures are too large to share as a link. Try fewer items or pictures.',
