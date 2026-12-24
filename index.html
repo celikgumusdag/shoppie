@@ -9,6 +9,26 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="./src/styles/app.css">
+<script>
+  // Reloads the page when a newer deployment exists. The workflow fills in the version.
+  (() => {
+    const mine = '__VERSION__';
+    if (mine.startsWith('__')) return;
+    async function check() {
+      try {
+        const res = await fetch('version.json?t=' + Date.now(), { cache: 'no-store' });
+        if (!res.ok) return;
+        const { version } = await res.json();
+        const url = new URL(location.href);
+        if (version === mine || url.searchParams.get('v') === version || document.querySelector('dialog[open]')) return;
+        url.searchParams.set('v', version);
+        location.replace(url);
+      } catch {}
+    }
+    check();
+    document.addEventListener('visibilitychange', () => { if (!document.hidden) check(); });
+  })();
+</script>
 </head>
 <body>
 <header>

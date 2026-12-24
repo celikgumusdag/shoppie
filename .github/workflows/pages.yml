@@ -26,6 +26,13 @@ jobs:
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
+      # A new folder name on every deployment means browsers cannot reuse old files
+      - name: Version the site files
+        run: |
+          V="${GITHUB_SHA::8}"
+          mv src "src-$V"
+          sed -i "s|\./src/|./src-$V/|g; s|__VERSION__|$V|g" index.html
+          echo "{\"version\":\"$V\"}" > version.json
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
       - name: Upload site artifact
