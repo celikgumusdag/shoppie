@@ -265,8 +265,8 @@ export class ShoppieApp {
         for (const item of items) {
           const picture = item.picture
             ? await this.images.shrinkDataUrl(item.picture, {
-                maxDimension: 96,
-                quality: 0.5,
+                maxDimension: items.length <= 12 ? 480 : items.length <= 35 ? 280 : 160,
+                quality: 0.7,
                 mimeType: 'image/webp'
               })
             : null;

@@ -1,3 +1,4 @@
+import { showPicture } from './PictureViewer.js';
 import { t } from '../languages/index.js';
 
 export class ListRenderer {
@@ -40,6 +41,20 @@ export class ListRenderer {
             })
       );
       card.append(pic, this.#createElement('span', 'name', item.name));
+      if (shared && item.picture) {
+        const open = () => showPicture(item.picture, item.name, t(lang, 'closeLabel'));
+        pic.classList.add('zoom');
+        pic.draggable = false;
+        pic.tabIndex = 0;
+        pic.setAttribute('role', 'button');
+        pic.onclick = open;
+        pic.onkeydown = e => {
+          if (e.key !== 'Enter' && e.key !== ' ') return;
+          e.preventDefault();
+          e.stopPropagation();
+          open();
+        };
+      }
       if (shared) {
         this.gestures.attach(li, card, item, {
           onToggle: onSharedToggle,
