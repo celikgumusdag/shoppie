@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>Shoppie</title>
 <meta name="apple-mobile-web-app-title" content="Shoppie">
 <meta name="theme-color" content="#14523f">
@@ -121,6 +121,10 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/sql.js/1.10.3/sql-wasm.js"></script>
 <script type="module">
   import { ShoppieApp } from './src/app/ShoppieApp.js';
+  // iOS Safari ignores user-scalable=no, so cancel its pinch gesture too
+  if (navigator.maxTouchPoints > 0) {
+    document.addEventListener('gesturestart', event => event.preventDefault());
+  }
   const app = new ShoppieApp();
   app.init();
 </script>
