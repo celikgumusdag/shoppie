@@ -160,6 +160,7 @@ after a period of inactivity.
 
 | Version | What changed | Code |
 | :---: | :--- | :---: |
+| **1.0.2** | One page layout for every project, with automatic version notes | [compare](https://github.com/celikgumusdag/shoppie/compare/b7a206f...b1d4114) |
 | **1.0.1** | Tests and deployment run separately. Automatic versions and live badges | [compare](https://github.com/celikgumusdag/shoppie/compare/a9cc17a...c236ab4) |
 | **1.0.0** | First numbered version: lists with pictures, sharing by short link, three languages, app-like design and a home screen icon | [code](https://github.com/celikgumusdag/shoppie/tree/a9cc17a) |
 
