@@ -11,4 +11,4 @@
 - Storage, search and sharing belong in `src/data`, `src/media` and `src/share`. Add a unit test.
 - A new text needs all three files in `src/i18n`; the type check enforces it.
 - Don't rename the IndexedDB database or its keys: people's lists live there.
-- Don't raise the patch version; the Deploy workflow does that.
+- Don't raise the patch version; the Deploy workflow does that and writes the version notes from your commit messages.

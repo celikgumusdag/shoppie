@@ -33,7 +33,9 @@ jobs:
       - uses: actions/checkout@v7
         with:
           ref: main
-      - name: Raise the patch number
+          # The version notes come from the commits since the last release.
+          fetch-depth: 0
+      - name: Raise the version and write its notes
         id: release
         env:
           TESTED_SHA: ${{ github.event.workflow_run.head_sha }}
@@ -43,8 +45,7 @@ jobs:
               echo "::notice::main has moved on since this commit was tested; its own run will deploy it."
               exit 0
             fi
-            npm version patch --no-git-tag-version
-            new=$(node -p "require('./package.json').version")
+            new=$(node scripts/release.mjs)
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
             git commit -am "chore: release v$new [skip ci]"

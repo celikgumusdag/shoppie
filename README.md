@@ -1,18 +1,43 @@
-# Shoppie
+<p align="center">
+  <img src="public/icon-192.png" alt="" width="112">
+</p>
 
-[![CI status](https://img.shields.io/github/actions/workflow/status/celikgumusdag/shoppie/test.yml?branch=main&label=CI&logo=githubactions&logoColor=white)](https://github.com/celikgumusdag/shoppie/actions/workflows/test.yml)
-[![Deploy status](https://img.shields.io/github/actions/workflow/status/celikgumusdag/shoppie/deploy.yml?branch=main&label=Deploy&logo=githubactions&logoColor=white)](https://github.com/celikgumusdag/shoppie/actions/workflows/deploy.yml)
-[![Version](https://img.shields.io/github/package-json/v/celikgumusdag/shoppie?label=version&color=f59e0b)](https://github.com/celikgumusdag/shoppie/commits/main)
-![No UI framework](https://img.shields.io/badge/framework-none-success)
-[![Vite version](https://img.shields.io/github/package-json/dependency-version/celikgumusdag/shoppie/dev/vite?label=Vite&logo=vite&logoColor=white&color=646cff)](https://vite.dev)
-[![TypeScript version](https://img.shields.io/github/package-json/dependency-version/celikgumusdag/shoppie/dev/typescript?label=TypeScript&logo=typescript&logoColor=white&color=3178c6)](https://www.typescriptlang.org)
+<h1 align="center">Shoppie</h1>
 
-Shoppie is a mobile-first shopping list web app. Create and manage a list, add
-optional pictures, and keep the list stored locally in your browser. Users need
-no account. The app is a static site; an optional Supabase project stores shared
-lists so that share links stay short.
+<p align="center">
+  <a href="https://github.com/celikgumusdag/shoppie/blob/main/package.json"><img src="https://img.shields.io/github/package-json/v/celikgumusdag/shoppie?label=Version&amp;color=f59e0b" alt="Version"></a>
+  <a href="#versions"><img src="https://img.shields.io/badge/Version_notes-8b5bd1" alt="Version notes"></a>
+</p>
 
-## Features
+<p align="center">
+  A shopping list with pictures, made for phones.<br>
+  Swipe to tick things off and share the rest with a link. No account needed.
+</p>
+
+<p align="center">
+  <a href="https://celikgumusdag.github.io/shoppie/"><b>▶ Open it</b></a>
+</p>
+
+<p align="center">
+  <a href="https://github.com/celikgumusdag/shoppie/actions/workflows/test.yml"><img src="https://img.shields.io/github/actions/workflow/status/celikgumusdag/shoppie/test.yml?branch=main&amp;label=CI&amp;logo=githubactions&amp;logoColor=white" alt="CI status"></a>
+  <a href="https://github.com/celikgumusdag/shoppie/actions/workflows/deploy.yml"><img src="https://img.shields.io/github/actions/workflow/status/celikgumusdag/shoppie/deploy.yml?branch=main&amp;label=Deploy&amp;logo=githubactions&amp;logoColor=white" alt="Deploy status"></a>
+  <a href="https://vite.dev"><img src="https://img.shields.io/github/package-json/dependency-version/celikgumusdag/shoppie/dev/vite?label=Vite&amp;logo=vite&amp;logoColor=white&amp;color=646cff" alt="Vite version"></a>
+  <a href="https://www.typescriptlang.org"><img src="https://img.shields.io/github/package-json/dependency-version/celikgumusdag/shoppie/dev/typescript?label=TypeScript&amp;logo=typescript&amp;logoColor=white&amp;color=3178c6" alt="TypeScript version"></a>
+</p>
+
+## Screenshots
+
+| Shopping list (English) | Picture suggestions (English) | Picture suggestions (Dutch) |
+| :---: | :---: | :---: |
+| <img src="docs/screenshots/shopping-list-en.jpg" alt="Shopping list with a banana item" width="220"> | <img src="docs/screenshots/picture-suggestions-en.jpg" alt="English picture suggestions for cheese" width="220"> | <img src="docs/screenshots/picture-suggestions-nl.jpg" alt="Dutch picture suggestions for potatoes" width="220"> |
+
+| Saved picture (Turkish) | Picture suggestions (Turkish) |
+| :---: | :---: |
+| <img src="docs/screenshots/saved-picture-tr.jpg" alt="Turkish item editor with a saved apple picture" width="220"> | <img src="docs/screenshots/picture-suggestions-tr.jpg" alt="Turkish picture suggestions for quince" width="220"> |
+
+## The app
+
+Create a shopping list, add pictures if you like, and share it with a link. The list stays in your own browser and nobody needs an account.
 
 ### Shopping list
 
@@ -75,17 +100,7 @@ Dutch and Turkish searches can use an English Wikipedia title as a fallback.
 Wikimedia Commons and Openverse are also searched with that English title when
 available, so results can include images shared across languages.
 
-## Screenshots
-
-| Shopping list (English) | Picture suggestions (English) | Picture suggestions (Dutch) |
-| :---: | :---: | :---: |
-| <img src="docs/screenshots/shopping-list-en.jpg" alt="Shopping list with a banana item" width="220"> | <img src="docs/screenshots/picture-suggestions-en.jpg" alt="English picture suggestions for cheese" width="220"> | <img src="docs/screenshots/picture-suggestions-nl.jpg" alt="Dutch picture suggestions for potatoes" width="220"> |
-
-| Saved picture (Turkish) | Picture suggestions (Turkish) |
-| :---: | :---: |
-| <img src="docs/screenshots/saved-picture-tr.jpg" alt="Turkish item editor with a saved apple picture" width="220"> | <img src="docs/screenshots/picture-suggestions-tr.jpg" alt="Turkish picture suggestions for quince" width="220"> |
-
-## Data and privacy
+### Data and privacy
 
 Your own list stays in the browser on your device. Picture search sends the item
 name to external picture services.
@@ -98,7 +113,36 @@ them. Without Supabase, the shared data is carried in the link's URL fragment.
 The app's SQLite statements are fixed strings. Item names, image data, and IDs
 are passed as bound values rather than interpolated into SQL.
 
-## Set up short share links (optional)
+### Requirements and limitations
+
+- The app runs in the browser; only shared short links use a hosted database.
+- Google Fonts and the picture search services are external and need network
+  access. Picture search always requires a connection.
+- The SQLite database is exported and saved to IndexedDB after each change,
+  which is suitable for personal shopping lists rather than large datasets.
+- Persisted browser storage is specific to the browser and device where the
+  list was created. Clearing site data removes the local list.
+
+## Run it
+
+You need Node.js 22.12 or newer.
+
+```sh
+npm ci
+npm run dev
+```
+
+| Command | What it does |
+| --- | --- |
+| `npm run dev` | Development server with instant reload |
+| `npm run build` | Production build in `dist/` |
+| `npm run preview` | Serves the production build |
+| `npm run lint` / `npm run format` | Check or fix style with Biome |
+| `npm run typecheck` | TypeScript in strict mode |
+| `npm test` | Unit tests |
+| `npm run test:e2e` | Browser tests (run `npx playwright install chromium` once) |
+
+### Set up short share links (optional)
 
 1. Create a project at [supabase.com](https://supabase.com).
 2. In **SQL Editor**, run [`supabase/setup.sql`](supabase/setup.sql).
@@ -112,7 +156,41 @@ creating a list or reading one by its ID. Anyone with the publishable key can
 still create lists, so watch your usage. Free Supabase projects may be paused
 after a period of inactivity.
 
-## Architecture
+## Versions
+
+| Version | What changed | Code |
+| :---: | :--- | :---: |
+| **1.0.1** | Tests and deployment run separately. Automatic versions and live badges | [compare](https://github.com/celikgumusdag/shoppie/compare/a9cc17a...c236ab4) |
+| **1.0.0** | First numbered version: lists with pictures, sharing by short link, three languages, app-like design and a home screen icon | [code](https://github.com/celikgumusdag/shoppie/tree/a9cc17a) |
+
+`package.json` holds the version, and the badge at the top reads it from there. You do not have to do anything for a new version:
+
+- Every deployment raises the last number by one and adds a row to this table from the commit messages. It does so in a commit of its own, so run `git pull` before your next push.
+- For a bigger step, run `npm version minor --no-git-tag-version` (or `major`) and commit it. The deployment then keeps that number.
+
+## Publish on GitHub Pages
+
+Two separate workflows handle every push to `main`:
+
+| Workflow | What it does |
+| :--- | :--- |
+| `.github/workflows/test.yml` | Lint, types, unit and browser tests. Also runs on pull requests |
+| `.github/workflows/deploy.yml` | Starts once Test has passed: raises the version, builds and publishes to GitHub Pages |
+
+Nothing is published if a check fails. To publish `main` again without a new version, run Deploy by hand from the Actions tab.
+
+Pages needs **GitHub Actions** chosen under Settings → Pages.
+
+### Updates and caching
+
+Built files carry a content hash in their names, so browsers cannot reuse old
+ones. Each deployment also writes `version.json`; an open page checks it when you
+return and reloads if a newer version exists. Locally, this check is inactive.
+
+If a deployment fails with "Deployment failed, try again later", check
+[GitHub Status](https://www.githubstatus.com) and re-run the workflow.
+
+## How it works
 
 Shoppie is plain TypeScript with no UI framework, built with Vite.
 
@@ -134,7 +212,7 @@ flowchart TD
 - **SQLite** (sql.js) is bundled with the app and only downloaded for your own list, not for shared links.
 - **Services** (storage, pictures, sharing) don't know about the interface and are unit tested in Node.
 
-## Project structure
+### Project structure
 
 ```text
 src/
@@ -154,63 +232,9 @@ supabase/      # Database setup for short links
 index.html     # Markup and the update check
 ```
 
-## Run locally
+## Contributing
 
-You need Node.js 22.12 or newer.
-
-```sh
-npm ci
-npm run dev
-```
-
-| Command | What it does |
-| --- | --- |
-| `npm run dev` | Development server with instant reload |
-| `npm run build` | Production build in `dist/` |
-| `npm run preview` | Serves the production build |
-| `npm run lint` / `npm run format` | Check or fix style with Biome |
-| `npm run typecheck` | TypeScript in strict mode |
-| `npm test` | Unit tests |
-| `npm run test:e2e` | Browser tests (run `npx playwright install chromium` once) |
-
-## Deploy to GitHub Pages
-
-Two separate workflows handle every push to `main`:
-
-| Workflow | What it does |
-| :--- | :--- |
-| [Test](.github/workflows/test.yml) | Lint, types, unit and browser tests. Also runs on pull requests |
-| [Deploy](.github/workflows/deploy.yml) | Starts once Test has passed: raises the patch version, builds and publishes to GitHub Pages |
-
-Nothing is published if a check fails. To publish `main` again without a new version, run Deploy by hand from the Actions tab.
-
-In the repository settings, set **Settings → Pages → Build and
-deployment → Source** to **GitHub Actions**.
-
-### Versions
-
-`package.json` holds the version, and the badge at the top reads it from there. Each deployment raises the last number by one (1.0.1, 1.0.2, 1.0.3) in a commit of its own, so run `git pull` before your next push. For a bigger step, run `npm version minor --no-git-tag-version` (or `major`) and commit; the deployment then adds its patch step on top.
-
-### Updates and caching
-
-Built files carry a content hash in their names, so browsers cannot reuse old
-ones. Each deployment also writes `version.json`; an open page checks it when you
-return and reloads if a newer version exists. Locally, this check is inactive.
-
-If a deployment fails with "Deployment failed, try again later", check
-[GitHub Status](https://www.githubstatus.com) and re-run the workflow.
-
-See [CONTRIBUTING.md](CONTRIBUTING.md) to propose a change.
-
-## Requirements and limitations
-
-- The app runs in the browser; only shared short links use a hosted database.
-- Google Fonts and the picture search services are external and need network
-  access. Picture search always requires a connection.
-- The SQLite database is exported and saved to IndexedDB after each change,
-  which is suitable for personal shopping lists rather than large datasets.
-- Persisted browser storage is specific to the browser and device where the
-  list was created. Clearing site data removes the local list.
+Bug reports and pull requests are welcome; see [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## License
 
