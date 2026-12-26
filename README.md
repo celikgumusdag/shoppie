@@ -168,6 +168,7 @@ after a period of inactivity.
 
 | Version | What changed | Code |
 | :---: | :--- | :---: |
+| **1.0.5** | Bigger Play button | [compare](https://github.com/celikgumusdag/shoppie/compare/7c67803...1c27c4d) |
 | **1.0.4** | CI and Deploy badges under the Play button | [compare](https://github.com/celikgumusdag/shoppie/compare/0ba4fa9...88214b3) |
 | **1.0.3** | Status badges on top, a Play button, contributing and requirements pages | [compare](https://github.com/celikgumusdag/shoppie/compare/f1aa328...b7c5b97) |
 | **1.0.2** | One page layout for every project, with automatic version notes | [compare](https://github.com/celikgumusdag/shoppie/compare/b7a206f...b1d4114) |
