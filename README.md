@@ -1,5 +1,9 @@
 # Shoppie
 
+[![CI and deploy](https://github.com/celikgumusdag/shoppie/actions/workflows/pages.yml/badge.svg)](https://github.com/celikgumusdag/shoppie/actions/workflows/pages.yml)
+![TypeScript](https://img.shields.io/badge/TypeScript-strict-3178c6)
+![No framework](https://img.shields.io/badge/framework-none-success)
+
 Shoppie is a mobile-first shopping list web app. Create and manage a list, add
 optional pictures, and keep the list stored locally in your browser. Users need
 no account. The app is a static site; an optional Supabase project stores shared
@@ -95,7 +99,7 @@ are passed as bound values rather than interpolated into SQL.
 1. Create a project at [supabase.com](https://supabase.com).
 2. In **SQL Editor**, run [`supabase/setup.sql`](supabase/setup.sql).
 3. Put your project URL and **publishable** key at the top of
-   `src/share/ShortLinkStore.js`. If you fork this repository, replace the
+   `src/config.ts`. If you fork this repository, replace the
    values that are there with your own.
 
 The publishable key is designed to be public. Never commit the secret key or the
@@ -104,109 +108,90 @@ creating a list or reading one by its ID. Anyone with the publishable key can
 still create lists, so watch your usage. Free Supabase projects may be paused
 after a period of inactivity.
 
+## Architecture
+
+Shoppie is plain TypeScript with no UI framework, built with Vite.
+
+```mermaid
+flowchart TD
+  main --> App
+  App --> Own["OwnListPage"]
+  App --> Shared["SharedListPage"]
+  App --> Editor["ItemEditor + PictureSuggestions"]
+  Own --> Repo["ItemRepository (SQLite)"]
+  Own --> Share["ShareSheet"]
+  Repo --> IDB[(IndexedDB)]
+  Share --> Links["Supabase or link in the URL"]
+  Shared --> Progress["SharedListProgress"]
+  Editor --> Pictures["Wikipedia, Commons, Openverse"]
+```
+
+- **Two pages, one interface:** your own list and a shared one both implement `ListPage`.
+- **SQLite** (sql.js) is bundled with the app and only downloaded for your own list, not for shared links.
+- **Services** (storage, pictures, sharing) don't know about the interface and are unit tested in Node.
+
 ## Project structure
 
 ```text
-shoppie/
-├── .github/
-│   └── workflows/
-│       └── pages.yml              # GitHub Pages deployment
-├── .gitignore
-├── LICENSE                        # MIT license
-├── docs/
-│   └── screenshots/
-│       ├── shopping-list-en.jpg
-│       ├── picture-suggestions-en.jpg
-│       ├── picture-suggestions-nl.jpg
-│       ├── saved-picture-tr.jpg
-│       └── picture-suggestions-tr.jpg
-├── index.html                     # App page and entry point
-├── README.md                      # Project guide
-├── src/
-│   ├── app/
-│   │   └── ShoppieApp.js          # App lifecycle and UI coordination
-│   ├── data/
-│   │   ├── IndexedDbStorage.js    # IndexedDB persistence
-│   │   └── ItemRepository.js      # ShoppingItem model and SQLite operations
-│   ├── languages/
-│   │   ├── en.js                  # English strings
-│   │   ├── nl.js                  # Dutch strings
-│   │   ├── tr.js                  # Turkish strings
-│   │   └── index.js               # Translation lookup
-│   ├── media/
-│   │   ├── ImageProcessor.js      # Local image loading and compression
-│   │   └── PictureSuggestService.js # External picture search
-│   ├── share/
-│   │   ├── ShortLinkStore.js      # Short links through Supabase
-│   │   ├── SharedListLink.js      # Snapshot link encoding and validation
-│   │   └── SharedListProgress.js # Recipient-local bought status
-│   ├── styles/
-│   │   └── app.css                # Layout, themes, and component styling
-│   └── ui/
-│       ├── PictureViewer.js       # Enlarged shared-list pictures
-│       ├── GestureController.js   # Swipe, hold, and keyboard interactions
-│       └── ListRenderer.js        # Shopping list and count rendering
-├── supabase/
-│   └── setup.sql                  # Shared-list table and functions
-└── tests/
-    ├── ItemRepository.test.js     # Repository tests
-    ├── SharedListLink.test.js     # Snapshot link tests
-    └── SharedListProgress.test.js # Recipient-local status tests
+src/
+├── app/       # Composition root and the own / shared list pages
+├── ui/        # Editor, list, gestures, language menu, dialogs
+├── domain/    # The shopping item
+├── data/      # SQLite repository and IndexedDB persistence
+├── media/     # Picture resizing and picture search
+├── share/     # Share links, share menu, shared-list progress
+├── i18n/      # English, Dutch and Turkish texts
+├── styles/    # One stylesheet per area
+├── config.ts  # Supabase project and tunable numbers
+└── main.ts    # Entry point
+tests/unit/    # Vitest
+tests/e2e/     # Playwright
+supabase/      # Database setup for short links
+index.html     # Markup and the update check
 ```
-
-The app is organized into small ES modules with class-based responsibilities:
-`ShoppieApp` coordinates the UI, the renderer and gesture controller manage
-list presentation and interaction, and the data and media modules handle
-persistence and images separately.
 
 ## Run locally
 
-Serve the project over HTTP; opening `index.html` directly with `file://` will
-not work because the app uses ES modules and loads sql.js WebAssembly.
+You need Node.js 22.12 or newer.
 
 ```sh
-# Python
-python -m http.server 8080
-
-# Node
-npx serve . -l 8080
+npm ci
+npm run dev
 ```
 
-Then open <http://localhost:8080>.
-
-## Run tests
-
-The tests use lightweight fakes for SQLite and browser storage. Run them with Node:
-
-```sh
-node tests/ItemRepository.test.js
-node tests/SharedListLink.test.js
-node tests/SharedListProgress.test.js
-```
+| Command | What it does |
+| --- | --- |
+| `npm run dev` | Development server with instant reload |
+| `npm run build` | Production build in `dist/` |
+| `npm run preview` | Serves the production build |
+| `npm run lint` / `npm run format` | Check or fix style with Biome |
+| `npm run typecheck` | TypeScript in strict mode |
+| `npm test` | Unit tests |
+| `npm run test:e2e` | Browser tests (run `npx playwright install chromium` once) |
 
 ## Deploy to GitHub Pages
 
-The workflow in `.github/workflows/pages.yml` deploys the static site when
-changes are pushed to `main`; it can also be started manually from the Actions
-tab. In the repository settings, set **Settings → Pages → Build and deployment
-→ Source** to **GitHub Actions**.
+Every push to `main` runs [the workflow](.github/workflows/pages.yml): lint, type
+check, unit and browser tests, build, then deployment. Nothing is published if a
+check fails. In the repository settings, set **Settings → Pages → Build and
+deployment → Source** to **GitHub Actions**.
 
 ### Updates and caching
 
-On each deployment the workflow renames `src/` to `src-<commit>/`, updates the
-paths in `index.html`, and writes `version.json`. This stops browsers reusing
-old app files. An open page checks the version when you return to it and reloads
-if a newer one exists. Locally, this check is inactive.
+Built files carry a content hash in their names, so browsers cannot reuse old
+ones. Each deployment also writes `version.json`; an open page checks it when you
+return and reloads if a newer version exists. Locally, this check is inactive.
 
 If a deployment fails with "Deployment failed, try again later", check
 [GitHub Status](https://www.githubstatus.com) and re-run the workflow.
 
+See [CONTRIBUTING.md](CONTRIBUTING.md) to propose a change.
+
 ## Requirements and limitations
 
 - The app runs in the browser; only shared short links use a hosted database.
-- sql.js, Google Fonts, and picture search services are loaded from external
-  sources and require network access when fetched. Picture search always
-  requires a connection.
+- Google Fonts and the picture search services are external and need network
+  access. Picture search always requires a connection.
 - The SQLite database is exported and saved to IndexedDB after each change,
   which is suitable for personal shopping lists rather than large datasets.
 - Persisted browser storage is specific to the browser and device where the
