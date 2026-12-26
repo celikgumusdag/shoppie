@@ -1,8 +1,11 @@
 # Shoppie
 
-[![CI and deploy](https://github.com/celikgumusdag/shoppie/actions/workflows/pages.yml/badge.svg)](https://github.com/celikgumusdag/shoppie/actions/workflows/pages.yml)
-![TypeScript](https://img.shields.io/badge/TypeScript-strict-3178c6)
-![No framework](https://img.shields.io/badge/framework-none-success)
+[![CI status](https://img.shields.io/github/actions/workflow/status/celikgumusdag/shoppie/test.yml?branch=main&label=CI&logo=githubactions&logoColor=white)](https://github.com/celikgumusdag/shoppie/actions/workflows/test.yml)
+[![Deploy status](https://img.shields.io/github/actions/workflow/status/celikgumusdag/shoppie/deploy.yml?branch=main&label=Deploy&logo=githubactions&logoColor=white)](https://github.com/celikgumusdag/shoppie/actions/workflows/deploy.yml)
+[![Version](https://img.shields.io/github/package-json/v/celikgumusdag/shoppie?label=version&color=f59e0b)](https://github.com/celikgumusdag/shoppie/commits/main)
+![No UI framework](https://img.shields.io/badge/framework-none-success)
+[![Vite version](https://img.shields.io/github/package-json/dependency-version/celikgumusdag/shoppie/dev/vite?label=Vite&logo=vite&logoColor=white&color=646cff)](https://vite.dev)
+[![TypeScript version](https://img.shields.io/github/package-json/dependency-version/celikgumusdag/shoppie/dev/typescript?label=TypeScript&logo=typescript&logoColor=white&color=3178c6)](https://www.typescriptlang.org)
 
 Shoppie is a mobile-first shopping list web app. Create and manage a list, add
 optional pictures, and keep the list stored locally in your browser. Users need
@@ -172,10 +175,21 @@ npm run dev
 
 ## Deploy to GitHub Pages
 
-Every push to `main` runs [the workflow](.github/workflows/pages.yml): lint, type
-check, unit and browser tests, build, then deployment. Nothing is published if a
-check fails. In the repository settings, set **Settings → Pages → Build and
+Two separate workflows handle every push to `main`:
+
+| Workflow | What it does |
+| :--- | :--- |
+| [Test](.github/workflows/test.yml) | Lint, types, unit and browser tests. Also runs on pull requests |
+| [Deploy](.github/workflows/deploy.yml) | Starts once Test has passed: raises the patch version, builds and publishes to GitHub Pages |
+
+Nothing is published if a check fails. To publish `main` again without a new version, run Deploy by hand from the Actions tab.
+
+In the repository settings, set **Settings → Pages → Build and
 deployment → Source** to **GitHub Actions**.
+
+### Versions
+
+`package.json` holds the version, and the badge at the top reads it from there. Each deployment raises the last number by one (1.0.1, 1.0.2, 1.0.3) in a commit of its own, so run `git pull` before your next push. For a bigger step, run `npm version minor --no-git-tag-version` (or `major`) and commit; the deployment then adds its patch step on top.
 
 ### Updates and caching
 
