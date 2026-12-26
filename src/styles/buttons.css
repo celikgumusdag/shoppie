@@ -2,9 +2,9 @@ button,
 .file {
   font: 700 0.95rem Manrope, system-ui, sans-serif;
   min-height: 44px;
-  border-radius: 10px;
-  border: 1px solid var(--line);
-  background: var(--card);
+  border-radius: 14px;
+  border: 1px solid transparent;
+  background: var(--field);
   color: var(--ink);
   padding: 0 14px;
   cursor: pointer;
@@ -35,20 +35,45 @@ button:disabled {
 #empty {
   text-align: center;
   color: var(--mute);
-  padding: 72px 24px;
-  line-height: 2.2;
+  padding: 64px 24px;
+  line-height: 1.8;
+}
+
+#empty::before {
+  content: "🛒";
+  display: grid;
+  place-items: center;
+  width: 104px;
+  height: 104px;
+  margin: 0 auto 20px;
+  border-radius: 50%;
+  background: var(--card);
+  box-shadow: var(--shadow);
+  font-size: 2.8rem;
+}
+
+#empty strong {
+  color: var(--ink);
+  font-size: 1.2rem;
 }
 
 #add {
   position: fixed;
-  right: max(16px, calc(50% - 268px));
-  bottom: calc(20px + env(safe-area-inset-bottom));
-  width: 84px;
-  height: 84px;
-  border-radius: 50%;
-  padding: 0;
-  display: grid;
-  place-items: center;
-  border: 2px solid var(--act);
-  box-shadow: 0 6px 18px #0005;
+  left: 16px;
+  right: 16px;
+  bottom: calc(16px + env(safe-area-inset-bottom));
+  max-width: 528px;
+  margin: 0 auto;
+  min-height: 58px;
+  border-radius: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-size: 1.1rem;
+  box-shadow: 0 8px 22px #0b3d2a55;
+}
+
+button:active:not(:disabled) {
+  filter: brightness(0.94);
 }

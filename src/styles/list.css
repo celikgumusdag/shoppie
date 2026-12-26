@@ -6,8 +6,8 @@ ul {
 li {
   position: relative;
   overflow: hidden;
-  border-radius: 14px;
-  margin-bottom: 8px;
+  border-radius: 18px;
+  margin-bottom: 10px;
 }
 
 li::before {
@@ -40,12 +40,11 @@ li.left::before {
   display: flex;
   align-items: center;
   gap: 14px;
-  min-height: 92px;
+  min-height: 84px;
   background: var(--card);
-  border: 1px solid var(--line);
-  border-radius: 14px;
-  padding: 10px 12px 10px 20px;
-  box-shadow: 0 1px 3px #0000000f;
+  border-radius: 18px;
+  padding: 10px 14px 10px 10px;
+  box-shadow: var(--shadow);
   touch-action: pan-y;
   user-select: none;
   -webkit-user-select: none;
@@ -67,19 +66,24 @@ li.left::before {
 
 .done .card::after {
   content: "✓";
-  font-size: 1.4rem;
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
   font-weight: 800;
-  color: var(--act);
-  padding-right: 8px;
+  background: var(--green);
+  color: var(--on);
 }
 
 .pic {
-  width: 68px;
-  height: 68px;
-  border-radius: 10px;
+  width: 64px;
+  height: 64px;
+  border-radius: 14px;
   object-fit: cover;
   flex: none;
-  background: var(--line);
+  background: var(--field);
   display: grid;
   place-items: center;
   font-weight: 800;
@@ -105,9 +109,7 @@ li.left::before {
   min-width: 0;
   overflow-wrap: anywhere;
   font-weight: 700;
-  font-size: 1.3rem;
-  text-align: center;
-  padding-right: 24px;
+  font-size: 1.2rem;
 }
 
 .done .name {

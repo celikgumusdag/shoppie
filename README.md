@@ -51,6 +51,7 @@ lists so that share links stay short.
 - A shared list is a snapshot: the recipient can swipe right to mark items
   bought, which is saved only in their browser and not synced back.
 - Tap a picture, on your own list or a shared one, to see it larger; tap again to close it.
+- Add it to your home screen to open it like an app, without browser bars.
 - Use the home icon on a shared page to return to the recipient's own list.
 - Send the link through the device's native share dialog, or copy it to the
   clipboard when native sharing is unavailable.

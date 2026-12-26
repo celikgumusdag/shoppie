@@ -1,12 +1,40 @@
 dialog {
   border: 0;
-  border-radius: 20px 20px 0 0;
-  padding: 20px 20px calc(20px + env(safe-area-inset-bottom));
+  border-radius: 26px 26px 0 0;
+  padding: 12px 20px calc(20px + env(safe-area-inset-bottom));
   width: 100%;
   max-width: 560px;
   margin: auto auto 0;
   background: var(--card);
   color: var(--ink);
+}
+
+dialog[open] {
+  animation: sheet-up 0.22s ease-out;
+}
+
+/* The grab handle of a bottom sheet */
+dialog::before {
+  content: "";
+  display: block;
+  width: 40px;
+  height: 5px;
+  margin: 0 auto 14px;
+  border-radius: 3px;
+  background: var(--line);
+}
+
+@keyframes sheet-up {
+  from {
+    transform: translateY(40px);
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  dialog[open] {
+    animation: none;
+  }
 }
 
 dialog::backdrop {
@@ -25,8 +53,8 @@ h2 {
   font: 500 1.15rem Manrope, system-ui, sans-serif;
   padding: 16px;
   border-radius: 12px;
-  border: 1px solid var(--line);
-  background: var(--bg);
+  border: 1px solid transparent;
+  background: var(--field);
   color: var(--ink);
 }
 
@@ -36,7 +64,7 @@ h2 {
   align-items: center;
   justify-content: center;
   position: relative;
-  border-style: dashed;
+  border: 1px dashed var(--mute);
 }
 
 .file input {
@@ -57,5 +85,5 @@ h2 {
   object-fit: contain;
   margin: 10px 0;
   border-radius: 10px;
-  background: var(--bg);
+  background: var(--field);
 }

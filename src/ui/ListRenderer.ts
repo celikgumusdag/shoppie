@@ -32,6 +32,10 @@ function renderSummary(items: ListItem[], shared: boolean, lang: string): void {
   byId('count').textContent = items.length
     ? t(lang, 'count', { remaining, total: items.length })
     : t(lang, 'emptyCount');
+  const progress = byId('progress');
+  progress.hidden = !items.length;
+  const bar = progress.firstElementChild as HTMLElement;
+  bar.style.width = `${items.length ? (100 * (items.length - remaining)) / items.length : 0}%`;
   byId('empty').hidden = Boolean(items.length);
   byId('clear').hidden = shared || !items.length;
   const hint = byId('hint');
