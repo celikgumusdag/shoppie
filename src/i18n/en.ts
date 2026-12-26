@@ -42,7 +42,6 @@ const en = {
   invalidSharedList: 'This shared list link is invalid.',
   sharedSnapshot: 'Shared list',
   closeLabel: 'Close',
-  sharedHint: 'Swipe right to mark an item bought or not bought. Tap a picture to enlarge it.',
   sharedItemAria: '{name}{status}. Space marks bought or not bought.',
   sharedProgressLoadFailed: 'Could not load this device’s bought status. Changes may not persist.',
   sharedProgressSaveFailed: 'Could not save the bought status on this device.',

@@ -18,7 +18,7 @@ export function renderList<T extends ListItem>(items: T[], view: ListView<T>): v
       status: item.done ? `, ${t(lang, 'bought')}` : '',
     });
     const { li, card, picture } = itemCard(item, label);
-    if (view.shared) makeZoomable(picture, item, t(lang, 'closeLabel'));
+    makeZoomable(picture, item, t(lang, 'closeLabel'));
     attachGestures(li, card, item, view.actions(item));
     return li;
   });
@@ -35,10 +35,6 @@ function renderSummary(items: ListItem[], shared: boolean, lang: string): void {
   byId('empty').hidden = Boolean(items.length);
   byId('clear').hidden = shared || !items.length;
   const hint = byId('hint');
-  if (shared) {
-    hint.textContent = t(lang, 'sharedHint');
-    hint.hidden = false;
-  } else {
-    hint.hidden = !items.length;
-  }
+  // The hint explains deleting and editing, which a shared list doesn't allow.
+  hint.hidden = shared || !items.length;
 }

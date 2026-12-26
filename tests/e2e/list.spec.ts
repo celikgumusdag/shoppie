@@ -48,3 +48,16 @@ test('switches the whole interface to Dutch and remembers it', async ({ app }) =
   await app.reload();
   await expect(app.locator('html')).toHaveAttribute('lang', 'nl');
 });
+
+test('enlarges a picture on your own list when it is tapped', async ({ app }) => {
+  await app.locator('#add').click();
+  await app.locator('#name').fill('apple');
+  await app.locator('#save').click();
+  await app.locator('#picks button').first().click();
+
+  await card(app, 'apple').locator('img').click();
+  await expect(app.locator('dialog.viewer')).toBeVisible();
+  await app.locator('dialog.viewer button').click();
+  await expect(app.locator('dialog.viewer')).toBeHidden();
+  await expect(app.locator('#editor')).toBeHidden();
+});

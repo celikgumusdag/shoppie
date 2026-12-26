@@ -14,10 +14,10 @@
 @media (prefers-color-scheme: dark) {
   :root {
     --bg: #101714;
-    --card: #19231e;
+    --card: #24322b;
     --ink: #eaf0ec;
     --mute: #9cada4;
-    --line: #2b3932;
+    --line: #465a4f;
     --act: #8fd3b6;
     --red: #ff8e82;
   }

@@ -44,8 +44,6 @@ const tr: Record<MessageKey, string> = {
   invalidSharedList: 'Paylaşılan liste bağlantısı geçersiz.',
   sharedSnapshot: 'Paylaşılan liste',
   closeLabel: 'Kapat',
-  sharedHint:
-    'Bir öğeyi alındı veya alınmadı olarak işaretlemek için sağa kaydırın. Büyütmek için resme dokunun.',
   sharedItemAria: '{name}{status}. Boşluk tuşu öğeyi alındı veya alınmadı olarak işaretler.',
   sharedProgressLoadFailed:
     'Bu cihazdaki satın alma durumu yüklenemedi. Değişiklikler kaydedilmeyebilir.',

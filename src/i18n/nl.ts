@@ -45,8 +45,6 @@ const nl: Record<MessageKey, string> = {
   invalidSharedList: 'Deze gedeelde lijstlink is ongeldig.',
   sharedSnapshot: 'Gedeelde lijst',
   closeLabel: 'Sluiten',
-  sharedHint:
-    'Veeg naar rechts om een item als gekocht of niet gekocht te markeren. Tik op een foto om te vergroten.',
   sharedItemAria: '{name}{status}. Met spatie markeer je het als gekocht of niet gekocht.',
   sharedProgressLoadFailed:
     'De gekochte status op dit apparaat kon niet worden geladen. Wijzigingen worden mogelijk niet bewaard.',
