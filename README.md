@@ -15,7 +15,7 @@
 </p>
 
 <p align="center">
-  <a href="https://celikgumusdag.github.io/shoppie/"><img src="https://img.shields.io/badge/%E2%96%B6_Open_it-2ea44f" alt="Open it" height="28"></a>
+  <a href="https://celikgumusdag.github.io/shoppie/"><img src="https://img.shields.io/badge/%E2%96%B6_Open_it-2ea44f" alt="Open it" height="44"></a>
 </p>
 
 <p align="center">
