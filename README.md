@@ -129,7 +129,7 @@ are passed as bound values rather than interpolated into SQL.
 - Persisted browser storage is specific to the browser and device where the
   list was created. Clearing site data removes the local list.
 
-## Run it
+## Local development
 
 See [REQUIREMENTS.md](REQUIREMENTS.md) for everything you need.
 
@@ -164,7 +164,7 @@ creating a list or reading one by its ID. Anyone with the publishable key can
 still create lists, so watch your usage. Free Supabase projects may be paused
 after a period of inactivity.
 
-## How it works
+## Architecture
 
 Shoppie is plain TypeScript with no UI framework, built with Vite.
 
