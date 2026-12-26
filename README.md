@@ -5,8 +5,8 @@
 <h1 align="center">Shoppie</h1>
 
 <p align="center">
-  <a href="https://github.com/celikgumusdag/shoppie/blob/main/package.json"><img src="https://img.shields.io/github/package-json/v/celikgumusdag/shoppie?label=Version&amp;color=f59e0b" alt="Version"></a>
-  <a href="#versions"><img src="https://img.shields.io/badge/Version_notes-8b5bd1" alt="Version notes"></a>
+  <a href="https://github.com/celikgumusdag/shoppie/blob/main/package.json"><img src="https://img.shields.io/github/package-json/v/celikgumusdag/shoppie?label=Version&amp;color=f59e0b&amp;style=for-the-badge" alt="Version"></a>
+  <a href="#versions"><img src="https://img.shields.io/badge/Version_notes-8b5bd1?style=for-the-badge" alt="Version notes"></a>
 </p>
 
 <p align="center">
@@ -20,15 +20,15 @@
 
 <p align="center">
   <br>
-  <a href="https://github.com/celikgumusdag/shoppie/actions/workflows/test.yml"><img src="https://img.shields.io/github/actions/workflow/status/celikgumusdag/shoppie/test.yml?branch=main&amp;label=CI&amp;logo=githubactions&amp;logoColor=white" alt="CI status"></a>
-  <a href="https://github.com/celikgumusdag/shoppie/actions/workflows/deploy.yml"><img src="https://img.shields.io/github/actions/workflow/status/celikgumusdag/shoppie/deploy.yml?branch=main&amp;label=Deploy&amp;logo=githubactions&amp;logoColor=white" alt="Deploy status"></a>
+  <a href="https://github.com/celikgumusdag/shoppie/actions/workflows/test.yml"><img src="https://img.shields.io/github/actions/workflow/status/celikgumusdag/shoppie/test.yml?branch=main&amp;label=CI&amp;logo=githubactions&amp;logoColor=white&amp;style=for-the-badge" alt="CI status"></a>
+  <a href="https://github.com/celikgumusdag/shoppie/actions/workflows/deploy.yml"><img src="https://img.shields.io/github/actions/workflow/status/celikgumusdag/shoppie/deploy.yml?branch=main&amp;label=Deploy&amp;logo=githubactions&amp;logoColor=white&amp;style=for-the-badge" alt="Deploy status"></a>
   <br>
   <br>
 </p>
 
 <p align="center">
-  <a href="https://vite.dev"><img src="https://img.shields.io/github/package-json/dependency-version/celikgumusdag/shoppie/dev/vite?label=Vite&amp;logo=vite&amp;logoColor=white&amp;color=646cff" alt="Vite version"></a>
-  <a href="https://www.typescriptlang.org"><img src="https://img.shields.io/github/package-json/dependency-version/celikgumusdag/shoppie/dev/typescript?label=TypeScript&amp;logo=typescript&amp;logoColor=white&amp;color=3178c6" alt="TypeScript version"></a>
+  <a href="https://vite.dev"><img src="https://img.shields.io/github/package-json/dependency-version/celikgumusdag/shoppie/dev/vite?label=Vite&amp;logo=vite&amp;logoColor=white&amp;color=646cff&amp;style=for-the-badge" alt="Vite version"></a>
+  <a href="https://www.typescriptlang.org"><img src="https://img.shields.io/github/package-json/dependency-version/celikgumusdag/shoppie/dev/typescript?label=TypeScript&amp;logo=typescript&amp;logoColor=white&amp;color=3178c6&amp;style=for-the-badge" alt="TypeScript version"></a>
 </p>
 
 ## Screenshots
