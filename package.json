@@ -1,0 +1,21 @@
+{
+  "name": "shoppie",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Mobile-first shopping list with pictures and share links",
+  "license": "MIT",
+  "author": "Çelik Gümüşdağ <celikgumusdag@gmail.com>",
+  "type": "module",
+  "engines": {
+    "node": ">=22.12"
+  },
+  "scripts": {
+    "test:e2e": "playwright test"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.66.1"
+  },
+  "dependencies": {
+    "sql.js": "^1.10.3"
+  }
+}
