@@ -1,0 +1,17 @@
+# Versions
+
+| Version | What changed | Code |
+| :---: | :--- | :---: |
+| **1.0.7** | Larger badges | [compare](https://github.com/celikgumusdag/shoppie/compare/d89594f...5a65ace) |
+| **1.0.6** | A Play button that is really bigger | [compare](https://github.com/celikgumusdag/shoppie/compare/2cfce26...4fe5b1c) |
+| **1.0.5** | Bigger Play button | [compare](https://github.com/celikgumusdag/shoppie/compare/7c67803...1c27c4d) |
+| **1.0.4** | CI and Deploy badges under the Play button | [compare](https://github.com/celikgumusdag/shoppie/compare/0ba4fa9...88214b3) |
+| **1.0.3** | Status badges on top, a Play button, contributing and requirements pages | [compare](https://github.com/celikgumusdag/shoppie/compare/f1aa328...b7c5b97) |
+| **1.0.2** | One page layout for every project, with automatic version notes | [compare](https://github.com/celikgumusdag/shoppie/compare/b7a206f...b1d4114) |
+| **1.0.1** | Tests and deployment run separately. Automatic versions and live badges | [compare](https://github.com/celikgumusdag/shoppie/compare/a9cc17a...c236ab4) |
+| **1.0.0** | First numbered version: lists with pictures, sharing by short link, three languages, app-like design and a home screen icon | [code](https://github.com/celikgumusdag/shoppie/tree/a9cc17a) |
+
+`package.json` holds the version, and the badge in the README reads it from there. You do not have to do anything for a new version:
+
+- Every deployment raises the last number by one and adds a row to this table from the commit messages. It does so in a commit of its own, so run `git pull` before your next push.
+- For a bigger step, run `npm version minor --no-git-tag-version` (or `major`) and commit it. The deployment then keeps that number.

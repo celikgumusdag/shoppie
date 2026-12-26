@@ -6,7 +6,7 @@
 
 <p align="center">
   <a href="https://github.com/celikgumusdag/shoppie/blob/main/package.json"><img src="https://img.shields.io/github/package-json/v/celikgumusdag/shoppie?label=Version&amp;color=f59e0b&amp;style=for-the-badge" alt="Version"></a>
-  <a href="#versions"><img src="https://img.shields.io/badge/Version_notes-8b5bd1?style=for-the-badge" alt="Version notes"></a>
+  <a href="https://github.com/celikgumusdag/shoppie/blob/main/VERSIONS.md"><img src="https://img.shields.io/badge/Version_notes-8b5bd1?style=for-the-badge" alt="Version notes"></a>
 </p>
 
 <p align="center">
@@ -164,46 +164,6 @@ creating a list or reading one by its ID. Anyone with the publishable key can
 still create lists, so watch your usage. Free Supabase projects may be paused
 after a period of inactivity.
 
-## Versions
-
-| Version | What changed | Code |
-| :---: | :--- | :---: |
-| **1.0.7** | Larger badges | [compare](https://github.com/celikgumusdag/shoppie/compare/d89594f...5a65ace) |
-| **1.0.6** | A Play button that is really bigger | [compare](https://github.com/celikgumusdag/shoppie/compare/2cfce26...4fe5b1c) |
-| **1.0.5** | Bigger Play button | [compare](https://github.com/celikgumusdag/shoppie/compare/7c67803...1c27c4d) |
-| **1.0.4** | CI and Deploy badges under the Play button | [compare](https://github.com/celikgumusdag/shoppie/compare/0ba4fa9...88214b3) |
-| **1.0.3** | Status badges on top, a Play button, contributing and requirements pages | [compare](https://github.com/celikgumusdag/shoppie/compare/f1aa328...b7c5b97) |
-| **1.0.2** | One page layout for every project, with automatic version notes | [compare](https://github.com/celikgumusdag/shoppie/compare/b7a206f...b1d4114) |
-| **1.0.1** | Tests and deployment run separately. Automatic versions and live badges | [compare](https://github.com/celikgumusdag/shoppie/compare/a9cc17a...c236ab4) |
-| **1.0.0** | First numbered version: lists with pictures, sharing by short link, three languages, app-like design and a home screen icon | [code](https://github.com/celikgumusdag/shoppie/tree/a9cc17a) |
-
-`package.json` holds the version, and the badge at the top reads it from there. You do not have to do anything for a new version:
-
-- Every deployment raises the last number by one and adds a row to this table from the commit messages. It does so in a commit of its own, so run `git pull` before your next push.
-- For a bigger step, run `npm version minor --no-git-tag-version` (or `major`) and commit it. The deployment then keeps that number.
-
-## Publish on GitHub Pages
-
-Two separate workflows handle every push to `main`:
-
-| Workflow | What it does |
-| :--- | :--- |
-| `.github/workflows/test.yml` | Lint, types, unit and browser tests. Also runs on pull requests |
-| `.github/workflows/deploy.yml` | Starts once Test has passed: raises the version, builds and publishes to GitHub Pages |
-
-Nothing is published if a check fails. To publish `main` again without a new version, run Deploy by hand from the Actions tab.
-
-Pages needs **GitHub Actions** chosen under Settings → Pages.
-
-### Updates and caching
-
-Built files carry a content hash in their names, so browsers cannot reuse old
-ones. Each deployment also writes `version.json`; an open page checks it when you
-return and reloads if a newer version exists. Locally, this check is inactive.
-
-If a deployment fails with "Deployment failed, try again later", check
-[GitHub Status](https://www.githubstatus.com) and re-run the workflow.
-
 ## How it works
 
 Shoppie is plain TypeScript with no UI framework, built with Vite.
@@ -245,13 +205,3 @@ tests/e2e/     # Playwright
 supabase/      # Database setup for short links
 index.html     # Markup and the update check
 ```
-
-## Contributing
-
-Bug reports and pull requests are welcome; see [CONTRIBUTING.md](CONTRIBUTING.md).
-
-## License
-
-The code is released under the [MIT License](LICENSE). Pictures from Wikipedia,
-Wikimedia Commons, and Openverse, including those visible in the screenshots,
-keep their own licenses.

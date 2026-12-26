@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
  * Used by the Deploy workflow. Raises the last number of the version in
- * package.json and adds a row to the table under "Versions" in the README,
+ * package.json and adds a row to the table in VERSIONS.md,
  * written from the commit messages since the previous release.
  *
  * If someone already chose a new version by hand, such as 2.1.0, it is kept.
@@ -44,12 +44,12 @@ if (currentVersion() === released) {
 }
 const version = currentVersion();
 
-const readme = readFileSync('README.md', 'utf8');
-if (!readme.includes(TABLE_TOP)) throw new Error('README.md has no version table');
+const notes = readFileSync('VERSIONS.md', 'utf8');
+if (!notes.includes(TABLE_TOP)) throw new Error('VERSIONS.md has no version table');
 const compare = `${REPOSITORY}/compare/${previous.slice(0, 7)}...${git('rev-parse', '--short=7', 'HEAD')}`;
 const row = `| **${version}** | ${whatChanged(subjects) || 'Small changes'} | [compare](${compare}) |\n`;
 writeFileSync(
-  'README.md',
-  readme.replace(TABLE_TOP, () => TABLE_TOP + row),
+  'VERSIONS.md',
+  notes.replace(TABLE_TOP, () => TABLE_TOP + row),
 );
 console.log(version);
