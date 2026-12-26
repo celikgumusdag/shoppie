@@ -1,0 +1,24 @@
+:root {
+  color-scheme: light dark;
+  --bg: #f2f5f1;
+  --card: #fff;
+  --ink: #17201c;
+  --mute: #5f6d66;
+  --line: #dde4de;
+  --green: #14523f;
+  --on: #fff;
+  --act: #14523f;
+  --red: #b3362b;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #101714;
+    --card: #19231e;
+    --ink: #eaf0ec;
+    --mute: #9cada4;
+    --line: #2b3932;
+    --act: #8fd3b6;
+    --red: #ff8e82;
+  }
+}

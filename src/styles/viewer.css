@@ -1,0 +1,5 @@
+dialog.viewer { margin: auto; width: calc(100% - 24px); max-width: 560px; border-radius: 20px; padding: 12px; text-align: center; }
+.viewer img { display: block; width: 100%; max-height: 65vh; object-fit: contain; border-radius: 12px; }
+.viewer p { margin: 12px 0; font-size: 1.5rem; font-weight: 800; overflow-wrap: anywhere; }
+.viewer button { width: 100%; min-height: 52px; }
+.card img.zoom { pointer-events: auto; cursor: zoom-in; }

@@ -1,0 +1,107 @@
+[hidden] {
+  display: none !important;
+}
+
+.actions {
+  display: flex;
+  gap: 10px;
+  flex: none;
+}
+
+#langbox {
+  position: relative;
+  width: 60px;
+  height: 60px;
+}
+
+#langToggle {
+  width: 60px;
+  height: 60px;
+  min-height: 60px;
+  padding: 0;
+  border-radius: 50%;
+  background: #ffffff26;
+  border: 0;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+}
+
+#langToggle:focus-visible {
+  outline: 2px solid #fff;
+}
+
+#flag {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  overflow: hidden;
+}
+
+#flag svg {
+  width: 38px;
+  height: 38px;
+  max-width: none;
+  flex: none;
+}
+
+#langMenu {
+  position: absolute;
+  top: 68px;
+  right: 0;
+  z-index: 20;
+  width: 180px;
+  padding: 6px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--card);
+  box-shadow: 0 8px 24px #0004;
+}
+
+#langMenu button {
+  width: 100%;
+  min-height: 48px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--ink);
+  text-align: left;
+}
+
+#langMenu button:hover,
+#langMenu button:focus-visible {
+  background: var(--line);
+}
+
+#langMenu svg {
+  width: 36px;
+  height: 24px;
+  border-radius: 3px;
+  box-shadow: 0 0 0 1px #0002;
+}
+
+.top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+#share {
+  background: #ffffff26;
+  color: var(--on);
+  border: 0;
+  border-radius: 50%;
+  flex: none;
+  align-self: center;
+  width: 60px;
+  height: 60px;
+  padding: 0;
+  display: grid;
+  place-items: center;
+}

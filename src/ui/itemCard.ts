@@ -1,0 +1,40 @@
+import type { ListItem } from '../domain/ShoppingItem';
+import { createElement } from './createElement';
+import { showPicture } from './showPicture';
+
+/** The visual part of one list row. */
+export function itemCard(item: ListItem, ariaLabel: string) {
+  const li = createElement('li', item.done ? 'done' : '');
+  const card = createElement('div', 'card');
+  const picture = item.picture
+    ? createElement('img', 'pic')
+    : createElement('div', 'pic', item.name.charAt(0).toUpperCase());
+  if (item.picture && picture instanceof HTMLImageElement) {
+    picture.src = item.picture;
+    picture.alt = item.name;
+  }
+
+  card.tabIndex = 0;
+  card.setAttribute('aria-label', ariaLabel);
+  card.append(picture, createElement('span', 'name', item.name));
+  li.append(card);
+  return { li, card, picture };
+}
+
+/** Lets a picture be tapped to see it full size. */
+export function makeZoomable(element: HTMLElement, item: ListItem, closeLabel: string): void {
+  const { picture, name } = item;
+  if (!picture) return;
+  const open = () => showPicture(picture, name, closeLabel);
+  element.classList.add('zoom');
+  element.draggable = false;
+  element.tabIndex = 0;
+  element.setAttribute('role', 'button');
+  element.onclick = open;
+  element.onkeydown = (event) => {
+    if (event.key !== 'Enter' && event.key !== ' ') return;
+    event.preventDefault();
+    event.stopPropagation();
+    open();
+  };
+}

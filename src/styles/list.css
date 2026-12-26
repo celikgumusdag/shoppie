@@ -1,0 +1,120 @@
+ul {
+  list-style: none;
+  padding: 0;
+}
+
+li {
+  position: relative;
+  overflow: hidden;
+  border-radius: 14px;
+  margin-bottom: 8px;
+}
+
+li::before {
+  content: attr(data-label);
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  padding: 0 20px;
+  color: #fff;
+  font-weight: 800;
+}
+
+li.right::before {
+  background: var(--green);
+}
+
+li.right.undo::before {
+  background: #f5c518;
+  color: #17201c;
+}
+
+li.left::before {
+  background: #b3362b;
+  justify-content: flex-end;
+}
+
+.card {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 92px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 10px 12px 10px 20px;
+  box-shadow: 0 1px 3px #0000000f;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  transition: transform 0.2s;
+}
+
+.card.drag {
+  transition: none;
+}
+
+.card.held {
+  transform: scale(0.97);
+}
+
+.card img {
+  pointer-events: none;
+}
+
+.done .card::after {
+  content: "✓";
+  font-size: 1.4rem;
+  font-weight: 800;
+  color: var(--act);
+  padding-right: 8px;
+}
+
+.pic {
+  width: 68px;
+  height: 68px;
+  border-radius: 10px;
+  object-fit: cover;
+  flex: none;
+  background: var(--line);
+  display: grid;
+  place-items: center;
+  font-weight: 800;
+  font-size: 1.5rem;
+  color: var(--mute);
+}
+
+#hint {
+  color: var(--mute);
+  font-size: 0.85rem;
+  text-align: center;
+  margin-bottom: 10px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card {
+    transition: none;
+  }
+}
+
+.name {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  font-weight: 700;
+  font-size: 1.3rem;
+  text-align: center;
+  padding-right: 24px;
+}
+
+.done .name {
+  text-decoration: line-through;
+  color: var(--mute);
+}
+
+.done .pic {
+  opacity: 0.45;
+}

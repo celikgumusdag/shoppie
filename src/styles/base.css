@@ -1,0 +1,16 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+}
+
+/* No pinch or double-tap zoom on touch screens; scrolling still works */
+html {
+  touch-action: pan-x pan-y;
+}
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font: 500 16px/1.4 Manrope, system-ui, sans-serif;
+  padding-bottom: calc(130px + env(safe-area-inset-bottom));
+}

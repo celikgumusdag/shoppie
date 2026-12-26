@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#14523f">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="./src/styles/app.css">
+<link rel="stylesheet" href="./src/styles/main.css">
 <script>
   // Reloads the page when a newer deployment exists. The workflow fills in the version.
   (() => {
@@ -118,15 +118,6 @@
 
 <p id="toast" role="alert" hidden></p>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/sql.js/1.10.3/sql-wasm.js"></script>
-<script type="module">
-  import { ShoppieApp } from './src/app/ShoppieApp.js';
-  // iOS Safari ignores user-scalable=no, so cancel its pinch gesture too
-  if (navigator.maxTouchPoints > 0) {
-    document.addEventListener('gesturestart', event => event.preventDefault());
-  }
-  const app = new ShoppieApp();
-  app.init();
-</script>
+<script type="module" src="./src/main.ts"></script>
 </body>
 </html>

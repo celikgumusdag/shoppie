@@ -1,0 +1,37 @@
+#suggest {
+  margin-top: 12px;
+}
+
+#suggest small {
+  color: var(--mute);
+}
+
+#picks {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin: 8px 0 4px;
+}
+
+#picks button {
+  padding: 0;
+  overflow: hidden;
+  aspect-ratio: 1;
+}
+
+#picks img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+#help {
+  margin: 8px 0;
+}
+
+#web {
+  flex: 1;
+  color: var(--ink);
+  text-decoration: none;
+}
