@@ -168,6 +168,7 @@ after a period of inactivity.
 
 | Version | What changed | Code |
 | :---: | :--- | :---: |
+| **1.0.7** | Larger badges | [compare](https://github.com/celikgumusdag/shoppie/compare/d89594f...5a65ace) |
 | **1.0.6** | A Play button that is really bigger | [compare](https://github.com/celikgumusdag/shoppie/compare/2cfce26...4fe5b1c) |
 | **1.0.5** | Bigger Play button | [compare](https://github.com/celikgumusdag/shoppie/compare/7c67803...1c27c4d) |
 | **1.0.4** | CI and Deploy badges under the Play button | [compare](https://github.com/celikgumusdag/shoppie/compare/0ba4fa9...88214b3) |
