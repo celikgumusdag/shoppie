@@ -16,7 +16,7 @@ export class ListRepository {
   }
 
   all(): ShoppingList[] {
-    return this.query(`${SELECT_LISTS} ORDER BY id`);
+    return this.query(`${SELECT_LISTS} ORDER BY position, id`);
   }
 
   get(id: number): ShoppingList | null {
@@ -30,7 +30,11 @@ export class ListRepository {
   async create(name: string, remoteId: string | null = null): Promise<number> {
     let id = 0;
     await this.db.change(() => {
-      this.db.run('INSERT INTO lists(name, remote_id) VALUES(?, ?)', [name, remoteId]);
+      this.db.run(
+        'INSERT INTO lists(name, remote_id, position) ' +
+          'VALUES(?, ?, (SELECT COALESCE(MAX(position), 0) + 1 FROM lists))',
+        [name, remoteId],
+      );
       id = this.db.rows('SELECT last_insert_rowid()')[0]?.[0] as number;
       // Somebody who only came to join a list doesn't need an empty one next to it.
       if (remoteId) {
@@ -41,6 +45,15 @@ export class ListRepository {
       }
     });
     return id;
+  }
+
+  /** The order of the tabs, which everyone chooses on their own phone. */
+  async reorder(ids: number[]): Promise<void> {
+    await this.db.change(() => {
+      for (const [position, id] of ids.entries()) {
+        this.db.run('UPDATE lists SET position = ? WHERE id = ?', [position, id]);
+      }
+    });
   }
 
   async rename(id: number, name: string): Promise<void> {

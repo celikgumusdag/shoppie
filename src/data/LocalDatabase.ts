@@ -94,6 +94,10 @@ export class LocalDatabase {
         'renamed INTEGER NOT NULL DEFAULT 0' +
         ')',
     );
+    const listColumns = this.rows('PRAGMA table_info(lists)').map((column) => column[1]);
+    if (!listColumns.includes('position')) {
+      this.db.run('ALTER TABLE lists ADD COLUMN position INTEGER NOT NULL DEFAULT 0');
+    }
     if (!this.rows('SELECT id FROM lists LIMIT 1').length) {
       this.db.run('INSERT INTO lists(id) VALUES(1)');
     }

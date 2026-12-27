@@ -16,6 +16,7 @@ export const SYNC_INTERVAL_MS = 10_000;
 
 export const GESTURE = {
   holdMs: 550,
+  tabHoldMs: 300,
   moveThresholdPx: 10,
   swipeThresholdPx: 110,
   swipeThresholdRatio: 0.3,

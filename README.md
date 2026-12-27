@@ -57,6 +57,7 @@ Make a list for the kitchen, one for cleaning, and so on, with pictures if you l
 ### Shopping list
 
 - Keep several lists, such as Kitchen and Cleaning, and switch with one tap.
+- Hold a list at the top and drag it to change the order. Everyone has their own order.
 - Add, edit, and remove items.
 - Mark items as bought and see how many remain.
 - Empty the whole list after confirming the action.

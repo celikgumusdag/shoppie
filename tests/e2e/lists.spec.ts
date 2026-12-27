@@ -141,3 +141,52 @@ test('a tab in the background does not undo what another tab saved', async ({ ph
   await expect(card(first, 'eggs')).toBeVisible();
   await expect(card(first, 'bread')).toBeVisible();
 });
+
+async function threeLists(page: Page): Promise<void> {
+  await newList(page, 'Kitchen');
+  await newList(page, 'Bath');
+  await expect(page.locator('.tab')).toHaveText(['Shopping list', 'Kitchen', 'Bath']);
+}
+
+async function middle(page: Page, name: string): Promise<{ x: number; y: number }> {
+  const box = await tab(page, name).boundingBox();
+  if (!box) throw new Error(`No tab ${name}`);
+  return { x: box.x + box.width / 2, y: box.y + box.height / 2 };
+}
+
+test('changes the order of the lists by dragging with a finger', async ({ app }) => {
+  await threeLists(app);
+  const cdp = await app.context().newCDPSession(app);
+  const touch = (type: 'touchStart' | 'touchMove' | 'touchEnd', x = 0, y = 0) =>
+    cdp.send('Input.dispatchTouchEvent', {
+      type,
+      touchPoints: type === 'touchEnd' ? [] : [{ x, y }],
+    });
+  const from = await middle(app, 'Bath');
+  await touch('touchStart', from.x, from.y);
+  await expect(app.locator('.tab.drag')).toHaveText('Bath');
+  for (let x = from.x; x > 20; x -= 15) await touch('touchMove', x, from.y);
+  await expect(app.locator('.tab')).toHaveText(['Bath', 'Shopping list', 'Kitchen']);
+  await touch('touchEnd');
+  await expect(app.locator('.tab.drag')).toHaveCount(0);
+  await app.reload();
+  await expect(app.locator('.tab')).toHaveText(['Bath', 'Shopping list', 'Kitchen']);
+});
+
+test('changes the order with a mouse and the keyboard, without opening the list', async ({
+  app,
+}) => {
+  await threeLists(app);
+  const from = await middle(app, 'Kitchen');
+  await app.mouse.move(from.x, from.y);
+  await app.mouse.down();
+  await app.mouse.move(10, from.y, { steps: 10 });
+  await app.mouse.up();
+  await expect(app.locator('.tab')).toHaveText(['Kitchen', 'Shopping list', 'Bath']);
+  await expect(tab(app, 'Bath')).toHaveAttribute('aria-current', 'true');
+
+  await tab(app, 'Kitchen').press('Alt+ArrowRight');
+  await expect(app.locator('.tab')).toHaveText(['Shopping list', 'Kitchen', 'Bath']);
+  await tab(app, 'Kitchen').click();
+  await expect(tab(app, 'Kitchen')).toHaveAttribute('aria-current', 'true');
+});

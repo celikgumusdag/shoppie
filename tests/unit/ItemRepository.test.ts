@@ -32,6 +32,15 @@ describe('lists and items', () => {
     expect(lists.all()).toHaveLength(1);
   });
 
+  it('keeps the order of the lists', async () => {
+    const { lists } = openPhone();
+    const kitchen = await lists.create('Kitchen');
+    const cleaning = await lists.create('Cleaning');
+    await lists.reorder([cleaning, 1, kitchen]);
+    await lists.create('Garden');
+    expect(names(lists.all())).toEqual(['Cleaning', '', 'Kitchen', 'Garden']);
+  });
+
   it('opens a list from before there were several, in the same order', () => {
     const { lists, items } = openPhone(`
       CREATE TABLE items(id INTEGER PRIMARY KEY, name TEXT NOT NULL, picture TEXT, done INTEGER NOT NULL DEFAULT 0);
