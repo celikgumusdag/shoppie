@@ -28,6 +28,8 @@
 <p align="center">
   <a href="https://vite.dev"><img src="docs/badges/vite.svg" alt="Vite version"></a>
   <a href="https://www.typescriptlang.org"><img src="docs/badges/typescript.svg" alt="TypeScript version"></a>
+  <a href="https://supabase.com"><img src="docs/badges/supabase.svg" alt="Supabase, Postgres version"></a>
+  <a href="https://sql.js.org"><img src="docs/badges/sqlite.svg" alt="SQLite (sql.js) version"></a>
 </p>
 
 ## Screenshots
