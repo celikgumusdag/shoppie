@@ -1,5 +1,7 @@
 :root {
   color-scheme: light dark;
+  /* Product names use the phone's own font: San Francisco on an iPhone, Roboto on Android */
+  --product-font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, system-ui, sans-serif;
   --bg: #f3f4f1;
   --card: #fff;
   --field: #eef0ec;
