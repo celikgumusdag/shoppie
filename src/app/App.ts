@@ -1,3 +1,4 @@
+import { StaleError } from '../data/IndexedDbStorage';
 import { openLocalData } from '../data/openLocalData';
 import type { SharedItem } from '../domain/ShoppingItem';
 import { ImageProcessor } from '../media/ImageProcessor';
@@ -62,7 +63,10 @@ export class App {
 
   private async openOwnList(): Promise<void> {
     try {
-      const data = await openLocalData(() => this.messages.error('saveFailed'));
+      const data = await openLocalData((error) => {
+        if (error instanceof StaleError) location.reload();
+        else this.messages.error('saveFailed');
+      });
       // Asks the browser not to clear the list when space runs low.
       void navigator.storage?.persist?.();
       const shareSheet = new ShareSheet(this.images, this.messages);

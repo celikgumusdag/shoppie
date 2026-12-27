@@ -1,4 +1,4 @@
-import { SELECTED_LIST_STORAGE_KEY, SYNC_INTERVAL_MS } from '../config';
+import { SELECTED_LIST_STORAGE_KEY, SUPABASE, SYNC_INTERVAL_MS } from '../config';
 import type { LocalData } from '../data/openLocalData';
 import type { ShoppingItem } from '../domain/ShoppingItem';
 import type { ShoppingList } from '../domain/ShoppingList';
@@ -17,7 +17,7 @@ import type { ListPage } from './ListPage';
 
 const MAX_LIST_NAME = 40;
 
-/** Your lists, including the ones you keep together with others. */
+/** Your lists. Anyone you give the link of a list to keeps it together with you. */
 export class OwnListPage implements ListPage {
   readonly shared = false;
   private readonly data: LocalData;
@@ -74,7 +74,6 @@ export class OwnListPage implements ListPage {
     const list = this.current();
     renderTabs(this.data.lists.all(), list.id, {
       name: (each) => this.nameOf(each),
-      sharedLabel: this.messages.text('liveList'),
       select: (id) => this.select(id),
     });
     renderList(this.data.items.listAll(list.id), {
@@ -86,9 +85,7 @@ export class OwnListPage implements ListPage {
       }),
     });
     byId('listActions').hidden = false;
-    const note = byId('liveNote');
-    note.hidden = !list.remoteId;
-    note.textContent = this.messages.text(this.offline ? 'liveOffline' : 'liveNote');
+    byId('offlineNote').hidden = !this.offline;
   }
 
   shareButtonPressed(): void {
@@ -157,30 +154,16 @@ export class OwnListPage implements ListPage {
   private async share(): Promise<void> {
     if (!this.shareSheet.canShareFromHere()) return;
     const list = this.current();
-    const name = this.nameOf(list);
-    let remoteId = list.remoteId;
-    if (!remoteId) {
-      try {
-        remoteId = await this.live.create(name);
-      } catch (error) {
-        // Without the database, a read-only copy is the next best thing.
-        console.warn(error);
-        await this.shareSheet.share(this.data.items.listUnboughtItems(list.id));
-        return;
-      }
-      await this.data.lists.startSharing(list.id, remoteId, name);
-      this.render();
-      const result = await this.listSync.sync(list.id);
-      this.showConnection(result === 'offline');
-      if (result !== 'done') return this.messages.error('shareFailed');
-    }
-    await this.shareSheet.handOver(liveListUrl(remoteId), name);
+    const remoteId = SUPABASE.url ? await this.listSync.remoteId(list.id) : null;
+    if (remoteId) await this.shareSheet.handOver(liveListUrl(remoteId), this.nameOf(list));
+    // Without the database, a read-only copy is the next best thing.
+    else await this.shareSheet.share(this.data.items.listUnboughtItems(list.id));
   }
 
   /** Brings in the others' changes: on opening, on coming back, and every few seconds. */
   private keepInSync(): void {
     const syncAll = () => {
-      for (const list of this.data.lists.all()) if (list.remoteId) this.syncNow(list.id);
+      for (const list of this.data.lists.all()) this.syncNow(list.id);
     };
     document.addEventListener('visibilitychange', async () => {
       if (document.hidden) return;
@@ -195,10 +178,9 @@ export class OwnListPage implements ListPage {
   }
 
   private syncNow(id = this.current().id): void {
-    if (!this.data.lists.get(id)?.remoteId) return;
+    if (!SUPABASE.url) return;
     void this.listSync.sync(id).then((result) => {
       this.showConnection(result === 'offline');
-      if (result === 'gone') this.messages.error('noLongerShared');
       if (result === 'deleted') this.messages.error('listDeleted');
     });
   }

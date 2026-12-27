@@ -40,7 +40,7 @@ test('keeps several lists apart, and renames and deletes them', async ({ app }) 
   await expect(tab(app, 'Bathroom')).toBeVisible();
 
   await app.locator('#deleteList').click();
-  await app.locator('#yes').click();
+  await app.getByRole('button', { name: 'Delete for everyone' }).click();
   await expect(app.locator('.tab')).toHaveCount(1);
   await expect(card(app, 'bread')).toBeVisible();
 });
@@ -55,7 +55,6 @@ test('two phones keep one list together', async ({ phone }) => {
   const husband = await phone(link);
   await expect(card(husband, 'soap')).toBeVisible();
   await expect(husband.locator('.tab')).toHaveCount(1);
-  await expect(husband.locator('#liveNote')).toContainText('everyone can edit');
 
   await addItem(husband, 'bleach');
   await swipe(husband, 'soap', 200);
@@ -83,10 +82,10 @@ test('sends offline changes once there is a connection', async ({ phone }) => {
 
   await husband.context().route('**/rpc/**', (route) => route.abort());
   await swipe(husband, 'soap', 200);
-  await expect(husband.locator('#liveNote')).toContainText('Offline');
+  await expect(husband.locator('#offlineNote')).toBeVisible();
   await husband.context().unroute('**/rpc/**');
   await comeBack(husband);
-  await expect(husband.locator('#liveNote')).toContainText('Shared');
+  await expect(husband.locator('#offlineNote')).toBeHidden();
   await comeBack(wife);
   await expect(wife.locator('#count')).toHaveText('0 of 1 left to buy');
 });

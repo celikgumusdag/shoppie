@@ -70,13 +70,10 @@ const nl: Record<MessageKey, string> = {
   defaultList: 'Boodschappen',
   listName: 'Naam van de lijst',
   listPlaceholder: 'Bijvoorbeeld: Schoonmaak',
-  liveList: 'Gedeeld',
-  liveNote: 'Gedeeld, iedereen kan bewerken',
   liveOffline: 'Offline: wijzigingen worden later verstuurd',
   joined: 'Je doet mee met deze lijst. Iedereen ziet elkaars wijzigingen.',
   joinFailed:
     'De gedeelde lijst kon niet worden geopend. Controleer je verbinding en probeer het opnieuw.',
-  noLongerShared: 'Deze lijst wordt niet meer gedeeld. Jouw kopie blijft hier staan.',
   shareAsCopy: 'Gedeeld als kopie: wijzigingen worden niet bijgewerkt.',
   confirmClearLive:
     'Deze lijst leegmaken voor iedereen die hem deelt? Dit kan niet ongedaan worden gemaakt.',

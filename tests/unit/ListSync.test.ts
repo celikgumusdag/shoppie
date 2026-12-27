@@ -65,11 +65,10 @@ function phone() {
         .map((item) => (item.done ? `${item.name} ✓` : item.name))
         .sort(),
     async share(name: string) {
-      const remoteId = await live.create(name);
-      await data.lists.startSharing(id(), remoteId, name);
-      await listSync.sync(id());
-      return remoteId;
+      await data.lists.rename(id(), name);
+      return (await listSync.remoteId(id())) as string;
     },
+    remoteId: () => data.lists.all()[0]?.remoteId ?? null,
     async join(remoteId: string) {
       const update = await live.sync(remoteId, 0);
       if (!update || update === 'deleted') throw new Error('gone');
@@ -89,6 +88,39 @@ async function couple() {
   await husband.join(remoteId);
   return { wife, husband, remoteId };
 }
+
+describe('a list nobody shared yet', () => {
+  it('is stored as soon as there is something in it', async () => {
+    const me = phone();
+    await me.sync();
+    expect(me.remoteId()).toBeNull();
+    expect(traffic).toEqual([]);
+    await me.add('ekmek', RED);
+    await me.sync();
+    const remoteId = me.remoteId() as string;
+    const other = phone();
+    await other.join(remoteId);
+    expect(other.names()).toEqual(['ekmek']);
+  });
+
+  it('can be shared while it is still empty', async () => {
+    const me = phone();
+    const remoteId = await me.share('Mutfak');
+    const other = phone();
+    await other.join(remoteId);
+    expect(other.lists.all().map((list) => list.name)).toEqual(['Mutfak']);
+  });
+
+  it('keeps a name given while it was being stored', async () => {
+    const me = phone();
+    await me.add('ekmek');
+    meanwhile = () => me.lists.rename(me.lists.all()[0]?.id as number, 'Mutfak');
+    await me.sync();
+    const other = phone();
+    await other.join(me.remoteId() as string);
+    expect(other.lists.all()[0]?.name).toBe('Mutfak');
+  });
+});
 
 describe('a list two people keep together', () => {
   it('shows each other’s additions, edits, ticks and deletions', async () => {
@@ -213,12 +245,24 @@ describe('a list two people keep together', () => {
     expect(husband.names()).toHaveLength(20);
   });
 
-  it('keeps the items when the shared copy is gone', async () => {
-    const { wife, remoteId } = await couple();
+  it('brings a list back under the same link after it was erased for being unused', async () => {
+    const { wife, husband, remoteId } = await couple();
+    await wife.add('sünger', BLUE);
+    await wife.sync();
+    await husband.sync();
     await supabase.db.query('DELETE FROM live_lists WHERE id = $1', [idOf(remoteId)]);
-    expect(await wife.sync()).toBe('gone');
-    expect(wife.names()).toEqual(['sabun']);
-    expect(wife.lists.all()[0]?.remoteId).toBeNull();
+    expect(await wife.sync()).toBe('done');
+    expect(wife.remoteId()).toBe(remoteId);
+    await husband.add('deterjan');
+    expect(await husband.sync()).toBe('done');
+    await wife.sync();
+    for (const each of [wife, husband]) {
+      expect(each.names()).toEqual(['deterjan', 'sabun', 'sünger']);
+      expect(each.item('sünger').picture).toBe(BLUE);
+    }
+    const newcomer = phone();
+    await newcomer.join(remoteId);
+    expect(newcomer.names()).toEqual(['deterjan', 'sabun', 'sünger']);
   });
 });
 
@@ -313,8 +357,7 @@ describe('privacy', () => {
     await supabase.db.exec('SELECT public.delete_expired_lists()');
 
     expect((await supabase.db.query('SELECT 1 FROM shared_lists')).rows).toHaveLength(1);
-    expect(await forgotten.wife.sync()).toBe('gone');
-    expect(forgotten.wife.names()).toEqual(['sabun']);
+    expect(await new LiveLists().sync(forgotten.remoteId, 0)).toBeNull();
     expect(await active.wife.sync()).toBe('done');
     expect(await deleted.wife.sync()).toBe('deleted');
     const { rows } = await supabase.db.query<{ recent: boolean }>(

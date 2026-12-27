@@ -52,7 +52,7 @@
 
 Made for phones and tablets. It works in a desktop browser too.
 
-Make a list for the kitchen, one for cleaning, and so on, with pictures if you like. Lists stay in your own browser until you share one; then everyone with the link keeps it up to date together. Nobody needs an account.
+Make a list for the kitchen, one for cleaning, and so on, with pictures if you like. Send the link of a list to somebody and you keep it up to date together. Nobody needs an account.
 
 ### Shopping list
 
@@ -98,8 +98,8 @@ Make a list for the kitchen, one for cleaning, and so on, with pictures if you l
 
 ### Lists you keep together
 
-- Share a list and send the link, for example to your partner. Whoever opens it
-  gets the list in their own Shoppie.
+- Every list is ready to be shared: just send its link, for example to your partner.
+  Whoever opens it gets the list in their own Shoppie. A list you don't share stays yours.
 - Everyone can add, edit, tick off, and delete items, and rename the list.
 - Others see changes when they open or return to Shoppie, and within about
   10 seconds while it is open.
@@ -138,10 +138,10 @@ The files in `src/media/dictionary/` are offered under that same license.
 
 ### Data and privacy
 
-Lists stay in the browser on your device until you share them. Picture search
+Lists are kept on your phone and, encrypted, in the Supabase project. Picture search
 sends the item name to Wikidata, Wikipedia, and Wikimedia Commons.
 
-A shared list is stored in the Supabase project, protected like this:
+What is in the database is protected like this:
 
 - **Encrypted on your phone.** List names, item names, and pictures are encrypted
   (AES-GCM) before they are sent. The key is only in the share link, after the
@@ -155,8 +155,9 @@ A shared list is stored in the Supabase project, protected like this:
 - **Deleting is erasing.** Deleting an item or replacing its picture erases the
   picture in the database right away. Deleting a list for everyone erases it with
   all pictures, and the other phones erase their copy the next time they open Shoppie.
-- **Nothing stays forever.** A shared list that nobody opened for 30 days is
-  erased from the database automatically. Phones that still have it keep their own copy.
+- **Nothing stays forever.** A list that nobody opened for 30 days is erased
+  from the database automatically. If a phone still has it, opening Shoppie there brings
+  it back under the same link.
 
 The link is the key: anyone who has it can read and change the list, so only send
 it to people you trust. Somebody who saw a picture can of course have saved it.
@@ -166,7 +167,7 @@ days, and are then erased as well.
 
 ### Requirements and limitations
 
-- The app runs in the browser; only shared lists use a hosted database.
+- The app runs in the browser; lists are also stored, encrypted, in a hosted database.
 - Google Fonts and the picture search services are external and need network
   access. Picture search always requires a connection.
 - The SQLite database is exported and saved to IndexedDB after each change,

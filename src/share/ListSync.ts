@@ -5,13 +5,17 @@ import type { ItemChange, LiveLists } from './LiveLists';
 /** Pictures make changes big, so they go out in small groups. */
 const GROUP = 8;
 
-/** 'gone': the database lost the list. 'deleted': somebody deleted it for everyone. */
-export type SyncResult = 'done' | 'offline' | 'gone' | 'deleted';
+/** 'deleted': somebody deleted the list for everyone. */
+export type SyncResult = 'done' | 'offline' | 'deleted';
 
-/** Keeps the lists on this device and their shared copies the same. */
+/**
+ * Keeps the lists on this device and in the database the same. Every list goes to the
+ * database, so that sharing one is only a matter of handing out its link.
+ */
 export class ListSync {
   private readonly running = new Map<number, Promise<SyncResult>>();
   private readonly next = new Map<number, Promise<SyncResult>>();
+  private readonly wanted = new Set<number>();
   private readonly lists: ListRepository;
   private readonly store: SyncStore;
   private readonly live: LiveLists;
@@ -51,6 +55,15 @@ export class ListSync {
     return next;
   }
 
+  /** The ID to share a list with; null if the database can't be reached. */
+  async remoteId(listId: number): Promise<string | null> {
+    const known = this.lists.get(listId)?.remoteId;
+    if (known) return known;
+    this.wanted.add(listId);
+    await this.sync(listId);
+    return this.lists.get(listId)?.remoteId ?? null;
+  }
+
   private start(listId: number): Promise<SyncResult> {
     const exchange = this.exchange(listId).finally(() => this.running.delete(listId));
     this.running.set(listId, exchange);
@@ -59,9 +72,17 @@ export class ListSync {
 
   private async exchange(listId: number): Promise<SyncResult> {
     try {
+      let restored = false;
       do {
         const list = this.lists.get(listId);
-        if (!list?.remoteId) return 'done';
+        if (!list) return 'done';
+        if (!list.remoteId) {
+          // The empty list everybody starts with isn't worth storing yet.
+          const used = list.name || list.remaining || this.store.isWaiting(listId);
+          if (!used && !this.wanted.has(listId)) return 'done';
+          await this.lists.connect(listId, await this.live.create(list.name), list.name);
+          continue;
+        }
         const { version, newName } = this.store.state(listId);
         const items = this.store.outgoing(listId, GROUP);
         const changes = await Promise.all(items.map(({ change }) => this.prepare(change)));
@@ -74,9 +95,11 @@ export class ListSync {
           return 'deleted';
         }
         if (!update) {
-          await this.lists.stopSharing(listId);
-          this.changed();
-          return 'gone';
+          if (restored) throw new Error('The list could not be brought back.');
+          restored = true;
+          await this.live.restore(list.remoteId, list.name);
+          await this.lists.connect(listId, list.remoteId, list.name);
+          continue;
         }
         if (await this.store.receive(listId, { items, name: newName }, update)) this.changed();
       } while (this.store.isWaiting(listId));

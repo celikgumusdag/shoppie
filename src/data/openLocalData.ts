@@ -13,7 +13,7 @@ export interface LocalData {
 }
 
 /** Loads SQLite and the saved lists. Read-only snapshots never need to call this. */
-export async function openLocalData(onSaveError: () => void): Promise<LocalData> {
+export async function openLocalData(onSaveError: (error: unknown) => void): Promise<LocalData> {
   const { default: initSqlJs } = await import('sql.js');
   const SQL = await initSqlJs({ locateFile: () => wasmUrl });
   const storage = new IndexedDbStorage();

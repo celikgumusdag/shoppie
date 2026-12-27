@@ -60,28 +60,23 @@ export class ListRepository {
     });
   }
 
-  /** Links a list to its shared copy; everything in it is waiting to be sent. */
-  async startSharing(id: number, remoteId: string, name: string): Promise<void> {
+  /** Links a list to its copy in the database; everything in it is waiting to be sent. */
+  async connect(id: number, remoteId: string, name: string): Promise<void> {
     await this.db.change(() => {
+      // It may have been renamed while the database was answering.
       this.db.run(
-        'UPDATE lists SET remote_id = ?, name = ?, version = 0, renamed = 0 WHERE id = ?',
+        'UPDATE lists SET remote_id = ?, version = 0, renamed = (name <> ?) WHERE id = ?',
         [remoteId, name, id],
       );
-      for (const [item] of this.db.rows('SELECT id FROM items WHERE list_id = ?', [id])) {
+      this.db.run('DELETE FROM items WHERE list_id = ? AND deleted = 1', [id]);
+      const items = this.db.rows('SELECT id, uid FROM items WHERE list_id = ?', [id]);
+      for (const [item, uid] of items) {
         this.db.run('UPDATE items SET uid = ?, pending = ? WHERE id = ?', [
-          newId(),
+          (uid as string | null) ?? newId(),
           ALL_PENDING,
           item as number,
         ]);
       }
-    });
-  }
-
-  /** The shared copy is gone: what is on this device becomes an ordinary list. */
-  async stopSharing(id: number): Promise<void> {
-    await this.db.change(() => {
-      this.db.run('DELETE FROM items WHERE list_id = ? AND deleted = 1', [id]);
-      this.db.run('UPDATE lists SET remote_id = NULL WHERE id = ?', [id]);
     });
   }
 

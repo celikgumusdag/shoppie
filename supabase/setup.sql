@@ -61,18 +61,25 @@ language sql security definer set search_path = '' as $$
   where used_at < now() - case when deleted then interval '1 year' else interval '30 days' end;
 $$;
 
-create or replace function public.create_live_list(p_name text) returns uuid
+-- Creates a list. With an ID it brings back one that was erased because nobody opened it,
+-- so that old links work again. An ID that is still in use, or deleted, stays as it is.
+drop function if exists public.create_live_list(text);
+create or replace function public.create_live_list(
+  p_name text,
+  p_id uuid default gen_random_uuid()
+) returns uuid
 language plpgsql security definer set search_path = '' as $$
-declare
-  v_id uuid;
 begin
   perform public.delete_expired_lists();
   -- Enough for a household app; keeps a stranger from filling the database
   if (select count(*) from public.live_lists) >= 5000 then
     raise exception 'TOO_MANY_LISTS';
   end if;
-  insert into public.live_lists (name) values (p_name) returning id into v_id;
-  return v_id;
+  -- Counting from the clock keeps versions rising, also after a list comes back
+  insert into public.live_lists (id, name, version)
+  values (p_id, p_name, (extract(epoch from clock_timestamp()) * 1000)::bigint)
+  on conflict do nothing;
+  return p_id;
 end $$;
 
 -- Erases a list with everything in it, for everyone
@@ -191,11 +198,11 @@ end $$;
 
 -- Functions are open to everyone by default, so close them all and open these four
 revoke all on function public.delete_expired_lists(), public.get_shared_list(uuid),
-  public.create_live_list(text), public.delete_live_list(uuid),
+  public.create_live_list(text, uuid), public.delete_live_list(uuid),
   public.sync_live_list(uuid, bigint, text, jsonb)
   from public, anon, authenticated;
 grant execute on function public.get_shared_list(uuid),
-  public.create_live_list(text), public.delete_live_list(uuid),
+  public.create_live_list(text, uuid), public.delete_live_list(uuid),
   public.sync_live_list(uuid, bigint, text, jsonb) to anon;
 
 -- Clean up every night, also when nobody opens the app

@@ -41,15 +41,6 @@
   color: var(--on);
 }
 
-.people {
-  display: flex;
-}
-
-.people svg {
-  width: 18px;
-  height: 18px;
-}
-
 .badge {
   min-width: 22px;
   padding: 1px 6px;

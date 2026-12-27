@@ -53,6 +53,15 @@ export class LiveLists {
     return `${id}.${key}`;
   }
 
+  /** Brings back a list that was erased because nobody opened it, under the same link. */
+  async restore(remoteId: string, name: string): Promise<void> {
+    const { id, cipher } = this.open(remoteId);
+    await supabaseRpc('create_live_list', {
+      p_id: id,
+      p_name: await cipher.encrypt(name, 'list'),
+    });
+  }
+
   /** Erases the list with all pictures, for everyone. */
   async delete(remoteId: string): Promise<void> {
     await supabaseRpc('delete_live_list', { p_id: this.open(remoteId).id });
