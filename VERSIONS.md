@@ -2,6 +2,7 @@
 
 | Version | What changed | Code |
 | :---: | :--- | :---: |
+| **1.2.1** | Deleting a shared list for everyone no longer reports an error | [compare](https://github.com/celikgumusdag/shoppie/compare/808dc2e...5c7273b) |
 | **1.2.0** | Several lists, and shared lists that everyone can edit, encrypted on the phone | [compare](https://github.com/celikgumusdag/shoppie/compare/e73e23e...8ee5a9b) |
 | **1.1.6** | Current phone and tablet screenshots, one layout for the technical sections | [compare](https://github.com/celikgumusdag/shoppie/compare/a721735...dfcd87d) |
 | **1.1.5** | Suggest only pictures of the product itself, in every language | [compare](https://github.com/celikgumusdag/shoppie/compare/fe2e08f...a45ea63) |
