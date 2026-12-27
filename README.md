@@ -96,6 +96,8 @@ Make a list for the kitchen, one for cleaning, and so on, with pictures if you l
 - Add it to your home screen to open it like an app, without browser bars.
 - Send the link of a list through the device's native share dialog, or copy it
   to the clipboard when native sharing is unavailable.
+- A shared link shows a preview with a picture in WhatsApp and similar apps, in the
+  language of whoever shares it. Somebody new starts in that language too.
 - On iPhone, a second tap on share may be needed the first time you share a list.
 - Share links require a hosted Shoppie address that your contact can reach;
   `localhost` development links are not shareable with other devices.
@@ -209,6 +211,7 @@ npm run dev
 3. Put your project URL and **publishable** key at the top of
    `src/config.ts`. If you fork this repository, replace the
    values that are there with your own.
+4. For link previews, put your own address in `SITE` in `vite.config.ts`.
 
 The publishable key is designed to be public. Never commit the secret key or the
 database password. The script can be run again safely after an update. Supabase's

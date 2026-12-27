@@ -422,9 +422,11 @@ describe('links', () => {
   it('finds the list in a link, also inside a message', () => {
     vi.stubGlobal('location', { href: 'https://example.test/shoppie/?v=1#x' });
     const id = '11111111-2222-3333-4444-555555555555.abcdefghij_-ABCDEFGHIJ';
-    const url = liveListUrl(id);
-    expect(url).toBe(`https://example.test/shoppie/#l=${id}`);
+    const url = liveListUrl(id, 'tr');
+    expect(url).toBe(`https://example.test/shoppie/tr/#l=${id}`);
     expect(readLiveListId(`Temizlik ${url}`)).toBe(id);
+    vi.stubGlobal('location', { href: url });
+    expect(liveListUrl(id, 'nl')).toBe(`https://example.test/shoppie/nl/#l=${id}`);
     expect(readLiveListId('Cleaning')).toBeNull();
     expect(readLiveListId('#l=abc')).toBeNull();
     expect(readLiveListId(url.slice(0, -1))).toBeNull();

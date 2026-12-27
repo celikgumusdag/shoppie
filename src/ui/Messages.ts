@@ -11,6 +11,10 @@ export class Messages {
     this.language = language;
   }
 
+  get lang(): string {
+    return this.language();
+  }
+
   text(key: MessageKey, vars?: Record<string, string | number>): string {
     return t(this.language(), key, vars);
   }

@@ -1,3 +1,4 @@
+import { LANGUAGES } from '../i18n';
 import { ListCipher } from './ListCipher';
 import { isPicture } from './SharedListLink';
 import { supabaseRpc } from './supabaseRpc';
@@ -25,8 +26,11 @@ export interface ListUpdate {
   items: ItemChange[];
 }
 
-export function liveListUrl(remoteId: string): string {
+/** The address in a language is what gives the link a preview in that language. */
+export function liveListUrl(remoteId: string, lang: string): string {
   const url = new URL(location.href);
+  const root = url.pathname.replace(new RegExp(`/(?:${LANGUAGES.join('|')})/$`), '/');
+  url.pathname = `${root}${lang}/`;
   url.search = '';
   url.hash = `${PARAMETER}=${remoteId}`;
   return url.href;

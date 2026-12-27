@@ -53,10 +53,14 @@ export class LanguageMenu {
   }
 
   private restore(): void {
+    let chosen: string | null = null;
     try {
-      this.select.value = localStorage.getItem(LANGUAGE_STORAGE_KEY) || 'en';
+      chosen = localStorage.getItem(LANGUAGE_STORAGE_KEY);
     } catch {}
+    // Somebody new starts in the language of the link they were sent.
+    this.select.value = chosen || document.documentElement.lang;
     if (!this.select.value) this.select.value = 'en';
+    if (!chosen && this.select.value !== 'en') this.remember();
   }
 
   private remember(): void {

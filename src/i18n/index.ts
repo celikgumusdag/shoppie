@@ -3,7 +3,8 @@ import nl from './nl';
 import tr from './tr';
 
 export type { MessageKey };
-export type Language = 'en' | 'nl' | 'tr';
+export const LANGUAGES = ['en', 'nl', 'tr'] as const;
+export type Language = (typeof LANGUAGES)[number];
 
 const translations: Record<string, Partial<Record<string, string>>> = { en, nl, tr };
 

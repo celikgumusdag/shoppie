@@ -50,7 +50,7 @@ test('two phones keep one list together', async ({ phone }) => {
   await newList(wife, 'Cleaning');
   await addItem(wife, 'soap');
   const link = await shareLink(wife);
-  expect(link).toContain(`${HOSTED}#l=`);
+  expect(link).toContain(`${HOSTED}en/#l=`);
 
   const husband = await phone(link);
   await expect(card(husband, 'soap')).toBeVisible();
@@ -196,4 +196,30 @@ test('changes the order with a mouse and the keyboard, without opening the list'
   await expect(app.locator('.tab')).toHaveText(['Shopping list', 'Kitchen', 'Bath']);
   await tab(app, 'Kitchen').click();
   await expect(tab(app, 'Kitchen')).toHaveAttribute('aria-current', 'true');
+});
+
+test('gives links a preview in the language of the sender', async ({ phone, request }) => {
+  const wife = await phone();
+  await newList(wife, 'Temizlik');
+  await addItem(wife, 'sabun');
+  await wife.locator('#langToggle').click();
+  await wife.locator('[data-lang=tr]').click();
+  await wife.evaluate(() => Object.defineProperty(navigator, 'share', { value: undefined }));
+  await wife.locator('#share').click();
+  await expect(wife.locator('#toast')).toBeVisible();
+  const link = await wife.evaluate(() => navigator.clipboard.readText());
+  expect(link).toContain(`${HOSTED}tr/#l=`);
+
+  const html = await (await request.get('/tr/')).text();
+  expect(html).toContain('<meta property="og:title" content="Seninle bir liste paylaşıldı 🛒">');
+  expect(html).toContain('share/tr.jpg');
+  expect((await request.get('/share/tr.jpg')).ok()).toBe(true);
+
+  // Somebody new starts in the same language, and keeps it on the main address.
+  const husband = await phone(link);
+  await expect(card(husband, 'sabun')).toBeVisible();
+  await expect(husband.locator('#add')).toHaveText('Ürün ekle');
+  await husband.goto(HOSTED);
+  await expect(husband.locator('#add')).toHaveText('Ürün ekle');
+  await expect(card(husband, 'sabun')).toBeVisible();
 });

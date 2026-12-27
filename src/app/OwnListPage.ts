@@ -160,7 +160,8 @@ export class OwnListPage implements ListPage {
     if (!this.shareSheet.canShareFromHere()) return;
     const list = this.current();
     const remoteId = SUPABASE.url ? await this.listSync.remoteId(list.id) : null;
-    if (remoteId) await this.shareSheet.handOver(liveListUrl(remoteId), this.nameOf(list));
+    if (remoteId)
+      await this.shareSheet.handOver(liveListUrl(remoteId, this.messages.lang), this.nameOf(list));
     // Without the database, a read-only copy is the next best thing.
     else await this.shareSheet.share(this.data.items.listUnboughtItems(list.id));
   }

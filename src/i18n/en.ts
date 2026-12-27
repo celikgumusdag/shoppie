@@ -78,6 +78,9 @@ const en = {
   deleteListFailed: 'Could not delete the list. Check your connection and try again.',
   listDeleted: 'A shared list was deleted for everyone.',
   sharedListGone: 'This shared list no longer exists.',
+  // The preview of a link in WhatsApp and other apps, see vite.config.ts
+  previewTitle: 'A list was shared with you 🛒',
+  previewText: 'Open it to add items and tick things off together. No account needed.',
 };
 
 export type MessageKey = keyof typeof en;

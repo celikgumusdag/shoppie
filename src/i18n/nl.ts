@@ -86,6 +86,9 @@ const nl: Record<MessageKey, string> = {
     'De lijst kon niet worden verwijderd. Controleer je verbinding en probeer het opnieuw.',
   listDeleted: 'Een gedeelde lijst is voor iedereen verwijderd.',
   sharedListGone: 'Deze gedeelde lijst bestaat niet meer.',
+  // The preview of a link in WhatsApp and other apps, see vite.config.ts
+  previewTitle: 'Er is een lijst met je gedeeld 🛒',
+  previewText: 'Open de lijst, vul hem samen aan en vink af wat je hebt. Geen account nodig.',
 };
 
 export default nl;
