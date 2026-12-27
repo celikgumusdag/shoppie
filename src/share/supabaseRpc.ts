@@ -11,7 +11,8 @@ export async function supabaseRpc(name: string, body: object): Promise<unknown> 
       signal: controller.signal,
     });
     if (!res.ok) throw new Error(`Supabase ${res.status}`);
-    return await res.json();
+    // A function that returns nothing answers 204, without a body.
+    return res.status === 204 ? null : await res.json();
   } finally {
     clearTimeout(timer);
   }
