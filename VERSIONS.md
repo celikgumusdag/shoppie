@@ -2,6 +2,7 @@
 
 | Version | What changed | Code |
 | :---: | :--- | :---: |
+| **1.2.4** | Remove the link hint from the new list dialog | [compare](https://github.com/celikgumusdag/shoppie/compare/003eec7...2fa9380) |
 | **1.2.3** | Erase shared lists that nobody opened for 30 days | [compare](https://github.com/celikgumusdag/shoppie/compare/f4ea42a...6706e6f) |
 | **1.2.2** | Show the right connection state when it returns during a sync | [compare](https://github.com/celikgumusdag/shoppie/compare/b270382...ae76a10) |
 | **1.2.1** | Deleting a shared list for everyone no longer reports an error | [compare](https://github.com/celikgumusdag/shoppie/compare/808dc2e...5c7273b) |
