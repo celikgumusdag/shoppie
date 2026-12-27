@@ -2,12 +2,14 @@
 /**
  * Used by the Deploy workflow. Raises the last number of the version in
  * package.json and adds a row to the table in VERSIONS.md,
- * written from the commit messages since the previous release.
+ * written from the commit messages since the previous release. The version
+ * badges of the README are redrawn too.
  *
  * If someone already chose a new version by hand, such as 2.1.0, it is kept.
  */
 import { execFileSync } from 'node:child_process';
 import { readFileSync, writeFileSync } from 'node:fs';
+import { writeVersionBadges } from './badges.mjs';
 
 const REPOSITORY = 'https://github.com/celikgumusdag/shoppie';
 const TABLE_TOP = '| Version | What changed | Code |\n| :---: | :--- | :---: |\n';
@@ -52,4 +54,5 @@ writeFileSync(
   'VERSIONS.md',
   notes.replace(TABLE_TOP, () => TABLE_TOP + row),
 );
+writeVersionBadges();
 console.log(version);

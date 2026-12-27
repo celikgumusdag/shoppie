@@ -1,0 +1,46 @@
+name: Badges
+
+# Redraws the CI and Deploy badges of the README when either workflow finishes
+# on main. They live on a branch of their own, so main gets no extra commits.
+on:
+  workflow_run:
+    workflows: [Test, Deploy]
+    types: [completed]
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: badges
+  cancel-in-progress: false
+
+jobs:
+  status:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      actions: read
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+      - name: Draw the badges
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: node scripts/badges.mjs status "$RUNNER_TEMP/badges"
+      - name: Replace the badges branch if one changed
+        run: |
+          export GIT_INDEX_FILE="$RUNNER_TEMP/index"
+          git --work-tree="$RUNNER_TEMP/badges" add --all
+          tree=$(git write-tree)
+          if git fetch --quiet --depth=1 origin badges && [ "$(git rev-parse 'FETCH_HEAD^{tree}')" = "$tree" ]; then
+            echo "Nothing changed."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          commit=$(git commit-tree "$tree" -m "chore: CI and Deploy badges")
+          git push --force origin "$commit:refs/heads/badges"
