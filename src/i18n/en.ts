@@ -15,7 +15,8 @@ const en = {
   removePicture: 'Remove picture',
   retry: 'Try again',
   openGoogle: 'Open Google Images',
-  pictureSources: 'Pictures from Wikipedia, Wikimedia Commons and Openverse',
+  pictureSources:
+    'Pictures: Wikipedia and Wikimedia Commons. Product names: Open Food Facts (ODbL).',
   cancel: 'Cancel',
   save: 'Save',
   saveWithoutPicture: 'Save without picture',

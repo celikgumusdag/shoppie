@@ -1,10 +1,11 @@
 import { getJson } from './getJson';
 
 export interface WikiPage {
-  index?: number;
+  title?: string;
+  pageimage?: string;
   thumbnail?: { source?: string };
-  imageinfo?: { thumburl?: string }[];
-  langlinks?: { '*'?: string }[];
+  imageinfo?: { thumburl?: string; mime?: string }[];
+  pageprops?: { wikibase_item?: string };
 }
 
 interface WikiResponse {
@@ -22,5 +23,5 @@ export async function queryPages(
   for (const [key, value] of Object.entries(params)) query.set(key, String(value));
   const data = await getJson<WikiResponse>(`https://${host}/w/api.php?${query}`, timeoutMs);
   if (data.error) throw new Error(data.error.code);
-  return Object.values(data.query?.pages || {}).sort((a, b) => (a.index ?? 0) - (b.index ?? 0));
+  return Object.values(data.query?.pages || {});
 }

@@ -36,10 +36,22 @@ export const test = base.extend<{ app: Page }>({
           }
           return json(shared);
         }
-        if (url.hostname.endsWith('wikipedia.org') || url.hostname.endsWith('wikimedia.org')) {
-          const pages = [0, 1, 2, 3, 4, 5].map((index) => ({
-            index,
-            thumbnail: { source: `https://pictures.test/${index}.jpg` },
+        const query = url.searchParams;
+        if (query.get('action') === 'wbgetclaims') {
+          const files = [0, 1, 2, 3].map((n) => ({
+            rank: 'normal',
+            mainsnak: { datavalue: { value: `${n}.jpg` } },
+          }));
+          return json({ claims: { P18: files } });
+        }
+        if (query.get('action') === 'wbgetentities') return json({ entities: {} });
+        if (query.get('prop') === 'pageprops') {
+          return json({ query: { pages: { 1: { pageprops: { wikibase_item: 'Q1' } } } } });
+        }
+        if (query.get('prop') === 'imageinfo') {
+          const pages = (query.get('titles') ?? '').split('|').map((title) => ({
+            title,
+            imageinfo: [{ thumburl: `https://pictures.test/${title.slice(5)}` }],
           }));
           return json({ query: { pages: { ...pages } } });
         }

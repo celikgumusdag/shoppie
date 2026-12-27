@@ -17,7 +17,8 @@ const nl: Record<MessageKey, string> = {
   removePicture: 'Foto verwijderen',
   retry: 'Opnieuw proberen',
   openGoogle: 'Google Afbeeldingen openen',
-  pictureSources: 'Afbeeldingen van Wikipedia, Wikimedia Commons en Openverse',
+  pictureSources:
+    'Afbeeldingen: Wikipedia en Wikimedia Commons. Productnamen: Open Food Facts (ODbL).',
   cancel: 'Annuleren',
   save: 'Opslaan',
   saveWithoutPicture: 'Opslaan zonder foto',

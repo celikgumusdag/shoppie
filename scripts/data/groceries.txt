@@ -1,0 +1,173 @@
+# English Wikipedia article (or Wikidata ID) | English | Dutch | Turkish
+# These win over every other source. One line per product, names separated by commas.
+Apple|apple,apples|appel,appels|elma
+Banana|banana,bananas|banaan,bananen|muz
+Orange (fruit)|orange,oranges|sinaasappel,sinaasappels|portakal
+Lemon|lemon,lemons|citroen,citroenen|limon
+Strawberry|strawberry,strawberries|aardbei,aardbeien|çilek
+Grape|grape,grapes|druif,druiven|üzüm
+Pear|pear,pears|peer,peren|armut
+Peach|peach,peaches|perzik,perziken|şeftali
+Cherry|cherry,cherries|kers,kersen|kiraz
+Watermelon|watermelon|watermeloen|karpuz
+Melon|melon|meloen|kavun
+Pineapple|pineapple|ananas|ananas
+Q13194|kiwi,kiwis,kiwifruit|kiwi,kiwi's|kivi
+Mango|mango|mango|mango
+Avocado|avocado,avocados|avocado,avocado's|avokado
+Q1652093|date,dates|dadel,dadels|hurma
+Fig|fig,figs|vijg,vijgen|incir
+Pomegranate|pomegranate|granaatappel|nar
+Blueberry|blueberry,blueberries|blauwe bes,blauwe bessen|yaban mersini
+Tomato|tomato,tomatoes|tomaat,tomaten|domates
+Potato|potato,potatoes|aardappel,aardappels,aardappelen|patates
+Onion|onion,onions|ui,uien|soğan
+Garlic|garlic|knoflook|sarımsak
+Cucumber|cucumber,cucumbers|komkommer,komkommers|salatalık
+Carrot|carrot,carrots|wortel,wortels,peen|havuç
+Bell pepper|bell pepper,pepper,peppers,paprika|paprika,paprika's|biber,dolmalık biber
+Eggplant|eggplant,aubergine|aubergine|patlıcan
+Zucchini|zucchini,courgette|courgette|kabak
+Spinach|spinach|spinazie|ıspanak
+Lettuce|lettuce|sla,kropsla|marul
+Broccoli|broccoli|broccoli|brokoli
+Cauliflower|cauliflower|bloemkool|karnabahar
+Cabbage|cabbage|kool,witte kool|lahana
+Leek|leek|prei|pırasa
+Agaricus bisporus|mushroom,mushrooms|champignon,champignons,paddenstoelen|mantar
+Parsley|parsley|peterselie|maydanoz
+Ginger|ginger|gember|zencefil
+Sweet corn|corn,sweet corn|mais|mısır
+Lentil|lentils,lentil|linzen|mercimek
+Chickpea|chickpeas,chickpea|kikkererwten|nohut
+Bean|beans,bean|bonen|fasulye,kuru fasulye
+Rice|rice|rijst|pirinç
+Bulgur|bulgur|bulgur|bulgur
+Pasta|pasta|pasta|makarna
+Bread|bread|brood|ekmek
+Flour|flour|bloem,meel|un
+Sugar|sugar|suiker|şeker
+Salt|salt|zout|tuz
+Black pepper|black pepper|zwarte peper,peper|karabiber
+Olive oil|olive oil|olijfolie|zeytinyağı
+Sunflower oil|sunflower oil|zonnebloemolie|ayçiçek yağı,sıvı yağ
+Vinegar|vinegar|azijn|sirke
+Honey|honey|honing|bal
+Fruit preserves|jam|jam|reçel
+Peanut butter|peanut butter|pindakaas|fıstık ezmesi
+Chocolate|chocolate|chocolade|çikolata
+Cookie|cookies,cookie,biscuits,biscuit|koekjes,koekje|bisküvi,kurabiye
+Potato chip|chips,crisps,potato chips|chips|cips,patates cipsi
+Ice cream|ice cream|ijs,roomijs|dondurma
+Cake|cake|taart,cake|pasta tatlısı,kek
+Nut (food)|nuts|noten|kuruyemiş
+Walnut|walnut,walnuts|walnoot,walnoten|ceviz
+Hazelnut|hazelnut,hazelnuts|hazelnoot,hazelnoten|fındık
+Almond|almond,almonds|amandel,amandelen|badem
+Q1621080|olives,olive|olijven,olijf|zeytin
+Milk|milk|melk|süt
+Yogurt|yogurt,yoghurt|yoghurt|yoğurt
+Cheese|cheese|kaas|peynir
+Feta|feta|feta|beyaz peynir
+Butter|butter|boter,roomboter|tereyağı
+Cream|cream|room,slagroom|krema
+Ayran|ayran|ayran|ayran
+Eggs as food|eggs,egg|eieren,ei|yumurta
+Chicken as food|chicken|kip|tavuk
+Turkey as food|turkey|kalkoen|hindi
+Beef|beef|rundvlees|dana eti,sığır eti
+Ground meat|ground beef,minced meat,mince|gehakt|kıyma
+Lamb and mutton|lamb|lamsvlees|kuzu eti
+Sausage|sausage,sausages|worst,worstjes|sosis
+Sujuk|sucuk|sucuk|sucuk
+Fish as food|fish|vis|balık
+Salmon as food|salmon|zalm|somon
+Tuna|tuna|tonijn|ton balığı
+Shrimp and prawn as food|shrimp,prawns|garnalen|karides
+Coffee|coffee|koffie|kahve
+Tea|tea|thee|çay
+Bottled water|water|water|su
+Orange juice|orange juice|sinaasappelsap,jus d'orange|portakal suyu
+Apple juice|apple juice|appelsap|elma suyu
+Cola|cola|cola|kola
+Beer|beer|bier|bira
+Wine|wine|wijn|şarap
+Ketchup|ketchup|ketchup|ketçap
+Mayonnaise|mayonnaise|mayonaise|mayonez
+Tomato paste|tomato paste|tomatenpuree|salça,domates salçası
+Pizza|pizza|pizza|pizza
+Soup|soup|soep|çorba
+Toilet paper|toilet paper|toiletpapier,wc papier|tuvalet kağıdı
+Paper towel|paper towel,paper towels|keukenpapier,keukenrol|kağıt havlu
+Facial tissue|tissues|zakdoekjes,tissues|peçete,kağıt mendil
+Soap|soap|zeep|sabun
+Shampoo|shampoo|shampoo|şampuan
+Toothpaste|toothpaste|tandpasta|diş macunu
+Toothbrush|toothbrush|tandenborstel|diş fırçası
+Deodorant|deodorant|deodorant|deodorant
+Laundry detergent|detergent,laundry detergent|wasmiddel,waspoeder|deterjan,çamaşır deterjanı
+Dishwashing liquid|dish soap,dishwashing liquid|afwasmiddel|bulaşık deterjanı
+Dishwasher detergent|dishwasher tablets|vaatwastabletten|bulaşık tableti,bulaşık makinesi tableti
+Bleach|bleach|bleek,bleekmiddel|çamaşır suyu
+Sponge (tool)|sponge,sponges|spons,sponsjes|sünger
+Bin bag|trash bags,garbage bags|vuilniszakken|çöp poşeti,çöp torbası
+Diaper|diapers,nappies|luiers,luier|bebek bezi
+AA battery|batteries,battery|batterijen,batterij|pil
+LED lamp|light bulb|gloeilamp,lamp|ampul
+Candle|candle,candles|kaars,kaarsen|mum
+Cat food|cat food|kattenvoer|kedi maması
+Dog food|dog food|hondenvoer|köpek maması
+Celery|celery|selderij,bleekselderij|kereviz sapı
+Beetroot|beetroot,beet,beets|biet,bieten,rode biet|pancar
+Pumpkin|pumpkin|pompoen|bal kabağı
+Radish|radish,radishes|radijs,radijzen|turp
+Mandarin orange|mandarin,mandarins,tangerine|mandarijn,mandarijnen|mandalina
+Lime (fruit)|lime,limes|limoen,limoenen|misket limonu,lime
+Plum|plum,plums|pruim,pruimen|erik
+Apricot|apricot,apricots|abrikoos,abrikozen|kayısı
+Raspberry|raspberry,raspberries|framboos,frambozen|ahududu
+Quince|quince|kweepeer|ayva
+Pea|peas,pea|erwten,doperwten|bezelye
+Green bean|green beans,green bean|sperziebonen,sperzieboon|taze fasulye
+Basil|basil|basilicum|fesleğen
+Mentha|mint|munt|nane
+Dill|dill|dille|dereotu
+Arugula|arugula,rocket|rucola|roka
+Scallion|spring onion,spring onions,scallion|lente ui,bosui|yeşil soğan,taze soğan
+Oat|oats,oatmeal|havermout,haver|yulaf,yulaf ezmesi
+Breakfast cereal|cereal,cornflakes|ontbijtgranen,cornflakes|mısır gevreği
+Semolina|semolina|griesmeel|irmik
+Noodle|noodles,noodle|noedels,mie|erişte,noodle
+Tofu|tofu|tofu|tofu
+Tahini|tahini|tahin|tahin
+Mustard (condiment)|mustard|mosterd|hardal
+Peanut|peanut,peanuts|pinda,pinda's|yer fıstığı
+Pistachio|pistachio,pistachios|pistache,pistachenoten|antep fıstığı,fıstık
+Raisin|raisins,raisin|rozijnen|kuru üzüm
+Croissant|croissant,croissants|croissant,croissants|kruvasan
+Baguette|baguette|stokbrood|baget
+Simit|simit|simit|simit
+Popcorn|popcorn|popcorn|patlamış mısır
+Candy|candy,sweets|snoep|şekerleme
+Chewing gum|chewing gum,gum|kauwgom|sakız
+Kashkaval|kashkaval|kashkaval|kaşar,kaşar peyniri
+Mozzarella|mozzarella|mozzarella|mozzarella
+Gouda cheese|gouda|goudse kaas,gouda|gouda
+Ham|ham|ham|jambon
+Bacon|bacon|spek,bacon|bacon
+Pork|pork|varkensvlees|domuz eti
+Steak|steak|biefstuk|biftek
+Orange soft drink|orange soda,fanta|sinas|gazoz,portakallı gazoz
+Lemonade|lemonade|limonade|limonata
+Hand sanitizer|hand sanitizer|handgel|el dezenfektanı,dezenfektan
+Razor|razor,razors|scheermes,scheermesjes|tıraş bıçağı
+Sanitary napkin|sanitary pads,pads|maandverband|ped,hijyenik ped
+Wet wipe|wet wipes,baby wipes|vochtige doekjes,billendoekjes|ıslak mendil
+Aluminium foil|aluminum foil,aluminium foil,tin foil|aluminiumfolie|alüminyum folyo,folyo
+Plastic wrap|plastic wrap,cling film|vershoudfolie,huishoudfolie|streç film
+Parchment paper|baking paper,parchment paper|bakpapier|pişirme kağıdı,yağlı kağıt
+Fabric softener|fabric softener|wasverzachter|yumuşatıcı
+Cat litter|cat litter|kattenbakvulling|kedi kumu
+Baking powder|baking powder|bakpoeder|kabartma tozu
+Yeast|yeast|gist|maya
+French fries|fries,french fries|friet,patat|patates kızartması

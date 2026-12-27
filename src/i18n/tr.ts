@@ -17,7 +17,7 @@ const tr: Record<MessageKey, string> = {
   removePicture: 'Fotoğrafı kaldır',
   retry: 'Tekrar dene',
   openGoogle: 'Google Görseller’i aç',
-  pictureSources: 'Wikipedia, Wikimedia Commons ve Openverse fotoğrafları',
+  pictureSources: 'Resimler: Wikipedia ve Wikimedia Commons. Ürün adları: Open Food Facts (ODbL).',
   cancel: 'İptal',
   save: 'Kaydet',
   saveWithoutPicture: 'Resim olmadan kaydet',

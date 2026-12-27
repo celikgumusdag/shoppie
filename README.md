@@ -63,10 +63,10 @@ Create a shopping list, add pictures if you like, and share it with a link. The 
 ### Pictures
 
 - Take a picture or choose an image file when creating or editing an item.
-- Search for suggested pictures using the item's name. Suggestions come from
-  Wikipedia, Wikimedia Commons, and Openverse.
-- Search suggestions use the selected language (English, Dutch, or Turkish);
-  Dutch and Turkish searches can fall back to English.
+- Get suggested pictures for the item's name, from Wikipedia and Wikimedia
+  Commons, in English, Dutch, or Turkish.
+- If there is no good match, Shoppie shows fewer pictures or none instead of
+  unrelated ones.
 - Images selected or uploaded by the user are resized in the browser before
   being stored.
 
@@ -92,18 +92,31 @@ Create a shopping list, add pictures if you like, and share it with a link. The 
 - Share links require a hosted Shoppie address that your contact can reach;
   `localhost` development links are not shareable with other devices.
 
-Picture search follows the selected language too. It starts with the matching
-Wikipedia language:
+### How pictures are matched
 
-| Selected language | Example item | Search starts with |
-| --- | --- | --- |
-| English | `potatoes` | English Wikipedia |
-| Dutch | `aardappelen` | Dutch Wikipedia |
-| Turkish | `patates` | Turkish Wikipedia |
+Searching pictures by word goes wrong easily: "apple" is also a company, and
+"elma" (Turkish for apple) is also a surname. So Shoppie first settles which
+product a name means and then only shows pictures of that product:
 
-Dutch and Turkish searches can use an English Wikipedia title as a fallback.
-Wikimedia Commons and Openverse are also searched with that English title when
-available, so results can include images shared across languages.
+1. It looks the name up in a built-in product dictionary for the selected language.
+2. If it isn't there, it asks Wikidata for a kind of thing with exactly that
+   name, which leaves out people, places, companies, and songs.
+3. Next it tries the other two languages, and then the last words of the name
+   ("red apples" → "apples").
+4. The pictures are the ones Wikidata lists for the product and the main
+   pictures of its Wikipedia articles, without logos, maps, and drawings.
+
+To fix or add a product, edit [`scripts/data/groceries.txt`](scripts/data/groceries.txt)
+and rebuild the dictionary from a checkout of
+[openfoodfacts-server](https://github.com/openfoodfacts/openfoodfacts-server):
+
+```sh
+node scripts/dictionary.mjs ../openfoodfacts-server
+```
+
+The dictionary contains data from [Open Food Facts](https://world.openfoodfacts.org),
+available under the [Open Database License](https://opendatacommons.org/licenses/odbl/1-0/).
+The files in `src/media/dictionary/` are offered under that same license.
 
 ### Data and privacy
 
@@ -178,7 +191,7 @@ flowchart TD
   Repo --> IDB[(IndexedDB)]
   Share --> Links["Supabase or link in the URL"]
   Shared --> Progress["SharedListProgress"]
-  Editor --> Pictures["Wikipedia, Commons, Openverse"]
+  Editor --> Pictures["Product dictionary, Wikidata, Wikipedia, Commons"]
 ```
 
 - **Two pages, one interface:** your own list and a shared one both implement `ListPage`.
