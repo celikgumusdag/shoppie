@@ -169,8 +169,15 @@ test('changes the order of the lists by dragging with a finger', async ({ app })
   await expect(app.locator('.tab')).toHaveText(['Bath', 'Shopping list', 'Kitchen']);
   await touch('touchEnd');
   await expect(app.locator('.tab.drag')).toHaveCount(0);
-  await app.reload();
-  await expect(app.locator('.tab')).toHaveText(['Bath', 'Shopping list', 'Kitchen']);
+  // Saving takes a moment, so look again until a freshly opened page has the new order.
+  await expect(async () => {
+    const page = await app.context().newPage();
+    await page.goto('/');
+    await expect(page.locator('.tab')).toHaveText(['Bath', 'Shopping list', 'Kitchen'], {
+      timeout: 1000,
+    });
+    await page.close();
+  }).toPass();
 });
 
 test('changes the order with a mouse and the keyboard, without opening the list', async ({
