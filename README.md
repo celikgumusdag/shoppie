@@ -34,13 +34,13 @@
 
 ### Phone
 
-| Shopping list (English) | Picture suggestions (English) | Picture suggestions (Dutch) |
+| Several lists (English) | Cleaning list (Turkish) | Dark mode |
 | :---: | :---: | :---: |
-| <img src="docs/screenshots/shopping-list-en.jpg" alt="Shopping list with four items and their pictures" width="220"> | <img src="docs/screenshots/picture-suggestions-en.jpg" alt="English picture suggestions for cheese" width="220"> | <img src="docs/screenshots/picture-suggestions-nl.jpg" alt="Dutch picture suggestions for potatoes" width="220"> |
+| <img src="docs/screenshots/shopping-list-en.jpg" alt="Kitchen list with four items, one of them bought, and a second list for cleaning" width="220"> | <img src="docs/screenshots/cleaning-list-tr.jpg" alt="Turkish cleaning list with soap, dishwasher tablets and a sponge" width="220"> | <img src="docs/screenshots/dark-mode-en.jpg" alt="The kitchen list in dark mode" width="220"> |
 
-| Saved picture (Turkish) | Picture suggestions (Turkish) |
+| Picture suggestions (English) | Picture suggestions (Dutch) |
 | :---: | :---: |
-| <img src="docs/screenshots/saved-picture-tr.jpg" alt="Turkish list with a saved apple picture" width="220"> | <img src="docs/screenshots/picture-suggestions-tr.jpg" alt="Turkish picture suggestions for quince" width="220"> |
+| <img src="docs/screenshots/picture-suggestions-en.jpg" alt="English picture suggestions for soap" width="220"> | <img src="docs/screenshots/picture-suggestions-nl.jpg" alt="Dutch picture suggestions for dishwasher tablets" width="220"> |
 
 ### Tablet
 
@@ -60,9 +60,10 @@ Make a list for the kitchen, one for cleaning, and so on, with pictures if you l
 - Hold a list at the top and drag it to change the order. Everyone has their own order.
 - Add, edit, and remove items.
 - Mark items as bought and see how many remain.
-- Empty the whole list after confirming the action.
-- Keep list items and pictures between visits using SQLite in the browser,
-  persisted in IndexedDB.
+- The buttons under a list rename it (pencil), empty it (eraser), or delete it (trash
+  can). Emptying and deleting ask for confirmation first.
+- Lists and pictures are kept on your device between visits, so they also open
+  without a connection to the database.
 
 ### Touch and keyboard controls
 
@@ -89,11 +90,11 @@ Make a list for the kitchen, one for cleaning, and so on, with pictures if you l
   the selected language; item names you enter are kept as written. The choice
   is remembered in browser storage.
 - Follow the device's light or dark appearance preference.
-- Tap a picture, on your own list or a shared one, to see it larger; tap again to close it.
+- Tap a picture to see it larger; tap again to close it.
 - Add it to your home screen to open it like an app, without browser bars.
 - Send the link of a list through the device's native share dialog, or copy it
   to the clipboard when native sharing is unavailable.
-- On iPhone, a second tap on share may be needed after the upload.
+- On iPhone, a second tap on share may be needed the first time you share a list.
 - Share links require a hosted Shoppie address that your contact can reach;
   `localhost` development links are not shareable with other devices.
 
@@ -107,7 +108,7 @@ Make a list for the kitchen, one for cleaning, and so on, with pictures if you l
 - Without a connection you can keep going; changes are sent later. If two people
   change the same item, both changes are kept where possible, and a deleted item
   stays deleted.
-- Delete a shared list for everyone, or only remove it from your own device.
+- Delete a list for everyone, or only remove it from your own device.
 - On an iPhone, the app on the home screen has its own storage. To get a shared
   list there, tap **+** next to the lists and paste the link.
 
@@ -233,8 +234,8 @@ flowchart TD
   Editor --> Pictures["Product dictionary, Wikidata, Wikipedia, Commons"]
 ```
 
-- **Two pages, one interface:** your own list and a shared one both implement `ListPage`.
-- **SQLite** (sql.js) is bundled with the app and only downloaded for your own list, not for shared links.
+- **Two pages, one interface:** `OwnListPage` shows your lists. `SharedListPage` opens the read-only links from before version 1.2. Both implement `ListPage`.
+- **SQLite** (sql.js) is bundled with the app and only downloaded for your lists, not for those old links.
 - **Your phone first:** every change is saved locally and marked as waiting. `ListSync` sends what is waiting and brings in what others changed since last time.
 - **Services** (storage, pictures, sharing) don't know about the interface and are unit tested in Node.
 
@@ -242,11 +243,11 @@ flowchart TD
 
 ```text
 src/
-├── app/       # Composition root and the own / shared list pages
-├── ui/        # Editor, list, gestures, language menu, dialogs
-├── domain/    # The shopping item
+├── app/       # Composition root and the pages
+├── ui/        # Editor, list, tabs, gestures, language menu, dialogs
+├── domain/    # The shopping item and the list
 ├── data/      # Lists and items in SQLite, saved in IndexedDB
-├── media/     # Picture resizing and picture search
+├── media/     # Picture resizing, product dictionary, picture search
 ├── share/     # Shared lists: sync, encryption, links, share menu
 ├── i18n/      # English, Dutch and Turkish texts
 ├── styles/    # One stylesheet per area
@@ -254,6 +255,7 @@ src/
 └── main.ts    # Entry point
 tests/unit/    # Vitest
 tests/e2e/     # Playwright
+scripts/       # Releases, badges, and the product dictionary
 supabase/      # Database setup for shared lists
 index.html     # Markup and the update check
 ```
