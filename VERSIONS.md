@@ -2,6 +2,7 @@
 
 | Version | What changed | Code |
 | :---: | :--- | :---: |
+| **1.2.6** | Drag the lists into another order, and say Ürün in Turkish. Icons for renaming, emptying and deleting a list | [compare](https://github.com/celikgumusdag/shoppie/compare/b34b5bf...fab0d3e) |
 | **1.2.5** | Every list is ready to share, without separate local lists | [compare](https://github.com/celikgumusdag/shoppie/compare/05d0a86...f73426e) |
 | **1.2.4** | Remove the link hint from the new list dialog | [compare](https://github.com/celikgumusdag/shoppie/compare/003eec7...2fa9380) |
 | **1.2.3** | Erase shared lists that nobody opened for 30 days | [compare](https://github.com/celikgumusdag/shoppie/compare/f4ea42a...6706e6f) |
