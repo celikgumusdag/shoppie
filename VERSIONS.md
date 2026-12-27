@@ -2,6 +2,7 @@
 
 | Version | What changed | Code |
 | :---: | :--- | :---: |
+| **1.1.1** | Draw the README badges in the project itself, without shields.io | [compare](https://github.com/celikgumusdag/shoppie/compare/20cc9e3...cd682ea) |
 | **1.1.0** | Readme changes completed | [compare](https://github.com/celikgumusdag/shoppie/compare/05f9d06...c218006) |
 | **1.0.9** | Rename README sections to Local development and Architecture | [compare](https://github.com/celikgumusdag/shoppie/compare/24fd807...8f1aefb) |
 | **1.0.8** | Move version notes to VERSIONS.md and shorten the README | [compare](https://github.com/celikgumusdag/shoppie/compare/d749121...db19e0e) |
