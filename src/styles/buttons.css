@@ -24,14 +24,6 @@ button:disabled {
   border-color: var(--green);
 }
 
-#clear {
-  display: block;
-  margin: 24px auto;
-  background: transparent;
-  border: 0;
-  color: var(--red);
-}
-
 #empty {
   text-align: center;
   color: var(--mute);

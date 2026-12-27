@@ -1,79 +1,83 @@
 import { ShoppingItem } from '../domain/ShoppingItem';
+import { newId } from '../ids';
+import type { LocalDatabase, SqlValue } from './LocalDatabase';
+import { ALL_PENDING, PENDING } from './SyncStore';
 
-export type SqlValue = number | string | Uint8Array | null;
+const SELECT_ITEMS = 'SELECT id, name, picture, done FROM items WHERE list_id = ? AND deleted = 0';
 
-/** The part of an sql.js database the repository needs. */
-export interface SqlDatabase {
-  run(sql: string, params?: SqlValue[]): unknown;
-  exec(sql: string): { values: SqlValue[][] }[];
-  export(): Uint8Array;
-}
-
-export interface ByteStorage {
-  saveBytes(bytes: Uint8Array): Promise<void>;
-}
-
-const SELECT_ITEMS = 'SELECT id, name, picture, done FROM items';
-
-/** The shopping list, stored with SQL and saved after every change. */
+/** The items of every list. Changes also note what a shared list still has to send. */
 export class ItemRepository {
-  private readonly db: SqlDatabase;
-  private readonly storage: ByteStorage | null;
-  private readonly onPersistError: ((error: unknown) => void) | null;
+  private readonly db: LocalDatabase;
 
-  constructor(
-    db: SqlDatabase,
-    storage: ByteStorage | null = null,
-    onPersistError: ((error: unknown) => void) | null = null,
-  ) {
+  constructor(db: LocalDatabase) {
     this.db = db;
-    this.storage = storage;
-    this.onPersistError = onPersistError;
   }
 
-  initSchema(): void {
-    this.db.run(
-      'CREATE TABLE IF NOT EXISTS items(' +
-        'id INTEGER PRIMARY KEY,' +
-        'name TEXT NOT NULL,' +
-        'picture TEXT,' +
-        'done INTEGER NOT NULL DEFAULT 0' +
-        ')',
+  listAll(listId: number): ShoppingItem[] {
+    return this.query(`${SELECT_ITEMS} ORDER BY done, created DESC, id DESC`, listId);
+  }
+
+  listUnboughtItems(listId: number): ShoppingItem[] {
+    return this.query(`${SELECT_ITEMS} AND done = 0 ORDER BY created DESC, id DESC`, listId);
+  }
+
+  async add(listId: number, name: string, picture: string | null = null): Promise<void> {
+    await this.db.change(() =>
+      this.db.run(
+        'INSERT INTO items(list_id, name, picture, uid, created, pending) VALUES(?, ?, ?, ?, ?, ?)',
+        [listId, name, picture, newId(), Date.now(), ALL_PENDING],
+      ),
     );
   }
 
-  listAll(): ShoppingItem[] {
-    return this.query(`${SELECT_ITEMS} ORDER BY done, id DESC`);
-  }
-
-  listUnboughtItems(): ShoppingItem[] {
-    return this.query(`${SELECT_ITEMS} WHERE done = 0 ORDER BY id DESC`);
-  }
-
-  async add(name: string, picture: string | null = null): Promise<void> {
-    await this.change('INSERT INTO items(name, picture) VALUES(?, ?)', [name, picture]);
-  }
-
-  async update(id: number, name: string, picture: string | null = null): Promise<void> {
-    await this.change('UPDATE items SET name = ?, picture = ? WHERE id = ?', [name, picture, id]);
+  /** Returns false when the item is gone, for example deleted by somebody else. */
+  async update(id: number, name: string, picture: string | null = null): Promise<boolean> {
+    const [before] = this.db.rows('SELECT name, picture FROM items WHERE id = ? AND deleted = 0', [
+      id,
+    ]);
+    if (!before) return false;
+    const pending =
+      (before[0] === name ? 0 : PENDING.name) | (before[1] === picture ? 0 : PENDING.picture);
+    await this.db.change(() =>
+      this.db.run(
+        'UPDATE items SET name = ?, picture = ?, pending = pending | ?, edits = edits + 1 WHERE id = ?',
+        [name, picture, pending, id],
+      ),
+    );
+    return true;
   }
 
   async toggleDone(id: number): Promise<void> {
-    await this.change('UPDATE items SET done = 1 - done WHERE id = ?', [id]);
+    await this.db.change(() =>
+      this.db.run(
+        'UPDATE items SET done = 1 - done, pending = pending | ?, edits = edits + 1 WHERE id = ?',
+        [PENDING.done, id],
+      ),
+    );
   }
 
   async remove(id: number): Promise<void> {
-    await this.change('DELETE FROM items WHERE id = ?', [id]);
+    await this.db.change(() => this.removeWhere('id = ?', id));
   }
 
-  async clearAll(): Promise<void> {
-    await this.change('DELETE FROM items');
+  async clearAll(listId: number): Promise<void> {
+    await this.db.change(() => this.removeWhere('list_id = ?', listId));
   }
 
-  private query(sql: string): ShoppingItem[] {
-    const rows = this.db.exec(sql)[0]?.values ?? [];
-    return rows.map(
-      ([id, name, picture, done]) =>
+  /** On a shared list an item stays behind, hidden, until the others know it is gone. */
+  private removeWhere(condition: string, value: number): void {
+    const shared = 'list_id IN (SELECT id FROM lists WHERE remote_id IS NOT NULL)';
+    this.db.run(
+      'UPDATE items SET deleted = 1, picture = NULL, edits = edits + 1 ' +
+        `WHERE ${condition} AND ${shared}`,
+      [value],
+    );
+    this.db.run(`DELETE FROM items WHERE ${condition} AND NOT ${shared}`, [value]);
+  }
+
+  private query(sql: string, listId: number): ShoppingItem[] {
+    return this.db.rows(sql, [listId]).map(
+      ([id, name, picture, done]: SqlValue[]) =>
         new ShoppingItem({
           id: id as number,
           name: name as string,
@@ -81,15 +85,5 @@ export class ItemRepository {
           done: done as number,
         }),
     );
-  }
-
-  private async change(sql: string, params?: SqlValue[]): Promise<void> {
-    this.db.run(sql, params);
-    if (!this.storage) return;
-    try {
-      await this.storage.saveBytes(this.db.export());
-    } catch (error) {
-      this.onPersistError?.(error);
-    }
   }
 }

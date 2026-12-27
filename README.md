@@ -11,7 +11,7 @@
 
 <p align="center">
   A shopping list with pictures, made for phones.<br>
-  Swipe to tick things off and share the rest with a link. No account needed.
+  Swipe to tick things off and keep lists together with others. No account needed.
 </p>
 
 <p align="center">
@@ -52,10 +52,11 @@
 
 Made for phones and tablets. It works in a desktop browser too.
 
-Create a shopping list, add pictures if you like, and share it with a link. The list stays in your own browser and nobody needs an account.
+Make a list for the kitchen, one for cleaning, and so on, with pictures if you like. Lists stay in your own browser until you share one; then everyone with the link keeps it up to date together. Nobody needs an account.
 
 ### Shopping list
 
+- Keep several lists, such as Kitchen and Cleaning, and switch with one tap.
 - Add, edit, and remove items.
 - Mark items as bought and see how many remain.
 - Empty the whole list after confirming the action.
@@ -87,20 +88,27 @@ Create a shopping list, add pictures if you like, and share it with a link. The 
   the selected language; item names you enter are kept as written. The choice
   is remembered in browser storage.
 - Follow the device's light or dark appearance preference.
-- Share the unbought items, with pictures, as a short link (`#s=<id>`) when
-  Supabase is configured. If it is not configured or the upload fails, the list
-  is encoded in the link itself, and pictures are left out when that link would
-  exceed 4,000 characters. Older long links still open.
-- A shared list is a snapshot: the recipient can swipe right to mark items
-  bought, which is saved only in their browser and not synced back.
 - Tap a picture, on your own list or a shared one, to see it larger; tap again to close it.
 - Add it to your home screen to open it like an app, without browser bars.
-- Use the home icon on a shared page to return to the recipient's own list.
-- Send the link through the device's native share dialog, or copy it to the
-  clipboard when native sharing is unavailable.
+- Send the link of a list through the device's native share dialog, or copy it
+  to the clipboard when native sharing is unavailable.
 - On iPhone, a second tap on share may be needed after the upload.
 - Share links require a hosted Shoppie address that your contact can reach;
   `localhost` development links are not shareable with other devices.
+
+### Lists you keep together
+
+- Share a list and send the link, for example to your partner. Whoever opens it
+  gets the list in their own Shoppie.
+- Everyone can add, edit, tick off, and delete items, and rename the list.
+- Others see changes when they open or return to Shoppie, and within about
+  10 seconds while it is open.
+- Without a connection you can keep going; changes are sent later. If two people
+  change the same item, both changes are kept where possible, and a deleted item
+  stays deleted.
+- Delete a shared list for everyone, or only remove it from your own device.
+- On an iPhone, the app on the home screen has its own storage. To get a shared
+  list there, tap **+** next to the lists and paste the link.
 
 ### How pictures are matched
 
@@ -130,20 +138,34 @@ The files in `src/media/dictionary/` are offered under that same license.
 
 ### Data and privacy
 
-Your own list stays in the browser on your device. Picture search sends the item
-name to external picture services.
+Lists stay in the browser on your device until you share them. Picture search
+sends the item name to Wikidata, Wikipedia, and Wikimedia Commons.
 
-With Supabase configured, sharing uploads the unbought item names and pictures
-to your Supabase project. Anyone who has the link can view that list. Links stop
-opening after 30 days, but the rows remain in the database until you delete
-them. Without Supabase, the shared data is carried in the link's URL fragment.
+A shared list is stored in the Supabase project, protected like this:
 
-The app's SQLite statements are fixed strings. Item names, image data, and IDs
-are passed as bound values rather than interpolated into SQL.
+- **Encrypted on your phone.** List names, item names, and pictures are encrypted
+  (AES-GCM) before they are sent. The key is only in the share link, after the
+  `#`, and browsers don't send that part to any server. The database holds
+  unreadable text; it can only see how many items there are, how big they are,
+  when they changed, and which are ticked off.
+- **No public files.** Pictures have no web address. They are only handed out,
+  encrypted, to someone who knows the random ID of the list.
+- **Closed tables.** Visitors can't read, list, or search the tables, only call
+  four functions that need the exact ID.
+- **Deleting is erasing.** Deleting an item or replacing its picture erases the
+  picture in the database right away. Deleting a list for everyone erases it with
+  all pictures, and the other phones erase their copy the next time they open Shoppie.
+- **Nothing stays forever.** A list nobody opened for a year is erased automatically.
+
+The link is the key: anyone who has it can read and change the list, so only send
+it to people you trust. Somebody who saw a picture can of course have saved it.
+
+Links from before version 1.2 were read-only copies. They stop opening after 30
+days, and are then erased as well.
 
 ### Requirements and limitations
 
-- The app runs in the browser; only shared short links use a hosted database.
+- The app runs in the browser; only shared lists use a hosted database.
 - Google Fonts and the picture search services are external and need network
   access. Picture search always requires a connection.
 - The SQLite database is exported and saved to IndexedDB after each change,
@@ -174,7 +196,7 @@ npm run dev
 | `npm test` | Unit tests (Vitest) |
 | `npm run test:e2e` | Browser tests (Playwright; run `npx playwright install chromium` once) |
 
-### Set up short share links (optional)
+### Set up shared lists (optional)
 
 1. Create a project at [supabase.com](https://supabase.com).
 2. In **SQL Editor**, run [`supabase/setup.sql`](supabase/setup.sql).
@@ -183,9 +205,9 @@ npm run dev
    values that are there with your own.
 
 The publishable key is designed to be public. Never commit the secret key or the
-database password. The SQL script blocks direct table access and only allows
-creating a list or reading one by its ID. Anyone with the publishable key can
-still create lists, so watch your usage. Free Supabase projects may be paused
+database password. The script can be run again safely after an update. Supabase's
+security advisor warns that anonymous visitors can call these functions; that is
+intended, because there are no accounts. Free Supabase projects may be paused
 after a period of inactivity.
 
 ## Architecture
@@ -198,16 +220,19 @@ flowchart TD
   App --> Own["OwnListPage"]
   App --> Shared["SharedListPage"]
   App --> Editor["ItemEditor + PictureSuggestions"]
-  Own --> Repo["ItemRepository (SQLite)"]
-  Own --> Share["ShareSheet"]
+  Own --> Repo["ListRepository + ItemRepository (SQLite)"]
+  Own --> Sync["ListSync"]
   Repo --> IDB[(IndexedDB)]
-  Share --> Links["Supabase or link in the URL"]
+  Sync --> Repo
+  Sync --> Live["LiveLists (encrypts)"]
+  Live --> DB[(Supabase)]
   Shared --> Progress["SharedListProgress"]
   Editor --> Pictures["Product dictionary, Wikidata, Wikipedia, Commons"]
 ```
 
 - **Two pages, one interface:** your own list and a shared one both implement `ListPage`.
 - **SQLite** (sql.js) is bundled with the app and only downloaded for your own list, not for shared links.
+- **Your phone first:** every change is saved locally and marked as waiting. `ListSync` sends what is waiting and brings in what others changed since last time.
 - **Services** (storage, pictures, sharing) don't know about the interface and are unit tested in Node.
 
 ### Project structure
@@ -217,15 +242,15 @@ src/
 ├── app/       # Composition root and the own / shared list pages
 ├── ui/        # Editor, list, gestures, language menu, dialogs
 ├── domain/    # The shopping item
-├── data/      # SQLite repository and IndexedDB persistence
+├── data/      # Lists and items in SQLite, saved in IndexedDB
 ├── media/     # Picture resizing and picture search
-├── share/     # Share links, share menu, shared-list progress
+├── share/     # Shared lists: sync, encryption, links, share menu
 ├── i18n/      # English, Dutch and Turkish texts
 ├── styles/    # One stylesheet per area
 ├── config.ts  # Supabase project and tunable numbers
 └── main.ts    # Entry point
 tests/unit/    # Vitest
 tests/e2e/     # Playwright
-supabase/      # Database setup for short links
+supabase/      # Database setup for shared lists
 index.html     # Markup and the update check
 ```

@@ -1,6 +1,6 @@
 /**
- * Supabase project for short share links. Use the publishable (anon) key only,
- * never the secret key. Leave both empty to share with long links instead.
+ * Supabase project for shared lists. Use the publishable (anon) key only,
+ * never the secret key. Without it, sharing makes a read-only copy inside the link.
  */
 export const SUPABASE = {
   url: 'https://jmmuoqcxbxwhqjzepnzm.supabase.co',
@@ -8,6 +8,11 @@ export const SUPABASE = {
 } as const;
 
 export const LANGUAGE_STORAGE_KEY = 'shoppie-lang';
+
+export const SELECTED_LIST_STORAGE_KEY = 'shoppie-list';
+
+/** How often the open list looks for changes by others. */
+export const SYNC_INTERVAL_MS = 10_000;
 
 export const GESTURE = {
   holdMs: 550,

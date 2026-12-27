@@ -5,6 +5,14 @@ const MAX_URL_LENGTH = 48000;
 const MAX_ITEMS = 200;
 const MAX_NAME_LENGTH = 80;
 
+/** Only embedded JPEG and WebP pictures are accepted from others. */
+export function isPicture(value: unknown): value is string {
+  return (
+    typeof value === 'string' &&
+    /^data:image\/(?:jpeg|webp);base64,[A-Za-z0-9+/]+={0,2}$/.test(value)
+  );
+}
+
 /** Packs a list into the link itself, and checks what comes out of one. */
 export class SharedListLink {
   private readonly baseUrl: string | undefined;
@@ -73,11 +81,7 @@ export class SharedListLink {
       if (typeof name !== 'string' || !name.trim() || name.length > MAX_NAME_LENGTH) {
         throw new TypeError('The shared list must contain valid item names.');
       }
-      if (
-        picture !== null &&
-        (typeof picture !== 'string' ||
-          !/^data:image\/(?:jpeg|webp);base64,[A-Za-z0-9+/]+={0,2}$/.test(picture))
-      ) {
+      if (picture !== null && !isPicture(picture)) {
         throw new TypeError('The shared list contains an invalid picture.');
       }
       return { name, picture };

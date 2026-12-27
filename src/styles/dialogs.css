@@ -48,7 +48,8 @@ h2 {
   margin-bottom: 14px;
 }
 
-#entry {
+#entry,
+#listName {
   display: block;
   width: 100%;
   margin-bottom: 12px;
@@ -88,4 +89,13 @@ h2 {
   margin: 10px 0;
   border-radius: 10px;
   background: var(--field);
+}
+
+/* The most drastic choice on top, Cancel closest to the thumb */
+.stack {
+  flex-direction: column-reverse;
+}
+
+.stack button {
+  flex: none;
 }

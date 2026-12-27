@@ -5,7 +5,7 @@ What you need to use or work on Shoppie.
 ## To use it
 
 - A current browser with JavaScript, WebAssembly and IndexedDB.
-- A network connection for picture search and short share links.
+- A network connection for picture search and shared lists.
 
 ## To develop it
 
@@ -17,4 +17,4 @@ What you need to use or work on Shoppie.
 ## To publish your own copy
 
 - A GitHub repository with **Settings → Pages → Source** set to **GitHub Actions**.
-- Optional, for short share links: a [Supabase](https://supabase.com) project, set up with `supabase/setup.sql`.
+- Optional, for shared lists: a [Supabase](https://supabase.com) project, set up with `supabase/setup.sql`.

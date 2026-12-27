@@ -1,82 +1,44 @@
-import assert from 'node:assert/strict';
-import { test } from 'vitest';
-import { ItemRepository, type SqlDatabase, type SqlValue } from '../../src/data/ItemRepository';
-import { ShoppingItem } from '../../src/domain/ShoppingItem';
+import { describe, expect, it } from 'vitest';
+import { openPhone } from '../support/localData';
 
-// Lightweight fake sql.js Database for unit testing repository logic without WASM
-function createFakeDb(): SqlDatabase {
-  const rows: { id: number; name: string; picture: string | null; done: number }[] = [];
-  let nextId = 1;
-  return {
-    run(sql: string, params: SqlValue[] = []) {
-      if (sql.startsWith('INSERT')) {
-        rows.push({
-          id: nextId++,
-          name: params[0] as string,
-          picture: (params[1] as string) ?? null,
-          done: 0,
-        });
-      } else if (sql.startsWith('UPDATE items SET name')) {
-        const row = rows.find((r) => r.id === params[2]);
-        if (row) {
-          row.name = params[0] as string;
-          row.picture = params[1] as string;
-        }
-      } else if (sql.startsWith('UPDATE items SET done')) {
-        const row = rows.find((r) => r.id === params[0]);
-        if (row) row.done = row.done ? 0 : 1;
-      } else if (sql.startsWith('DELETE FROM items WHERE id')) {
-        const idx = rows.findIndex((r) => r.id === params[0]);
-        if (idx >= 0) rows.splice(idx, 1);
-      } else if (sql === 'DELETE FROM items') {
-        rows.length = 0;
-      }
-    },
-    exec(sql: string) {
-      if (sql.includes('SELECT id, name, picture, done FROM items WHERE done = 0')) {
-        return [
-          {
-            values: rows
-              .filter((r) => !r.done)
-              .sort((a, b) => b.id - a.id)
-              .map((r) => [r.id, r.name, r.picture, r.done]),
-          },
-        ];
-      }
-      return [
-        {
-          values: [...rows]
-            .sort((a, b) => Number(a.done) - Number(b.done) || b.id - a.id)
-            .map((r) => [r.id, r.name, r.picture, r.done]),
-        },
-      ];
-    },
-    export() {
-      return new Uint8Array();
-    },
-  };
-}
+const names = (items: { name: string }[]) => items.map((item) => item.name);
 
-const savedSnapshots: number[] = [];
-const fakeStorage = {
-  async saveBytes(bytes: Uint8Array) {
-    savedSnapshots.push(bytes.length);
-  },
-};
+describe('lists and items', () => {
+  it('stores items and saves after every change', async () => {
+    const { items, saves } = openPhone();
+    await items.add(1, 'Milk');
+    await items.add(1, 'Eggs');
+    const [eggs] = items.listAll(1);
+    expect(eggs?.name).toBe('Eggs');
+    await items.toggleDone(eggs?.id as number);
+    expect(names(items.listAll(1))).toEqual(['Milk', 'Eggs']);
+    expect(names(items.listUnboughtItems(1))).toEqual(['Milk']);
+    expect(saves()).toBe(3);
+  });
 
-test('stores items and saves after every change', async () => {
-  const repo = new ItemRepository(createFakeDb(), fakeStorage);
-  await repo.add('Milk');
-  await repo.add('Eggs');
+  it('keeps lists apart', async () => {
+    const { lists, items } = openPhone();
+    const cleaning = await lists.create('Cleaning');
+    await items.add(1, 'Milk');
+    await items.add(cleaning, 'Soap');
+    expect(names(items.listAll(1))).toEqual(['Milk']);
+    expect(names(items.listAll(cleaning))).toEqual(['Soap']);
+    expect(lists.all().map((list) => list.remaining)).toEqual([1, 1]);
+    await items.clearAll(cleaning);
+    expect(names(items.listAll(1))).toEqual(['Milk']);
+    await lists.remove(1);
+    expect(names(lists.all())).toEqual(['Cleaning']);
+    await lists.remove(cleaning);
+    expect(lists.all()).toHaveLength(1);
+  });
 
-  const items = repo.listAll();
-  assert.equal(items.length, 2);
-  assert.ok(items[0] instanceof ShoppingItem);
-
-  await repo.toggleDone(items[0]?.id as number);
-  assert.deepEqual(
-    repo.listUnboughtItems().map((item) => item.name),
-    ['Milk'],
-  );
-  assert.equal(savedSnapshots.length, 3);
+  it('opens a list from before there were several, in the same order', () => {
+    const { lists, items } = openPhone(`
+      CREATE TABLE items(id INTEGER PRIMARY KEY, name TEXT NOT NULL, picture TEXT, done INTEGER NOT NULL DEFAULT 0);
+      INSERT INTO items(name, picture, done) VALUES ('Old', 'data:x', 0), ('Bought', NULL, 1), ('New', NULL, 0);
+    `);
+    expect(lists.all()).toEqual([{ id: 1, name: '', remoteId: null, remaining: 2 }]);
+    expect(names(items.listAll(1))).toEqual(['New', 'Old', 'Bought']);
+    expect(items.listAll(1)[1]?.picture).toBe('data:x');
+  });
 });

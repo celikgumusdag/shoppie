@@ -1,0 +1,85 @@
+#listBar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+#tabs {
+  display: flex;
+  gap: 8px;
+  flex: 0 1 auto;
+  min-width: 0;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+#tabs::-webkit-scrollbar {
+  display: none;
+}
+
+.tab,
+#newList {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex: none;
+  min-height: 44px;
+  border: 0;
+  border-radius: 22px;
+  background: var(--line);
+  white-space: nowrap;
+}
+
+.tab {
+  max-width: 260px;
+  padding: 0 16px;
+}
+
+.tab[aria-current] {
+  background: var(--green);
+  color: var(--on);
+}
+
+.people {
+  display: flex;
+}
+
+.people svg {
+  width: 18px;
+  height: 18px;
+}
+
+.badge {
+  min-width: 22px;
+  padding: 1px 6px;
+  border-radius: 11px;
+  background: color-mix(in srgb, currentColor 16%, transparent);
+  font-size: 0.8rem;
+  text-align: center;
+}
+
+#newList {
+  justify-content: center;
+  width: 44px;
+  padding: 0;
+  color: var(--act);
+}
+
+#listActions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0 4px;
+  margin: 20px auto;
+}
+
+#listActions button {
+  background: transparent;
+  border: 0;
+}
+
+#listLinkHint {
+  color: var(--mute);
+  font-size: 0.9rem;
+}

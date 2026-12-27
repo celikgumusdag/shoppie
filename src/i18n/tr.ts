@@ -33,7 +33,6 @@ const tr: Record<MessageKey, string> = {
   servicesUnavailable: 'Resim servislerine buradan ulaşılamıyor. Öğeyi yine de kaydedebilirsiniz.',
   offline: 'Çevrimdışısınız. Öğeyi yine de kaydedebilirsiniz.',
   badPicture: 'Bu resim okunamadı. JPG veya PNG deneyin.',
-  shareNoPictures: 'Resimler olmadan paylaşıldı.',
   shareReady: 'Bağlantı hazır. Paylaş’a tekrar dokunun.',
   shareEmpty: 'Paylaşmadan önce alınacak bir öğe ekleyin.',
   shareRequiresHostedSite:
@@ -62,6 +61,30 @@ const tr: Record<MessageKey, string> = {
     '{name}{status}. Düzenlemek için Enter, satın alındı olarak işaretlemek için Boşluk, silmek için Delete.',
   count: '{total} öğeden {remaining} tane alınacak',
   emptyCount: 'Listede henüz öğe yok',
+  lists: 'Listeler',
+  newList: 'Yeni liste',
+  renameList: 'Adını değiştir',
+  deleteList: 'Listeyi sil',
+  defaultList: 'Alışveriş listesi',
+  listName: 'Liste adı',
+  listPlaceholder: 'Örneğin: Temizlik',
+  listLinkHint: 'Shoppie bağlantınız mı var? O listeye katılmak için buraya yapıştırın.',
+  liveList: 'Ortak',
+  liveNote: 'Ortak, herkes düzenleyebilir',
+  liveOffline: 'Çevrimdışı: değişiklikler sonra gönderilecek',
+  joined: 'Bu listeye katıldınız. Herkes birbirinin değişikliklerini görür.',
+  joinFailed: 'Ortak liste açılamadı. Bağlantınızı kontrol edip yeniden deneyin.',
+  noLongerShared: 'Bu liste artık ortak değil. Sizdeki kopyası burada kalıyor.',
+  shareAsCopy: 'Kopya olarak paylaşıldı: değişiklikler eşitlenmez.',
+  confirmClearLive: 'Liste, paylaşan herkes için boşaltılsın mı? Bu işlem geri alınamaz.',
+  deleteListConfirm: '“{name}” listesi ve içindeki her şey silinsin mi?',
+  deleteLiveConfirm:
+    '“{name}” silinsin mi? Herkes için silerseniz liste ve tüm fotoğrafları, diğer telefonlardakiler dahil, kalıcı olarak silinir.',
+  deleteForAll: 'Herkes için sil',
+  removeHere: 'Yalnızca bu cihazdan kaldır',
+  deleteListFailed: 'Liste silinemedi. Bağlantınızı kontrol edip yeniden deneyin.',
+  listDeleted: 'Ortak bir liste herkes için silindi.',
+  sharedListGone: 'Bu ortak liste artık yok.',
 };
 
 export default tr;

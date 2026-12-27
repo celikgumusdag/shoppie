@@ -11,5 +11,6 @@
 - Storage, search and sharing belong in `src/data`, `src/media` and `src/share`. Add a unit test.
 - A new text needs all three files in `src/i18n`; the type check enforces it.
 - Don't rename the IndexedDB database or its keys: people's lists live there.
+- `supabase/setup.sql` runs in the tests, on a real Postgres in memory. After changing it, run it in the Supabase project too, before deploying.
 - Don't raise the patch version; the Deploy workflow does that and writes the version notes from your commit messages.
 - `scripts/badges.mjs` draws the README badges; no outside badge service is used. They follow new versions by themselves.

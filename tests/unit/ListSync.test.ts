@@ -1,0 +1,362 @@
+import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
+import { ListSync } from '../../src/share/ListSync';
+import { LiveLists, liveListUrl, readLiveListId } from '../../src/share/LiveLists';
+import { openPhone } from '../support/localData';
+import { startSupabase } from '../support/supabase';
+
+const RED = 'data:image/jpeg;base64,cmVk';
+const BLUE = 'data:image/webp;base64,Ymx1ZQ==';
+
+let supabase: Awaited<ReturnType<typeof startSupabase>>;
+let online = true;
+let traffic: { changes: Record<string, unknown>[]; answer: string }[] = [];
+/** Runs once, after the server has answered but before the phone hears it. */
+let meanwhile: (() => Promise<unknown>) | null = null;
+
+beforeAll(async () => {
+  supabase = await startSupabase();
+}, 60_000);
+
+beforeEach(() => {
+  online = true;
+  traffic = [];
+  meanwhile = null;
+  vi.spyOn(console, 'warn').mockImplementation(() => {});
+  vi.stubGlobal('fetch', async (url: string, init: { body: string }) => {
+    if (!online) throw new TypeError('offline');
+    const body = JSON.parse(init.body);
+    const answer = await supabase.rpc(url.split('/').pop() as string, body);
+    traffic.push({ changes: body.p_changes ?? [], answer: JSON.stringify(answer) });
+    const hook = meanwhile;
+    meanwhile = null;
+    await hook?.();
+    return { ok: true, json: async () => answer };
+  });
+});
+afterEach(() => vi.unstubAllGlobals());
+
+function phone() {
+  const data = openPhone();
+  const live = new LiveLists();
+  const listSync = new ListSync({
+    lists: data.lists,
+    store: data.sync,
+    live,
+    shrink: async (picture) => picture,
+    changed: () => {},
+  });
+  const id = () => data.lists.all()[0]?.id as number;
+  return {
+    ...data,
+    sync: () => listSync.sync(id()),
+    add: (name: string, picture: string | null = null) => data.items.add(id(), name, picture),
+    item: (name: string) => {
+      const item = data.items.listAll(id()).find((each) => each.name === name);
+      if (!item) throw new Error(`No ${name}`);
+      return item as { id: number; name: string; picture: string | null; done: boolean };
+    },
+    names: () =>
+      data.items
+        .listAll(id())
+        .map((item) => (item.done ? `${item.name} ✓` : item.name))
+        .sort(),
+    async share(name: string) {
+      const remoteId = await live.create(name);
+      await data.lists.startSharing(id(), remoteId, name);
+      await listSync.sync(id());
+      return remoteId;
+    },
+    async join(remoteId: string) {
+      const update = await live.sync(remoteId, 0);
+      if (!update || update === 'deleted') throw new Error('gone');
+      const listId = await data.lists.create(update.name, remoteId);
+      await data.sync.receive(listId, { items: [], name: null }, update);
+    },
+  };
+}
+
+const idOf = (remoteId: string) => remoteId.split('.')[0] as string;
+
+async function couple() {
+  const wife = phone();
+  await wife.add('sabun', RED);
+  const remoteId = await wife.share('Temizlik');
+  const husband = phone();
+  await husband.join(remoteId);
+  return { wife, husband, remoteId };
+}
+
+describe('a list two people keep together', () => {
+  it('shows each other’s additions, edits, ticks and deletions', async () => {
+    const { wife, husband } = await couple();
+    expect(husband.lists.all().map((list) => list.name)).toEqual(['Temizlik']);
+    expect(husband.item('sabun').picture).toBe(RED);
+
+    await husband.add('çamaşır suyu', BLUE);
+    await husband.items.toggleDone(husband.item('sabun').id);
+    await husband.sync();
+    await wife.sync();
+    expect(wife.names()).toEqual(['sabun ✓', 'çamaşır suyu']);
+    expect(wife.item('çamaşır suyu').picture).toBe(BLUE);
+
+    await wife.items.remove(wife.item('sabun').id);
+    await wife.items.update(wife.item('çamaşır suyu').id, 'sünger', null);
+    await wife.lists.rename(wife.lists.all()[0]?.id as number, 'Banyo');
+    await wife.sync();
+    await husband.sync();
+    expect(husband.names()).toEqual(['sünger']);
+    expect(husband.item('sünger').picture).toBeNull();
+    expect(husband.lists.all()[0]?.name).toBe('Banyo');
+  });
+
+  it('keeps both changes when two people edit the same item', async () => {
+    const { wife, husband } = await couple();
+    await wife.items.update(wife.item('sabun').id, 'sıvı sabun', RED);
+    await husband.items.toggleDone(husband.item('sabun').id);
+    await wife.sync();
+    await husband.sync();
+    await wife.sync();
+    expect(wife.names()).toEqual(['sıvı sabun ✓']);
+    expect(husband.names()).toEqual(['sıvı sabun ✓']);
+  });
+
+  it('keeps changes made offline and sends them later', async () => {
+    const { wife, husband } = await couple();
+    online = false;
+    await husband.add('deterjan');
+    expect(await husband.sync()).toBe('offline');
+    expect(husband.names()).toEqual(['deterjan', 'sabun']);
+    online = true;
+    expect(await husband.sync()).toBe('done');
+    await wife.sync();
+    expect(wife.names()).toEqual(['deterjan', 'sabun']);
+  });
+
+  it('does not bring back an item somebody else deleted', async () => {
+    const { wife, husband } = await couple();
+    await wife.items.remove(wife.item('sabun').id);
+    await husband.items.update(husband.item('sabun').id, 'kalıp sabun', BLUE);
+    await wife.sync();
+    await husband.sync();
+    await wife.sync();
+    expect(husband.names()).toEqual([]);
+    expect(wife.names()).toEqual([]);
+  });
+
+  it('does not lose an edit made while an exchange is under way', async () => {
+    const { wife, husband } = await couple();
+    await husband.items.update(husband.item('sabun').id, 'sabun', BLUE);
+    await husband.sync();
+    const soap = wife.item('sabun').id;
+    meanwhile = () => wife.items.toggleDone(soap);
+    await wife.sync();
+    await husband.sync();
+    expect(wife.names()).toEqual(['sabun ✓']);
+    expect(wife.item('sabun').picture).toBe(BLUE);
+    expect(husband.names()).toEqual(['sabun ✓']);
+  });
+
+  it('removes an item that was deleted while it was being sent', async () => {
+    const { wife, husband } = await couple();
+    await wife.add('yanlış');
+    const mistake = wife.item('yanlış').id;
+    meanwhile = () => wife.items.remove(mistake);
+    await wife.sync();
+    await husband.sync();
+    expect(wife.names()).toEqual(['sabun']);
+    expect(husband.names()).toEqual(['sabun']);
+  });
+
+  it('sends pictures only when they are new', async () => {
+    const { wife, husband } = await couple();
+    traffic = [];
+    await wife.items.toggleDone(wife.item('sabun').id);
+    await wife.sync();
+    await husband.sync();
+    expect(traffic).toHaveLength(2);
+    expect(JSON.stringify(traffic)).not.toContain('picture');
+    expect(husband.item('sabun').picture).toBe(RED);
+  });
+
+  it('stops asking and saving when nothing changed', async () => {
+    const { husband } = await couple();
+    await husband.sync();
+    const saves = husband.saves();
+    traffic = [];
+    await husband.sync();
+    expect(traffic).toHaveLength(1);
+    expect(husband.saves()).toBe(saves);
+  });
+
+  it('sends a long list in groups', async () => {
+    const wife = phone();
+    for (let i = 0; i < 20; i++) await wife.add(`item ${i}`);
+    const husband = phone();
+    await husband.join(await wife.share('Long'));
+    expect(husband.names()).toHaveLength(20);
+  });
+
+  it('keeps the items when the shared copy is gone', async () => {
+    const { wife, remoteId } = await couple();
+    await supabase.db.query('DELETE FROM live_lists WHERE id = $1', [idOf(remoteId)]);
+    expect(await wife.sync()).toBe('gone');
+    expect(wife.names()).toEqual(['sabun']);
+    expect(wife.lists.all()[0]?.remoteId).toBeNull();
+  });
+});
+
+describe('privacy', () => {
+  it('never shows the database a name, a picture or the key', async () => {
+    const { wife, husband, remoteId } = await couple();
+    await wife.lists.rename(wife.lists.all()[0]?.id as number, 'Banyo');
+    await wife.add('peynir', BLUE);
+    await wife.sync();
+    await husband.sync();
+    expect(husband.names()).toEqual(['peynir', 'sabun']);
+    const stored = await supabase.db.query(
+      `SELECT l.name AS list, i.* FROM live_lists l JOIN live_items i ON i.list_id = l.id
+       WHERE l.id = $1`,
+      [idOf(remoteId)],
+    );
+    expect(stored.rows).toHaveLength(2);
+    const seen = JSON.stringify([stored.rows, traffic]);
+    for (const secret of ['Banyo', 'Temizlik', 'sabun', 'peynir', 'data:', 'cmVk', 'Ymx1ZQ']) {
+      expect(seen).not.toContain(secret);
+    }
+    expect(seen).not.toContain(remoteId.split('.')[1]);
+  });
+
+  it('does not open for somebody with another key', async () => {
+    const { remoteId } = await couple();
+    const wrong = `${idOf(remoteId)}.${'A'.repeat(22)}`;
+    await expect(new LiveLists().sync(wrong, 0)).rejects.toThrow();
+  });
+
+  it('erases pictures as soon as an item is deleted or its picture replaced', async () => {
+    const { wife, remoteId } = await couple();
+    const pictures = async () =>
+      (
+        await supabase.db.query('SELECT 1 FROM live_items WHERE list_id = $1 AND picture <> $2', [
+          idOf(remoteId),
+          '',
+        ])
+      ).rows.length;
+    expect(await pictures()).toBe(1);
+    await wife.items.remove(wife.item('sabun').id);
+    await wife.sync();
+    expect(await pictures()).toBe(0);
+  });
+
+  it('erases a deleted list in the database and on every phone', async () => {
+    const { wife, husband, remoteId } = await couple();
+    await new LiveLists().delete(remoteId);
+    const { rows } = await supabase.db.query('SELECT * FROM live_items WHERE list_id = $1', [
+      idOf(remoteId),
+    ]);
+    expect(rows).toEqual([]);
+    await husband.add('deterjan', BLUE);
+    expect(await husband.sync()).toBe('deleted');
+    expect(await wife.sync()).toBe('deleted');
+    for (const phone of [wife, husband]) {
+      expect(phone.lists.all().map((list) => list.remoteId)).toEqual([null]);
+      expect(phone.names()).toEqual([]);
+    }
+    expect(
+      (await supabase.db.query('SELECT 1 FROM live_items WHERE list_id = $1', [idOf(remoteId)]))
+        .rows,
+    ).toEqual([]);
+  });
+
+  it('does not leave deleted pictures in the file on the phone', async () => {
+    const sqlite = phone();
+    await sqlite.add('sabun', `data:image/jpeg;base64,${'SECRET'.repeat(2000)}`);
+    expect(sqlite.file()).toContain('SECRET');
+    await sqlite.items.remove(sqlite.item('sabun').id);
+    expect(sqlite.file()).not.toContain('SECRET');
+  });
+
+  it('erases old copies after 30 days and unused lists after a year', async () => {
+    const { remoteId } = await couple();
+    await supabase.db.query(
+      "UPDATE live_lists SET used_at = now() - interval '366 days' WHERE id = $1",
+      [idOf(remoteId)],
+    );
+    await supabase.db.exec(
+      "INSERT INTO shared_lists(items, created_at) VALUES ('[]', now() - interval '31 days'), ('[]', now())",
+    );
+    await supabase.rpc('create_live_list', { p_name: '' });
+    expect((await supabase.db.query('SELECT 1 FROM shared_lists')).rows).toHaveLength(1);
+    expect(await new LiveLists().sync(remoteId, 0)).toBeNull();
+  });
+});
+
+describe('the database', () => {
+  it('gives visitors no direct access to the tables', async () => {
+    for (const table of ['live_lists', 'live_items', 'shared_lists']) {
+      await expect(
+        supabase.db.transaction(async (tx) => {
+          await tx.exec('SET LOCAL ROLE anon');
+          await tx.query(`SELECT * FROM public.${table}`);
+        }),
+      ).rejects.toThrow('permission denied');
+    }
+  });
+
+  it('offers visitors only the functions the app needs', async () => {
+    const { rows } = await supabase.db.query<{ name: string }>(
+      `SELECT proname AS name FROM pg_proc WHERE pronamespace = 'public'::regnamespace
+       AND has_function_privilege('anon', oid, 'EXECUTE') ORDER BY 1`,
+    );
+    expect(rows.map((row) => row.name)).toEqual([
+      'create_live_list',
+      'delete_live_list',
+      'get_shared_list',
+      'sync_live_list',
+    ]);
+  });
+
+  it('refuses unusual pictures, long names and full lists', async () => {
+    const list = await supabase.rpc('create_live_list', { p_name: 'eA==' });
+    const send = (change: object) =>
+      supabase.rpc('sync_live_list', {
+        p_id: list,
+        p_changes: [{ id: crypto.randomUUID(), name: 'eA==', created: 1, ...change }],
+      });
+    await expect(send({ picture: 'https://example.test/a.jpg' })).rejects.toThrow();
+    await expect(send({ name: 'a'.repeat(601) })).rejects.toThrow();
+    await supabase.db.query(
+      `INSERT INTO live_items(list_id, id, name, created, version, picture_version)
+       SELECT $1, gen_random_uuid(), 'eA==', 1, 1, 1 FROM generate_series(1, 500)`,
+      [list],
+    );
+    await expect(send({})).rejects.toThrow('LIST_FULL');
+  });
+
+  it('can be set up again without losing anything', async () => {
+    const { remoteId } = await couple();
+    const { readFileSync } = await import('node:fs');
+    await supabase.db.exec(readFileSync('supabase/setup.sql', 'utf8'));
+    expect(await new LiveLists().sync(remoteId, 0)).toMatchObject({ name: 'Temizlik' });
+  });
+});
+
+describe('links', () => {
+  it('finds the list in a link, also inside a message', () => {
+    vi.stubGlobal('location', { href: 'https://example.test/shoppie/?v=1#x' });
+    const id = '11111111-2222-3333-4444-555555555555.abcdefghij_-ABCDEFGHIJ';
+    const url = liveListUrl(id);
+    expect(url).toBe(`https://example.test/shoppie/#l=${id}`);
+    expect(readLiveListId(`Temizlik ${url}`)).toBe(id);
+    expect(readLiveListId('Cleaning')).toBeNull();
+    expect(readLiveListId('#l=abc')).toBeNull();
+    expect(readLiveListId(url.slice(0, -1))).toBeNull();
+  });
+
+  it('refuses unsafe content from others', async () => {
+    const live = new LiveLists();
+    const remoteId = await live.create('x');
+    const item = { id: crypto.randomUUID(), name: 'x', done: false, created: 1 };
+    await live.sync(remoteId, 0, null, [{ ...item, picture: 'https://example.test/track.gif' }]);
+    await expect(live.sync(remoteId, 0)).rejects.toThrow(TypeError);
+  });
+});

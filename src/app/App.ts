@@ -1,7 +1,8 @@
-import { openRepository } from '../data/openRepository';
+import { openLocalData } from '../data/openLocalData';
 import type { SharedItem } from '../domain/ShoppingItem';
 import { ImageProcessor } from '../media/ImageProcessor';
 import { PictureSuggestService } from '../media/PictureSuggestService';
+import { readLiveListId } from '../share/LiveLists';
 import { SharedListLink } from '../share/SharedListLink';
 import { ShareSheet } from '../share/ShareSheet';
 import { readShortLink } from '../share/shortLinks';
@@ -36,6 +37,8 @@ export class App {
     byId('share').onclick = () => this.page?.shareButtonPressed();
     this.languageMenu.init(() => this.languageChanged());
     this.localize();
+    // A link opened in this same tab only changes the part after the #.
+    addEventListener('hashchange', () => location.reload());
 
     let snapshot: SharedItem[] | null;
     try {
@@ -59,15 +62,32 @@ export class App {
 
   private async openOwnList(): Promise<void> {
     try {
-      const repository = await openRepository(() => this.messages.error('saveFailed'));
+      const data = await openLocalData(() => this.messages.error('saveFailed'));
       // Asks the browser not to clear the list when space runs low.
       void navigator.storage?.persist?.();
       const shareSheet = new ShareSheet(this.images, this.messages);
-      this.ownList = new OwnListPage(repository, this.editor, shareSheet, this.messages);
+      this.ownList = new OwnListPage({
+        data,
+        editor: this.editor,
+        shareSheet,
+        images: this.images,
+        messages: this.messages,
+      });
       this.page = this.ownList;
       this.ownList.open();
-    } catch {
+    } catch (error) {
+      console.warn(error);
       byId('count').textContent = this.messages.text('openFailed');
+      return;
+    }
+    await this.joinFromAddress();
+  }
+
+  /** Follows a link to a live list. The address keeps it if there is no connection yet. */
+  private async joinFromAddress(): Promise<void> {
+    const remoteId = readLiveListId(location.hash);
+    if (remoteId && (await this.ownList?.join(remoteId))) {
+      history.replaceState(null, '', location.pathname + location.search);
     }
   }
 

@@ -1,66 +1,103 @@
 import { readFileSync } from 'node:fs';
-import { test as base, expect, type Page } from '@playwright/test';
+import { type BrowserContext, test as base, expect, type Page } from '@playwright/test';
+import { startSupabase } from '../support/supabase';
 
 const PICTURE = readFileSync('docs/screenshots/shopping-list-en.jpg');
 
+type Supabase = Awaited<ReturnType<typeof startSupabase>>;
+
+/** Not `localhost`, because links to that are refused; browsers do treat it the same. */
+export const HOSTED = 'http://shoppie.localhost:4173/';
+
 /**
- * The app with every outside service faked: picture search, the pictures
- * themselves and the short-link database. Nothing leaves the machine.
+ * Fakes every outside service: picture search and the pictures themselves. The
+ * database is real, but in memory. Nothing leaves the machine.
  */
-export const test = base.extend<{ app: Page }>({
-  app: async ({ page, context }, use) => {
+async function fakeServices(context: BrowserContext, supabase: Supabase): Promise<void> {
+  const cors = { 'access-control-allow-origin': '*', 'access-control-allow-headers': '*' };
+  await context.route(
+    (url) => !url.hostname.endsWith('localhost'),
+    async (route) => {
+      const request = route.request();
+      const url = new URL(request.url());
+      const json = (body: unknown) => route.fulfill({ json: body, headers: cors });
+
+      if (url.hostname === 'cdnjs.cloudflare.com') {
+        const file = url.pathname.split('/').pop();
+        return route.fulfill({ path: `node_modules/sql.js/dist/${file}`, headers: cors });
+      }
+      if (url.hostname === 'pictures.test') {
+        return route.fulfill({ body: PICTURE, contentType: 'image/jpeg', headers: cors });
+      }
+      if (url.hostname.endsWith('supabase.co')) {
+        if (request.method() === 'OPTIONS') return json({});
+        const name = url.pathname.split('/').pop() ?? '';
+        return json(await supabase.rpc(name, request.postDataJSON()));
+      }
+      const query = url.searchParams;
+      if (query.get('action') === 'wbgetclaims') {
+        const files = [0, 1, 2, 3].map((n) => ({
+          rank: 'normal',
+          mainsnak: { datavalue: { value: `${n}.jpg` } },
+        }));
+        return json({ claims: { P18: files } });
+      }
+      if (query.get('action') === 'wbgetentities') return json({ entities: {} });
+      if (query.get('prop') === 'pageprops') {
+        return json({ query: { pages: { 1: { pageprops: { wikibase_item: 'Q1' } } } } });
+      }
+      if (query.get('prop') === 'imageinfo') {
+        const pages = (query.get('titles') ?? '').split('|').map((title) => ({
+          title,
+          imageinfo: [{ thumburl: `https://pictures.test/${title.slice(5)}` }],
+        }));
+        return json({ query: { pages: { ...pages } } });
+      }
+      return route.abort();
+    },
+  );
+}
+
+interface Fixtures {
+  app: Page;
+  /** Opens Shoppie on another phone, with its own storage. */
+  phone: (url?: string) => Promise<Page>;
+}
+
+export const test = base.extend<Fixtures, { supabase: Supabase }>({
+  supabase: [
+    // biome-ignore lint/correctness/noEmptyPattern: Playwright needs the braces.
+    async ({}, use) => {
+      await use(await startSupabase());
+    },
+    { scope: 'worker' },
+  ],
+  app: async ({ page, context, supabase }, use) => {
     const errors: string[] = [];
     page.on('pageerror', (error) => errors.push(error.message));
-    const cors = { 'access-control-allow-origin': '*', 'access-control-allow-headers': '*' };
-    let shared: unknown = null;
-
-    await context.route(
-      (url) => url.hostname !== 'localhost',
-      async (route) => {
-        const request = route.request();
-        const url = new URL(request.url());
-        const json = (body: unknown) => route.fulfill({ json: body, headers: cors });
-
-        if (url.hostname === 'cdnjs.cloudflare.com') {
-          const file = url.pathname.split('/').pop();
-          return route.fulfill({ path: `node_modules/sql.js/dist/${file}`, headers: cors });
-        }
-        if (url.hostname === 'pictures.test') {
-          return route.fulfill({ body: PICTURE, contentType: 'image/jpeg', headers: cors });
-        }
-        if (url.hostname.endsWith('supabase.co')) {
-          if (request.method() === 'OPTIONS') return json({});
-          if (url.pathname.endsWith('create_shared_list')) {
-            shared = request.postDataJSON().p_items;
-            return json('11111111-2222-3333-4444-555555555555');
-          }
-          return json(shared);
-        }
-        const query = url.searchParams;
-        if (query.get('action') === 'wbgetclaims') {
-          const files = [0, 1, 2, 3].map((n) => ({
-            rank: 'normal',
-            mainsnak: { datavalue: { value: `${n}.jpg` } },
-          }));
-          return json({ claims: { P18: files } });
-        }
-        if (query.get('action') === 'wbgetentities') return json({ entities: {} });
-        if (query.get('prop') === 'pageprops') {
-          return json({ query: { pages: { 1: { pageprops: { wikibase_item: 'Q1' } } } } });
-        }
-        if (query.get('prop') === 'imageinfo') {
-          const pages = (query.get('titles') ?? '').split('|').map((title) => ({
-            title,
-            imageinfo: [{ thumburl: `https://pictures.test/${title.slice(5)}` }],
-          }));
-          return json({ query: { pages: { ...pages } } });
-        }
-        return route.abort();
-      },
-    );
+    await fakeServices(context, supabase);
     await page.goto('/');
     await expect(page.locator('#add')).toBeEnabled();
     await use(page);
+    expect(errors).toEqual([]);
+  },
+  phone: async ({ browser, contextOptions, supabase }, use) => {
+    const contexts: BrowserContext[] = [];
+    const errors: string[] = [];
+    await use(async (url = HOSTED) => {
+      const context = await browser.newContext({
+        ...contextOptions,
+        permissions: ['clipboard-read', 'clipboard-write'],
+      });
+      contexts.push(context);
+      await fakeServices(context, supabase);
+      const page = await context.newPage();
+      page.on('pageerror', (error) => errors.push(error.message));
+      await page.goto(url);
+      await expect(page.locator('#add')).toBeEnabled();
+      return page;
+    });
+    for (const context of contexts) await context.close();
     expect(errors).toEqual([]);
   },
 });

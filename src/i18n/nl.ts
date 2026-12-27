@@ -35,7 +35,6 @@ const nl: Record<MessageKey, string> = {
   servicesUnavailable: 'De fotodiensten zijn hier niet bereikbaar. Je kunt het item toch opslaan.',
   offline: 'Je bent offline. Je kunt het item toch opslaan.',
   badPicture: 'Die foto kon niet worden gelezen. Probeer een JPG of PNG.',
-  shareNoPictures: 'Gedeeld zonder foto’s.',
   shareReady: 'Link klaar. Tik nogmaals op delen.',
   shareEmpty: 'Voeg een item toe om te kopen voordat je deelt.',
   shareRequiresHostedSite:
@@ -64,6 +63,33 @@ const nl: Record<MessageKey, string> = {
     '{name}{status}. Enter om te bewerken, spatie om gekocht te markeren, Delete om te verwijderen.',
   count: '{remaining} van {total} nog te kopen',
   emptyCount: 'Nog niets in de lijst',
+  lists: 'Lijsten',
+  newList: 'Nieuwe lijst',
+  renameList: 'Naam wijzigen',
+  deleteList: 'Lijst verwijderen',
+  defaultList: 'Boodschappen',
+  listName: 'Naam van de lijst',
+  listPlaceholder: 'Bijvoorbeeld: Schoonmaak',
+  listLinkHint: 'Heb je een Shoppie-link? Plak die hier om mee te doen met die lijst.',
+  liveList: 'Gedeeld',
+  liveNote: 'Gedeeld, iedereen kan bewerken',
+  liveOffline: 'Offline: wijzigingen worden later verstuurd',
+  joined: 'Je doet mee met deze lijst. Iedereen ziet elkaars wijzigingen.',
+  joinFailed:
+    'De gedeelde lijst kon niet worden geopend. Controleer je verbinding en probeer het opnieuw.',
+  noLongerShared: 'Deze lijst wordt niet meer gedeeld. Jouw kopie blijft hier staan.',
+  shareAsCopy: 'Gedeeld als kopie: wijzigingen worden niet bijgewerkt.',
+  confirmClearLive:
+    'Deze lijst leegmaken voor iedereen die hem deelt? Dit kan niet ongedaan worden gemaakt.',
+  deleteListConfirm: 'De lijst “{name}” met alles erin verwijderen?',
+  deleteLiveConfirm:
+    '“{name}” verwijderen? Voor iedereen betekent: de lijst en alle foto’s worden definitief gewist, ook op de andere telefoons.',
+  deleteForAll: 'Voor iedereen verwijderen',
+  removeHere: 'Alleen van dit apparaat verwijderen',
+  deleteListFailed:
+    'De lijst kon niet worden verwijderd. Controleer je verbinding en probeer het opnieuw.',
+  listDeleted: 'Een gedeelde lijst is voor iedereen verwijderd.',
+  sharedListGone: 'Deze gedeelde lijst bestaat niet meer.',
 };
 
 export default nl;
