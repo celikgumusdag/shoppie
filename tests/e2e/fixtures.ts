@@ -57,7 +57,7 @@ export const card = (page: Page, name: string) => page.locator('#list .card', { 
 
 export async function addItem(page: Page, name: string): Promise<void> {
   await page.locator('#add').click();
-  await page.locator('#name').fill(name);
+  await page.locator('#entry').fill(name);
   await page.locator('#save').click();
   await page.getByRole('button', { name: 'Save without picture' }).click();
   await expect(card(page, name)).toBeVisible();

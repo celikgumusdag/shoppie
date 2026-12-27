@@ -2,7 +2,7 @@ import { addItem, card, expect, swipe, test } from './fixtures';
 
 test('adds an item with a suggested picture and keeps it after a reload', async ({ app }) => {
   await app.locator('#add').click();
-  await app.locator('#name').fill('milk');
+  await app.locator('#entry').fill('milk');
   await app.locator('#save').click();
   await app.locator('#picks button').first().click();
   await expect(card(app, 'milk').locator('img')).toHaveAttribute('src', /^data:image\/jpeg/);
@@ -23,7 +23,7 @@ test('marks bought by swiping right and deletes by swiping left', async ({ app }
 test('edits from the keyboard and empties the list after confirming', async ({ app }) => {
   await addItem(app, 'soup');
   await card(app, 'soup').press('Enter');
-  await app.locator('#name').fill('tomato soup');
+  await app.locator('#entry').fill('tomato soup');
   await app.locator('#save').click();
   await app.getByRole('button', { name: 'Save without picture' }).click();
   await expect(card(app, 'tomato soup')).toBeVisible();
@@ -38,7 +38,7 @@ test('opens the editor when a card is held', async ({ app }) => {
   await app.mouse.down();
   await expect(app.locator('#editor')).toBeVisible();
   await app.mouse.up();
-  await expect(app.locator('#name')).toHaveValue('rice');
+  await expect(app.locator('#entry')).toHaveValue('rice');
 });
 
 test('switches the whole interface to Dutch and remembers it', async ({ app }) => {
@@ -51,7 +51,7 @@ test('switches the whole interface to Dutch and remembers it', async ({ app }) =
 
 test('enlarges a picture on your own list when it is tapped', async ({ app }) => {
   await app.locator('#add').click();
-  await app.locator('#name').fill('apple');
+  await app.locator('#entry').fill('apple');
   await app.locator('#save').click();
   await app.locator('#picks button').first().click();
 
@@ -60,4 +60,20 @@ test('enlarges a picture on your own list when it is tapped', async ({ app }) =>
   await app.locator('dialog.viewer button').click();
   await expect(app.locator('dialog.viewer')).toBeHidden();
   await expect(app.locator('#editor')).toBeHidden();
+});
+
+test('keeps the editor above an on-screen keyboard', async ({ app }) => {
+  await app.locator('#add').click();
+  // Desktop browsers have no keyboard to open, so report a shorter visible area.
+  await app.evaluate(() => {
+    const viewport = window.visualViewport as VisualViewport;
+    Object.defineProperty(viewport, 'height', { get: () => window.innerHeight - 300 });
+    viewport.dispatchEvent(new Event('resize'));
+  });
+  const visible = await app.evaluate(() => window.innerHeight - 300);
+  const bottom = async () => {
+    const box = await app.locator('#editor').boundingBox();
+    return box ? box.y + box.height : Number.POSITIVE_INFINITY;
+  };
+  await expect.poll(bottom).toBeLessThanOrEqual(visible + 1);
 });

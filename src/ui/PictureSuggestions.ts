@@ -95,7 +95,7 @@ export class PictureSuggestions {
   private offerHelp(message: string): void {
     byId('status').textContent = message;
     byId('help').hidden = false;
-    const query = encodeURIComponent(byId<HTMLInputElement>('name').value.trim());
+    const query = encodeURIComponent(byId<HTMLInputElement>('entry').value.trim());
     byId<HTMLAnchorElement>('web').href = `https://www.google.com/search?tbm=isch&q=${query}`;
   }
 }

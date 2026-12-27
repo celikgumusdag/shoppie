@@ -49,7 +49,7 @@ export class ItemEditor {
   }
 
   private get nameInput(): HTMLInputElement {
-    return byId<HTMLInputElement>('name');
+    return byId<HTMLInputElement>('entry');
   }
 
   private get photoInput(): HTMLInputElement {
