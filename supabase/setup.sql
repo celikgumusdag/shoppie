@@ -52,11 +52,13 @@ create or replace function public.get_shared_list(p_id uuid) returns jsonb
 language sql security definer set search_path = '' as
 $$ select items from public.shared_lists where id = p_id and created_at > now() - interval '30 days' $$;
 
--- Erases old copies after 30 days, and lists nobody opened for a year
+-- Erases lists nobody opened for 30 days, and old copies after 30 days. The empty row of a
+-- deleted list stays for a year, so a phone that was away for long still hears about it.
 create or replace function public.delete_expired_lists() returns void
 language sql security definer set search_path = '' as $$
   delete from public.shared_lists where created_at < now() - interval '30 days';
-  delete from public.live_lists where used_at < now() - interval '1 year';
+  delete from public.live_lists
+  where used_at < now() - case when deleted then interval '1 year' else interval '30 days' end;
 $$;
 
 create or replace function public.create_live_list(p_name text) returns uuid

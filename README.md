@@ -155,7 +155,8 @@ A shared list is stored in the Supabase project, protected like this:
 - **Deleting is erasing.** Deleting an item or replacing its picture erases the
   picture in the database right away. Deleting a list for everyone erases it with
   all pictures, and the other phones erase their copy the next time they open Shoppie.
-- **Nothing stays forever.** A list nobody opened for a year is erased automatically.
+- **Nothing stays forever.** A shared list that nobody opened for 30 days is
+  erased from the database automatically. Phones that still have it keep their own copy.
 
 The link is the key: anyone who has it can read and change the list, so only send
 it to people you trust. Somebody who saw a picture can of course have saved it.

@@ -292,18 +292,36 @@ describe('privacy', () => {
     expect(sqlite.file()).not.toContain('SECRET');
   });
 
-  it('erases old copies after 30 days and unused lists after a year', async () => {
-    const { remoteId } = await couple();
-    await supabase.db.query(
-      "UPDATE live_lists SET used_at = now() - interval '366 days' WHERE id = $1",
-      [idOf(remoteId)],
-    );
+  it('erases lists nobody opened for 30 days, and remembers deleted ones longer', async () => {
+    const forgotten = await couple();
+    const active = await couple();
+    const deleted = await couple();
+    await new LiveLists().delete(deleted.remoteId);
+    const lastOpened = (remoteId: string, days: number) =>
+      supabase.db.query(
+        "UPDATE live_lists SET used_at = now() - $2 * interval '1 day' WHERE id = $1",
+        [idOf(remoteId), days],
+      );
+    await lastOpened(forgotten.remoteId, 31);
+    await lastOpened(active.remoteId, 29);
+    await lastOpened(deleted.remoteId, 31);
+    // Just opening the app, without changing anything, keeps a list.
+    await active.husband.sync();
     await supabase.db.exec(
       "INSERT INTO shared_lists(items, created_at) VALUES ('[]', now() - interval '31 days'), ('[]', now())",
     );
-    await supabase.rpc('create_live_list', { p_name: '' });
+    await supabase.db.exec('SELECT public.delete_expired_lists()');
+
     expect((await supabase.db.query('SELECT 1 FROM shared_lists')).rows).toHaveLength(1);
-    expect(await new LiveLists().sync(remoteId, 0)).toBeNull();
+    expect(await forgotten.wife.sync()).toBe('gone');
+    expect(forgotten.wife.names()).toEqual(['sabun']);
+    expect(await active.wife.sync()).toBe('done');
+    expect(await deleted.wife.sync()).toBe('deleted');
+    const { rows } = await supabase.db.query<{ recent: boolean }>(
+      "SELECT used_at > now() - interval '1 hour' AS recent FROM live_lists WHERE id = $1",
+      [idOf(active.remoteId)],
+    );
+    expect(rows).toEqual([{ recent: true }]);
   });
 });
 
