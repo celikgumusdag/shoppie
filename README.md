@@ -32,15 +32,25 @@
 
 ## Screenshots
 
+### Phone
+
 | Shopping list (English) | Picture suggestions (English) | Picture suggestions (Dutch) |
 | :---: | :---: | :---: |
-| <img src="docs/screenshots/shopping-list-en.jpg" alt="Shopping list with a banana item" width="220"> | <img src="docs/screenshots/picture-suggestions-en.jpg" alt="English picture suggestions for cheese" width="220"> | <img src="docs/screenshots/picture-suggestions-nl.jpg" alt="Dutch picture suggestions for potatoes" width="220"> |
+| <img src="docs/screenshots/shopping-list-en.jpg" alt="Shopping list with four items and their pictures" width="220"> | <img src="docs/screenshots/picture-suggestions-en.jpg" alt="English picture suggestions for cheese" width="220"> | <img src="docs/screenshots/picture-suggestions-nl.jpg" alt="Dutch picture suggestions for potatoes" width="220"> |
 
 | Saved picture (Turkish) | Picture suggestions (Turkish) |
 | :---: | :---: |
-| <img src="docs/screenshots/saved-picture-tr.jpg" alt="Turkish item editor with a saved apple picture" width="220"> | <img src="docs/screenshots/picture-suggestions-tr.jpg" alt="Turkish picture suggestions for quince" width="220"> |
+| <img src="docs/screenshots/saved-picture-tr.jpg" alt="Turkish list with a saved apple picture" width="220"> | <img src="docs/screenshots/picture-suggestions-tr.jpg" alt="Turkish picture suggestions for quince" width="220"> |
+
+### Tablet
+
+| Shopping list | Picture suggestions |
+| :---: | :---: |
+| <img src="docs/screenshots/tablet-list.jpg" alt="Shopping list on a tablet" width="330"> | <img src="docs/screenshots/tablet-suggestions.jpg" alt="Picture suggestions on a tablet" width="330"> |
 
 ## The app
+
+Made for phones and tablets. It works in a desktop browser too.
 
 Create a shopping list, add pictures if you like, and share it with a link. The list stays in your own browser and nobody needs an account.
 
@@ -147,20 +157,22 @@ See [REQUIREMENTS.md](REQUIREMENTS.md) for everything you need.
 
 You need Node.js 22.12 or newer.
 
-```sh
+```bash
+git clone https://github.com/celikgumusdag/shoppie.git
+cd shoppie
 npm ci
 npm run dev
 ```
 
 | Command | What it does |
-| --- | --- |
+| :--- | :--- |
 | `npm run dev` | Development server with instant reload |
 | `npm run build` | Production build in `dist/` |
 | `npm run preview` | Serves the production build |
 | `npm run lint` / `npm run format` | Check or fix style with Biome |
 | `npm run typecheck` | TypeScript in strict mode |
-| `npm test` | Unit tests |
-| `npm run test:e2e` | Browser tests (run `npx playwright install chromium` once) |
+| `npm test` | Unit tests (Vitest) |
+| `npm run test:e2e` | Browser tests (Playwright; run `npx playwright install chromium` once) |
 
 ### Set up short share links (optional)
 
