@@ -2,6 +2,7 @@
 
 | Version | What changed | Code |
 | :---: | :--- | :---: |
+| **1.2.0** | Several lists, and shared lists that everyone can edit, encrypted on the phone | [compare](https://github.com/celikgumusdag/shoppie/compare/e73e23e...8ee5a9b) |
 | **1.1.6** | Current phone and tablet screenshots, one layout for the technical sections | [compare](https://github.com/celikgumusdag/shoppie/compare/a721735...dfcd87d) |
 | **1.1.5** | Suggest only pictures of the product itself, in every language | [compare](https://github.com/celikgumusdag/shoppie/compare/fe2e08f...a45ea63) |
 | **1.1.4** | Make the flags fill their frames in the language menu | [compare](https://github.com/celikgumusdag/shoppie/compare/62596ab...055d150) |
