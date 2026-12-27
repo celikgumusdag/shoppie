@@ -30,7 +30,11 @@ beforeEach(() => {
     const hook = meanwhile;
     meanwhile = null;
     await hook?.();
-    return { ok: true, json: async () => answer };
+    return {
+      ok: true,
+      status: answer === undefined ? 204 : 200,
+      json: async () => JSON.parse(answer === undefined ? '' : JSON.stringify(answer)),
+    };
   });
 });
 afterEach(() => vi.unstubAllGlobals());
@@ -128,6 +132,19 @@ describe('a list two people keep together', () => {
     expect(husband.names()).toEqual(['deterjan', 'sabun']);
     online = true;
     expect(await husband.sync()).toBe('done');
+    await wife.sync();
+    expect(wife.names()).toEqual(['deterjan', 'sabun']);
+  });
+
+  it('reports the newest result when the connection returns during an exchange', async () => {
+    const { wife, husband } = await couple();
+    await husband.add('deterjan');
+    online = false;
+    const failing = husband.sync();
+    const retry = husband.sync();
+    expect(await failing).toBe('offline');
+    online = true;
+    expect(await retry).toBe('done');
     await wife.sync();
     expect(wife.names()).toEqual(['deterjan', 'sabun']);
   });

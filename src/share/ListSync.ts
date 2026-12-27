@@ -11,7 +11,7 @@ export type SyncResult = 'done' | 'offline' | 'gone' | 'deleted';
 /** Keeps the lists on this device and their shared copies the same. */
 export class ListSync {
   private readonly running = new Map<number, Promise<SyncResult>>();
-  private readonly again = new Set<number>();
+  private readonly next = new Map<number, Promise<SyncResult>>();
   private readonly lists: ListRepository;
   private readonly store: SyncStore;
   private readonly live: LiveLists;
@@ -34,17 +34,25 @@ export class ListSync {
     this.changed = options.changed;
   }
 
-  /** One exchange at a time per list; a call in the meantime leads to one more. */
+  /**
+   * One exchange at a time per list. A call in the meantime gets the result of the
+   * next one, because the one under way may have missed the reason for the call.
+   */
   sync(listId: number): Promise<SyncResult> {
     const running = this.running.get(listId);
-    if (running) {
-      this.again.add(listId);
-      return running;
-    }
-    const exchange = this.exchange(listId).finally(() => {
-      this.running.delete(listId);
-      if (this.again.delete(listId)) void this.sync(listId);
-    });
+    if (!running) return this.start(listId);
+    const next =
+      this.next.get(listId) ??
+      running.then(() => {
+        this.next.delete(listId);
+        return this.start(listId);
+      });
+    this.next.set(listId, next);
+    return next;
+  }
+
+  private start(listId: number): Promise<SyncResult> {
+    const exchange = this.exchange(listId).finally(() => this.running.delete(listId));
     this.running.set(listId, exchange);
     return exchange;
   }

@@ -32,7 +32,10 @@ async function fakeServices(context: BrowserContext, supabase: Supabase): Promis
       if (url.hostname.endsWith('supabase.co')) {
         if (request.method() === 'OPTIONS') return json({});
         const name = url.pathname.split('/').pop() ?? '';
-        return json(await supabase.rpc(name, request.postDataJSON()));
+        const answer = await supabase.rpc(name, request.postDataJSON());
+        // Like Supabase: no body when the function returns nothing.
+        if (answer === undefined) return route.fulfill({ status: 204, headers: cors });
+        return json(answer);
       }
       const query = url.searchParams;
       if (query.get('action') === 'wbgetclaims') {

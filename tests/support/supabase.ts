@@ -21,7 +21,8 @@ export async function startSupabase() {
         `SELECT public.${name}(${args}) AS r`,
         values,
       );
-      return rows[0]?.r ?? null;
+      // A void function gives an empty text; Supabase answers those without a body.
+      return rows[0]?.r === '' ? undefined : (rows[0]?.r ?? null);
     });
   }
   return { db, rpc };
