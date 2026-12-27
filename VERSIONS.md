@@ -2,6 +2,7 @@
 
 | Version | What changed | Code |
 | :---: | :--- | :---: |
+| **1.1.4** | Make the flags fill their frames in the language menu | [compare](https://github.com/celikgumusdag/shoppie/compare/62596ab...055d150) |
 | **1.1.3** | Keep the add item sheet above the iPhone keyboard | [compare](https://github.com/celikgumusdag/shoppie/compare/a412b20...9a9c785) |
 | **1.1.2** | Show the picture close button as a green circle in the corner | [compare](https://github.com/celikgumusdag/shoppie/compare/918a0f1...3fa23f6) |
 | **1.1.1** | Draw the README badges in the project itself, without shields.io | [compare](https://github.com/celikgumusdag/shoppie/compare/20cc9e3...cd682ea) |
