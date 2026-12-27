@@ -2,6 +2,7 @@
 
 | Version | What changed | Code |
 | :---: | :--- | :---: |
+| **1.3.0** | Several lists kept together, encrypted, with picture previews for shared links | [compare](https://github.com/celikgumusdag/shoppie/compare/917f0ee...8c0e7d0) |
 | **1.2.10** | Shared links show a picture and a text in the language of the sender | [compare](https://github.com/celikgumusdag/shoppie/compare/bf3e7c2...7cf2e18) |
 | **1.2.9** | Database badges for Supabase and SQLite | [compare](https://github.com/celikgumusdag/shoppie/compare/aa47182...aae8caf) |
 | **1.2.8** | Current screenshots, and the README describes the app as it is now | [compare](https://github.com/celikgumusdag/shoppie/compare/3509f5e...8a303bf) |
