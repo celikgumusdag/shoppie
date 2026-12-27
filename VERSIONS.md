@@ -2,6 +2,7 @@
 
 | Version | What changed | Code |
 | :---: | :--- | :---: |
+| **1.1.6** | Current phone and tablet screenshots, one layout for the technical sections | [compare](https://github.com/celikgumusdag/shoppie/compare/a721735...dfcd87d) |
 | **1.1.5** | Suggest only pictures of the product itself, in every language | [compare](https://github.com/celikgumusdag/shoppie/compare/fe2e08f...a45ea63) |
 | **1.1.4** | Make the flags fill their frames in the language menu | [compare](https://github.com/celikgumusdag/shoppie/compare/62596ab...055d150) |
 | **1.1.3** | Keep the add item sheet above the iPhone keyboard | [compare](https://github.com/celikgumusdag/shoppie/compare/a412b20...9a9c785) |
