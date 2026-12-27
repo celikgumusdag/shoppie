@@ -10,7 +10,6 @@ export function listDialog(options: {
   const dialog = byId<HTMLDialogElement>('listDialog');
   const input = byId<HTMLInputElement>('listName');
   byId('listTitle').textContent = options.title;
-  byId('listLinkHint').hidden = !options.isNew;
   // A link has to fit as well; a name is cut to size when it is saved.
   input.maxLength = options.isNew ? 2000 : 40;
   input.value = options.name;

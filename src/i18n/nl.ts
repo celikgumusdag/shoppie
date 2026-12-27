@@ -70,7 +70,6 @@ const nl: Record<MessageKey, string> = {
   defaultList: 'Boodschappen',
   listName: 'Naam van de lijst',
   listPlaceholder: 'Bijvoorbeeld: Schoonmaak',
-  listLinkHint: 'Heb je een Shoppie-link? Plak die hier om mee te doen met die lijst.',
   liveList: 'Gedeeld',
   liveNote: 'Gedeeld, iedereen kan bewerken',
   liveOffline: 'Offline: wijzigingen worden later verstuurd',

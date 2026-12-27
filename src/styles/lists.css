@@ -78,8 +78,3 @@
   background: transparent;
   border: 0;
 }
-
-#listLinkHint {
-  color: var(--mute);
-  font-size: 0.9rem;
-}

@@ -65,7 +65,6 @@ const en = {
   defaultList: 'Shopping list',
   listName: 'List name',
   listPlaceholder: 'For example: Cleaning',
-  listLinkHint: 'Got a Shoppie link? Paste it here to join that list.',
   liveList: 'Shared',
   liveNote: 'Shared, everyone can edit',
   liveOffline: 'Offline: changes will be sent later',

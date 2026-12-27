@@ -68,7 +68,6 @@ const tr: Record<MessageKey, string> = {
   defaultList: 'Alışveriş listesi',
   listName: 'Liste adı',
   listPlaceholder: 'Örneğin: Temizlik',
-  listLinkHint: 'Shoppie bağlantınız mı var? O listeye katılmak için buraya yapıştırın.',
   liveList: 'Ortak',
   liveNote: 'Ortak, herkes düzenleyebilir',
   liveOffline: 'Çevrimdışı: değişiklikler sonra gönderilecek',
