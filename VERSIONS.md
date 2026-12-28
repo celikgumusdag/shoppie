@@ -2,6 +2,7 @@
 
 | Version | What changed | Code |
 | :---: | :--- | :---: |
+| **1.3.7** | Keep the lists of Safari and the home screen app on an iPhone the same | [compare](https://github.com/celikgumusdag/shoppie/compare/4c514fe...179e2c4) |
 | **1.3.6** | Open without an internet connection after the first visit | [compare](https://github.com/celikgumusdag/shoppie/compare/1384168...fcdf219) |
 | **1.3.5** | Ask more kindly for a missing name | [compare](https://github.com/celikgumusdag/shoppie/compare/34f1191...bb592fc) |
 | **1.3.4** | Say what is missing below an empty name, in the language of the app | [compare](https://github.com/celikgumusdag/shoppie/compare/37310e8...e6b80f7) |
