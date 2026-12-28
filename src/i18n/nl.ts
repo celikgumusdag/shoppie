@@ -104,7 +104,6 @@ const nl: Record<MessageKey, string> = {
   installKeep: 'Raak Shoppie niet kwijt',
   installWhy: 'Zet het op je beginscherm.',
   installAdd: 'Zet erop',
-  installMenu: 'Op beginscherm zetten',
   installHow: 'Hoe?',
   guideTitle: 'Zet Shoppie op je beginscherm',
   guideLists: 'Je lijsten komen vanzelf mee.',

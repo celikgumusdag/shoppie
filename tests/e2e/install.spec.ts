@@ -36,7 +36,7 @@ test('suggests the home screen on Android after the second item, until it is ans
   await expect(strip).toBeHidden();
 });
 
-test('keeps quiet for a week after it is closed, but stays in the menu', async ({ phone }) => {
+test('keeps quiet for a week after it is closed', async ({ phone }) => {
   const page = await phone(HOSTED, { android: true });
   const strip = page.locator('#install');
   for (const name of ['bread', 'milk', 'soap']) await addItem(page, name);
@@ -64,11 +64,6 @@ test('keeps quiet for a week after it is closed, but stays in the menu', async (
   await strip.getByRole('button', { name: 'Close' }).click();
   await later(30);
   await expect(strip).toBeHidden();
-
-  await page.locator('#langToggle').click();
-  await page.getByRole('menuitem', { name: 'Add to home screen' }).click();
-  await expect(page.locator('html')).toHaveAttribute('data-asked', 'dismissed');
-  await expect(page.locator('#langMenu')).toBeHidden();
 });
 
 test('does not mention it where the browser cannot do it', async ({ phone }) => {
@@ -76,8 +71,6 @@ test('does not mention it where the browser cannot do it', async ({ phone }) => 
   await announce(page, 'accepted');
   for (const name of ['bread', 'milk', 'soap']) await addItem(page, name);
   await expect(page.locator('#install')).toBeHidden();
-  await page.locator('#langToggle').click();
-  await expect(page.locator('#installMenu')).toBeHidden();
 });
 
 test('opens the editor from the shortcut behind the icon', async ({ phone, request }) => {
@@ -124,17 +117,11 @@ test('shows an iPhone where to tap, and stops once the app is there', async ({ p
   const app = await phone(HOSTED, { standalone: true, safari: '27.0', cookies });
   await expect(app.locator('#toast')).toContainText('Safari’deki listeleriniz burada');
   await expect(app.locator('#install')).toBeHidden();
-  await app.locator('#langToggle').click();
-  await expect(app.locator('#installMenu')).toBeHidden();
 
   await safari.reload();
   await expect
     .poll(() => safari.evaluate(() => localStorage.getItem('shoppie-install')))
     .toContain('"installed":true');
-  // Still to be found by somebody who removed the app.
-  await safari.locator('#langToggle').click();
-  await safari.locator('#installMenu').click();
-  await expect(guide).toBeVisible();
 });
 
 test('leaves somebody alone who only opened a link', async ({ phone }) => {

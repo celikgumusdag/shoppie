@@ -99,7 +99,6 @@ const ja: Record<MessageKey, string> = {
   installKeep: 'Shoppie を手元に',
   installWhy: 'ホーム画面に追加できます。',
   installAdd: '追加',
-  installMenu: 'ホーム画面に追加',
   installHow: '方法',
   guideTitle: 'ホーム画面に追加',
   guideLists: 'リストは自動で引き継がれます。',

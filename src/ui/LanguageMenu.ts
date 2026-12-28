@@ -35,7 +35,6 @@ export class LanguageMenu {
         this.toggle.focus();
       };
     }
-    byId('installMenu').addEventListener('click', () => this.close());
     document.addEventListener('click', (event) => {
       if (!byId('langbox').contains(event.target as Node)) this.close();
     });

@@ -173,8 +173,3 @@
     display: none;
   }
 }
-
-#langMenu #installMenu {
-  margin-top: 6px;
-  color: var(--act);
-}

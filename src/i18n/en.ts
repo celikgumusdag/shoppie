@@ -95,7 +95,6 @@ const en = {
   installKeep: 'Don’t lose Shoppie',
   installWhy: 'Add it to your home screen.',
   installAdd: 'Add',
-  installMenu: 'Add to home screen',
   installHow: 'How?',
   guideTitle: 'Add to your home screen',
   guideLists: 'Your lists come along by themselves.',

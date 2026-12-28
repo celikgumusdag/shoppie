@@ -98,7 +98,7 @@ Make a list for the kitchen, one for cleaning, and so on, with pictures if you l
 - Add it to your home screen to open it like an app, without browser bars. On Android and
   iPhone, Shoppie suggests this itself: after the second item in a list of your own, at most
   three times and 7 days apart. Somebody who only opened a link is left alone until the
-  third day, and is asked once. Later you find it in the language menu. Android opens
+  third day, and is asked once. Android opens
   its own window; on an iPhone Shoppie shows where to tap in Safari.
 - On Android, hold the icon on the home screen to add an item right away.
 - Send the link of a list through the device's native share dialog, or copy it

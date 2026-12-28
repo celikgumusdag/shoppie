@@ -99,7 +99,6 @@ const tr: Record<MessageKey, string> = {
   installKeep: 'Shoppie’yi kaybetmeyin',
   installWhy: 'Ana ekranınıza ekleyin.',
   installAdd: 'Ekle',
-  installMenu: 'Ana ekrana ekle',
   installHow: 'Nasıl?',
   guideTitle: 'Ana ekrana ekleyin',
   guideLists: 'Listeleriniz kendiliğinden gelir.',

@@ -11,8 +11,7 @@ interface InstallPromptEvent extends Event {
 }
 
 /**
- * Suggests the home screen in a strip above the list and, for later, in the language
- * menu. Android then opens a window of its own; on an iPhone Shoppie shows where to tap.
+ * Suggests the home screen in a strip above the list. Android then opens a window of its own; on an iPhone Shoppie shows where to tap.
  * Elsewhere it stays hidden.
  */
 export class InstallOffer {
@@ -49,9 +48,7 @@ export class InstallOffer {
   start(): void {
     this.started = true;
     this.schedule.visit(Date.now());
-    byId('installAdd').onclick = () => void this.install(() => this.close());
-    // Looking it up in the menu and leaving again says nothing about the strip.
-    byId('installMenu').onclick = () => void this.install(() => {});
+    byId('installAdd').onclick = () => void this.install();
     byId('installClose').onclick = () => this.close();
     this.render();
   }
@@ -71,7 +68,6 @@ export class InstallOffer {
     byId('installTitle').textContent = this.messages.text(
       offer === 'own' ? 'installKeep' : 'installOffer',
     );
-    byId('installMenu').hidden = !this.possible;
     byId('installAdd').textContent = this.messages.text(this.safari ? 'installHow' : 'installAdd');
   }
 
@@ -84,15 +80,15 @@ export class InstallOffer {
     this.render();
   }
 
-  private async install(declined: () => void): Promise<void> {
+  private async install(): Promise<void> {
     const { prompt, safari } = this;
-    if (safari) installGuide(safari, this.messages, declined);
+    if (safari) installGuide(safari, this.messages, () => this.close());
     if (!prompt) return;
     // Used up after this; Chrome sends a new event when it can be asked again.
     this.prompt = null;
     const { outcome } = await prompt.prompt();
     if (outcome === 'accepted') this.schedule.installed();
-    else declined();
+    else this.schedule.close(Date.now());
     this.render();
   }
 }
