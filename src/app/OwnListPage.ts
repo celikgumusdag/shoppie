@@ -2,6 +2,7 @@ import { MAX_LIST_NAME, SELECTED_LIST_STORAGE_KEY, SUPABASE, SYNC_INTERVAL_MS } 
 import type { LocalData } from '../data/openLocalData';
 import type { ShoppingItem } from '../domain/ShoppingItem';
 import type { ShoppingList } from '../domain/ShoppingList';
+import type { InstallOffer } from '../install/InstallOffer';
 import type { ImageProcessor } from '../media/ImageProcessor';
 import { DeviceSync } from '../share/DeviceSync';
 import { connectDevice } from '../share/deviceKey';
@@ -30,6 +31,8 @@ export class OwnListPage implements ListPage {
   private readonly listSync: ListSync;
   private readonly deviceSync: DeviceSync;
   private selectedId: number;
+  private readonly install: InstallOffer;
+  private readonly adoptLanguage: (language: string) => void;
   private offline = false;
   private sharing = false;
   private redraw: ReturnType<typeof setTimeout> | undefined;
@@ -40,7 +43,11 @@ export class OwnListPage implements ListPage {
     shareSheet: ShareSheet;
     images: ImageProcessor;
     messages: Messages;
+    install: InstallOffer;
+    adoptLanguage: (language: string) => void;
   }) {
+    this.install = options.install;
+    this.adoptLanguage = options.adoptLanguage;
     this.data = options.data;
     this.editor = options.editor;
     this.shareSheet = options.shareSheet;
@@ -82,6 +89,8 @@ export class OwnListPage implements ListPage {
     byId('listBar').hidden = false;
     this.render();
     this.keepInSync();
+    this.install.start();
+    this.openShortcut();
   }
 
   render(): void {
@@ -100,6 +109,15 @@ export class OwnListPage implements ListPage {
     });
     byId('listActions').hidden = false;
     byId('offlineNote').hidden = !this.offline;
+  }
+
+  /** Hold the icon on an Android home screen for "Add item"; see the manifests. */
+  private openShortcut(): void {
+    const url = new URL(location.href);
+    if (!url.searchParams.has('add')) return;
+    url.searchParams.delete('add');
+    history.replaceState(null, '', url);
+    this.editor.open();
   }
 
   shareButtonPressed(): void {
@@ -125,6 +143,7 @@ export class OwnListPage implements ListPage {
     if (id === null || !(await items.update(id, name, picture))) {
       await items.add(this.current().id, name, picture);
     }
+    if (id === null) this.install.itemAdded();
     this.syncNow();
   }
 
@@ -196,9 +215,10 @@ export class OwnListPage implements ListPage {
     }, SYNC_INTERVAL_MS);
     syncAll();
     if (SUPABASE.url) {
-      void connectDevice(this.deviceSync, this.data.device.state()?.remoteId ?? null).then(() =>
-        this.deviceSync.sync(),
-      );
+      void connectDevice(this.deviceSync, this.data.device.state()?.remoteId ?? null, {
+        current: this.messages.lang,
+        adopt: this.adoptLanguage,
+      }).then(() => this.deviceSync.sync());
     }
   }
 

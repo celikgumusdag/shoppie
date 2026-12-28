@@ -95,7 +95,10 @@ Make a list for the kitchen, one for cleaning, and so on, with pictures if you l
   is remembered in browser storage.
 - Follow the device's light or dark appearance preference.
 - Tap a picture to see it larger; tap again to close it.
-- Add it to your home screen to open it like an app, without browser bars.
+- Add it to your home screen to open it like an app, without browser bars. On Android,
+  Shoppie suggests this itself: after your third item or on your second visit, at most
+  twice, and at least 7 days apart. Later you find it in the language menu.
+- On Android, hold the icon on the home screen to add an item right away.
 - Send the link of a list through the device's native share dialog, or copy it
   to the clipboard when native sharing is unavailable.
 - A shared link shows a preview with a picture in WhatsApp and similar apps, in the
@@ -116,7 +119,7 @@ Make a list for the kitchen, one for cleaning, and so on, with pictures if you l
   stays deleted.
 - Delete a list for everyone, or only remove it from your own device.
 - On an iPhone, Safari and the app on the home screen have separate storage. Shoppie keeps
-  their lists the same: a list that you open, make, or remove in one shows up in the other
+  their lists and language the same: a list that you open, make, or remove in one shows up in the other
   the next time you open it. This works for apps added with iOS 17.2 or later, from a
   Safari that has opened Shoppie before.
 
@@ -266,6 +269,7 @@ src/
 ├── data/      # Lists and items in SQLite, saved in IndexedDB
 ├── media/     # Picture resizing, product dictionary, picture search
 ├── share/     # Shared lists: sync, encryption, links, share menu
+├── install/   # Suggests adding Shoppie to the home screen
 ├── offline/   # Service worker that opens the app without a connection
 ├── i18n/      # English, Dutch, Turkish and Japanese texts
 ├── styles/    # One stylesheet per area

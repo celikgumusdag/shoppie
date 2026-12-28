@@ -95,6 +95,9 @@ const ja: Record<MessageKey, string> = {
   deleteListFailed: 'リストを削除できませんでした。接続を確認して、もう一度お試しください。',
   listDeleted: '共有リストが全員から削除されました。',
   sharedListGone: 'この共有リストはもうありません。',
+  installOffer: 'Shoppie をホーム画面に追加',
+  installAdd: '追加',
+  installMenu: 'ホーム画面に追加',
   // The preview of a link in WhatsApp and other apps, see vite.config.ts
   previewTitle: 'リストが共有されました 🛒',
   previewText: '開いて、一緒に商品を追加したりチェックしたりできます。アカウントは不要です。',

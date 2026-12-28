@@ -95,6 +95,9 @@ const tr: Record<MessageKey, string> = {
   deleteListFailed: 'Liste silinemedi. Bağlantınızı kontrol edip yeniden deneyin.',
   listDeleted: 'Ortak bir liste herkes için silindi.',
   sharedListGone: 'Bu ortak liste artık yok.',
+  installOffer: 'Shoppie’yi ana ekranınıza ekleyin',
+  installAdd: 'Ekle',
+  installMenu: 'Ana ekrana ekle',
   // The preview of a link in WhatsApp and other apps, see vite.config.ts
   previewTitle: 'Seninle bir liste paylaşıldı 🛒',
   previewText: 'Aç, birlikte ürün ekleyin ve alınanları işaretleyin. Hesap gerekmez.',

@@ -1,8 +1,10 @@
 import { StaleError } from '../data/IndexedDbStorage';
 import { openLocalData } from '../data/openLocalData';
 import type { SharedItem } from '../domain/ShoppingItem';
+import { InstallOffer } from '../install/InstallOffer';
 import { ImageProcessor } from '../media/ImageProcessor';
 import { PictureSuggestService } from '../media/PictureSuggestService';
+import { passOnLanguage } from '../share/deviceKey';
 import { readLiveListId } from '../share/LiveLists';
 import { SharedListLink } from '../share/SharedListLink';
 import { ShareSheet } from '../share/ShareSheet';
@@ -30,13 +32,18 @@ export class App {
     save: async (draft) => this.ownList?.save(draft),
     saved: () => this.ownList?.render(),
   });
+  // From the start, because the browser announces only once that Shoppie can be added.
+  private readonly install = new InstallOffer();
   private page: ListPage | null = null;
   private ownList: OwnListPage | null = null;
 
   async start(): Promise<void> {
     this.editor.bindEvents();
     byId('share').onclick = () => this.page?.shareButtonPressed();
-    this.languageMenu.init(() => this.languageChanged());
+    this.languageMenu.init(() => {
+      this.languageChanged();
+      void passOnLanguage(this.language());
+    });
     this.localize();
     // A link opened in this same tab only changes the part after the #.
     addEventListener('hashchange', () => location.reload());
@@ -76,6 +83,10 @@ export class App {
         shareSheet,
         images: this.images,
         messages: this.messages,
+        install: this.install,
+        adoptLanguage: (language) => {
+          if (this.languageMenu.adopt(language)) this.languageChanged();
+        },
       });
       this.page = this.ownList;
       this.ownList.open();

@@ -114,10 +114,32 @@ function offlineCopy(): Plugin {
   };
 }
 
+/** A manifest per language, for the "Add item" behind the icon on Android. */
+function manifests(): Plugin {
+  return {
+    name: 'manifests',
+    apply: 'build',
+    generateBundle() {
+      const manifest = JSON.parse(readFileSync('public/manifest.webmanifest', 'utf8'));
+      for (const lang of LANGUAGES) {
+        const shortcuts = [
+          {
+            name: t(lang, 'addItem'),
+            url: './?add',
+            icons: [{ src: 'icon-192.png', sizes: '192x192', type: 'image/png' }],
+          },
+        ];
+        const source = JSON.stringify({ ...manifest, lang, shortcuts });
+        this.emitFile({ type: 'asset', fileName: `manifest.${lang}.webmanifest`, source });
+      }
+    },
+  };
+}
+
 export default defineConfig({
   // Relative URLs, so the build works under any path (GitHub Pages serves /shoppie/).
   base: './',
-  plugins: [deploymentVersion(), linkPreviews(), offlineCopy()],
+  plugins: [deploymentVersion(), linkPreviews(), manifests(), offlineCopy()],
   // Keeps media queries readable for iPhones older than the Vite default.
   build: { cssTarget: 'safari15' },
   test: { include: ['tests/unit/**/*.test.ts'] },

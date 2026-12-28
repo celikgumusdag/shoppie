@@ -12,7 +12,7 @@ async function newList(page: Page, name: string): Promise<void> {
 
 const deviceCookies = async (page: Page) =>
   (await page.context().cookies(`${HOSTED}device.html`)).filter(
-    ({ name }) => name === 'shoppie-device',
+    ({ name }) => name === 'shoppie-device' || name === 'shoppie-lang',
   );
 
 /** Coming back to the app looks for changes right away. */
@@ -23,15 +23,21 @@ test('a list that opens in Safari also shows up in the app on the home screen', 
   phone,
 }) => {
   const safari = await phone(HOSTED, { standalone: false });
+  await safari.locator('#langToggle').click();
+  await safari.locator('[data-lang=nl]').click();
   await newList(safari, 'AH');
-  await addItem(safari, 'milk');
-  await expect.poll(async () => (await deviceCookies(safari)).length).toBe(1);
+  await safari.locator('#add').click();
+  await safari.locator('#entry').fill('milk');
+  await safari.locator('#save').click();
+  await safari.locator('#save').click();
+  await expect.poll(async () => (await deviceCookies(safari)).length).toBe(2);
   await safari.waitForTimeout(1000);
 
   // Adding to the home screen copies the cookies, and nothing else.
   const app = await phone(HOSTED, { standalone: true, cookies: await deviceCookies(safari) });
   await expect(tab(app, 'AH')).toBeVisible();
   await expect(card(app, 'milk')).toBeVisible();
+  await expect(app.locator('html')).toHaveAttribute('lang', 'nl');
   await newList(app, 'X list');
 
   const wife = await phone();
@@ -60,9 +66,8 @@ test('a list that opens in Safari also shows up in the app on the home screen', 
 
 test('keeps the key of the device out of links and requests', async ({ phone }) => {
   const safari = await phone(HOSTED, { standalone: false });
-  await expect.poll(async () => (await deviceCookies(safari)).length).toBe(1);
-  const [cookie] = await deviceCookies(safari);
-  expect(cookie?.path).toBe('/device.html');
+  await expect.poll(async () => (await deviceCookies(safari)).length).toBe(2);
+  for (const { path } of await deviceCookies(safari)) expect(path).toBe('/device.html');
   expect(await safari.evaluate(() => document.cookie)).toBe('');
   expect(safari.url()).toBe(HOSTED);
   const reload = safari.waitForRequest(HOSTED);

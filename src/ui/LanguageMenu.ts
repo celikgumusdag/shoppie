@@ -12,6 +12,15 @@ export class LanguageMenu {
     return this.select.value;
   }
 
+  /** Takes over the language chosen elsewhere, unless one was chosen here. */
+  adopt(language: string): boolean {
+    if (stored() || !this.menu.querySelector(`[data-lang="${CSS.escape(language)}"]`)) return false;
+    this.select.value = language;
+    this.showFlag();
+    this.remember();
+    return true;
+  }
+
   init(onChange: () => void): void {
     this.restore();
     this.showFlag();
@@ -26,6 +35,7 @@ export class LanguageMenu {
         this.toggle.focus();
       };
     }
+    byId('installMenu').addEventListener('click', () => this.close());
     document.addEventListener('click', (event) => {
       if (!byId('langbox').contains(event.target as Node)) this.close();
     });
@@ -53,10 +63,7 @@ export class LanguageMenu {
   }
 
   private restore(): void {
-    let chosen: string | null = null;
-    try {
-      chosen = localStorage.getItem(LANGUAGE_STORAGE_KEY);
-    } catch {}
+    const chosen = stored();
     // Somebody new starts in the language of the link they were sent.
     this.select.value = chosen || document.documentElement.lang;
     if (!this.select.value) this.select.value = 'en';
@@ -67,5 +74,13 @@ export class LanguageMenu {
     try {
       localStorage.setItem(LANGUAGE_STORAGE_KEY, this.language);
     } catch {}
+  }
+}
+
+function stored(): string | null {
+  try {
+    return localStorage.getItem(LANGUAGE_STORAGE_KEY);
+  } catch {
+    return null;
   }
 }

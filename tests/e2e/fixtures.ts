@@ -67,9 +67,10 @@ async function fakeServices(context: BrowserContext, supabase: Supabase): Promis
   );
 }
 
-/** Only an iPhone tells whether it shows the app or Safari. */
-interface IPhone {
-  standalone: boolean;
+interface Device {
+  /** Only there on an iPhone. */
+  standalone?: boolean;
+  android?: boolean;
   /** What adding the app to the home screen copied from Safari. */
   cookies?: Cookie[];
 }
@@ -77,7 +78,7 @@ interface IPhone {
 interface Fixtures {
   app: Page;
   /** Opens Shoppie on another phone, with its own storage. */
-  phone: (url?: string, iphone?: IPhone) => Promise<Page>;
+  phone: (url?: string, device?: Device) => Promise<Page>;
 }
 
 export const test = base.extend<Fixtures, { supabase: Supabase }>({
@@ -100,17 +101,18 @@ export const test = base.extend<Fixtures, { supabase: Supabase }>({
   phone: async ({ browser, contextOptions, supabase }, use) => {
     const contexts: BrowserContext[] = [];
     const errors: string[] = [];
-    await use(async (url = HOSTED, iphone) => {
+    await use(async (url = HOSTED, device = {}) => {
       const context = await browser.newContext({
         ...contextOptions,
         permissions: ['clipboard-read', 'clipboard-write'],
+        ...(device.android && { userAgent: 'Mozilla/5.0 (Linux; Android 16) Chrome/158.0' }),
       });
       contexts.push(context);
-      if (iphone) {
-        await context.addCookies(iphone.cookies ?? []);
+      if (device.standalone !== undefined) {
+        await context.addCookies(device.cookies ?? []);
         await context.addInitScript((standalone) => {
           Object.defineProperty(navigator, 'standalone', { value: standalone });
-        }, iphone.standalone);
+        }, device.standalone);
       }
       await fakeServices(context, supabase);
       const page = await context.newPage();
