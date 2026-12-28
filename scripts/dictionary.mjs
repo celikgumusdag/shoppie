@@ -4,7 +4,7 @@
 import { readFileSync, writeFileSync } from 'node:fs';
 import { foldName } from '../src/media/foldName.ts';
 
-const LANGUAGES = ['en', 'nl', 'tr'];
+const LANGUAGES = ['en', 'nl', 'tr', 'ja'];
 const SOURCES = [
   'food/ingredients',
   'food/categories',
@@ -18,7 +18,8 @@ if (!source) throw new Error('Pass the folder of an openfoodfacts-server checkou
 const dictionaries = Object.fromEntries(LANGUAGES.map((lang) => [lang, new Map()]));
 const add = (lang, name, product) => {
   const key = foldName(name);
-  if (key.length < 2 || key.length > MAX_NAME || /^\d+$/.test(key)) return;
+  // One character is a whole word in Japanese, such as rice, egg and salt.
+  if (key.length < (lang === 'ja' ? 1 : 2) || key.length > MAX_NAME || /^\d+$/.test(key)) return;
   if (!dictionaries[lang].has(key)) dictionaries[lang].set(key, product);
 };
 
@@ -36,8 +37,8 @@ for (const file of SOURCES) {
   for (const entry of text.split(/\n\s*\n/)) {
     const product = entry.match(/^wikidata:en:\s*(Q\d+)/m)?.[1];
     if (!product) continue;
-    for (const [, lang, names] of entry.matchAll(/^(en|nl|tr):\s*(.+)$/gm)) {
-      for (const name of names.split(/(?<!\\),/)) add(lang, name.replaceAll('\\', ''), product);
+    for (const [, lang, names] of entry.matchAll(/^(en|nl|tr|ja):\s*(.+)$/gm)) {
+      for (const name of names.split(/(?<!\\)[,、]/)) add(lang, name.replaceAll('\\', ''), product);
     }
   }
 }

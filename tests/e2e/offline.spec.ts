@@ -105,7 +105,7 @@ test('opens every address offline, and does not wait for a network that never an
     await page.goto(site.url);
     await stored(page);
     site.mode = 'down';
-    for (const path of ['', '?v=older', 'tr/', 'nl/', 'en/']) {
+    for (const path of ['', '?v=older', 'tr/', 'nl/', 'ja/', 'en/']) {
       await page.goto(site.url + path);
       await expect(page.locator('#add')).toBeEnabled();
     }

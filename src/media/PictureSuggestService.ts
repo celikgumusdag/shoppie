@@ -9,7 +9,7 @@ interface Picture {
 
 const WIDTH = 500;
 /** Wikipedias whose main picture of the product is offered as well. */
-const WIKIPEDIAS = ['en', 'nl', 'tr', 'de', 'fr', 'es'];
+const WIKIPEDIAS = ['en', 'nl', 'tr', 'ja', 'de', 'fr', 'es'];
 const MAX_WIKIDATA_PICTURES = 6;
 /** Logos, maps, diagrams and old botanical prints don't help in a shop. */
 const NOT_A_PHOTO =

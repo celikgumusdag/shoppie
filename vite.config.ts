@@ -83,6 +83,8 @@ const PUBLIC_FILES = [
   'icon-192.png',
 ];
 
+const DICTIONARY = new RegExp(`^assets/(${LANGUAGES.join('|')})-`);
+
 /**
  * Writes sw.js, which stores the app for use without a connection. The product
  * dictionaries stay out: they are large, and only help to find pictures online.
@@ -97,7 +99,7 @@ function offlineCopy(): Plugin {
       const files = [...PUBLIC_FILES];
       for (const file of PUBLIC_FILES) hash.update(readFileSync(`public/${file}`));
       for (const [name, part] of Object.entries(bundle).sort(([a], [b]) => (a < b ? -1 : 1))) {
-        if (name === 'version.json' || /^assets\/(en|nl|tr)-/.test(name)) continue;
+        if (name === 'version.json' || DICTIONARY.test(name)) continue;
         files.push(
           name.endsWith('index.html') ? name.slice(0, -'index.html'.length) || './' : name,
         );

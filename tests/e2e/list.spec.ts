@@ -86,6 +86,30 @@ for (const { opener, field, save, text } of [
   });
 }
 
+test('works in Japanese, also while a name is still being composed', async ({ app }) => {
+  await app.locator('#langToggle').click();
+  await app.getByRole('menuitem', { name: '日本語' }).click();
+  await expect(app.locator('html')).toHaveAttribute('lang', 'ja');
+  await expect(app.locator('#add')).toHaveText('商品を追加');
+  await app.locator('#add').click();
+  await app.locator('#entry').fill('りんご3個');
+  await app.locator('#save').click();
+  await app.locator('#picks button').first().click();
+  await expect(app.locator('#count')).toHaveText('全1点中、残り1点');
+
+  await app.locator('#newList').click();
+  const keyboard = await app.context().newCDPSession(app);
+  const long = 'あ'.repeat(30);
+  await keyboard.send('Input.imeSetComposition', {
+    text: long,
+    selectionStart: 30,
+    selectionEnd: 30,
+  });
+  await expect(app.locator('#listName')).toHaveValue(long);
+  await keyboard.send('Input.insertText', { text: long });
+  await expect(app.locator('#listName')).toHaveValue('あ'.repeat(25));
+});
+
 test('enlarges a picture on your own list when it is tapped', async ({ app }) => {
   await app.locator('#add').click();
   await app.locator('#entry').fill('apple');

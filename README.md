@@ -81,7 +81,7 @@ Make a list for the kitchen, one for cleaning, and so on, with pictures if you l
 
 - Take a picture or choose an image file when creating or editing an item.
 - Get suggested pictures for the item's name, from Wikipedia and Wikimedia
-  Commons, in English, Dutch, or Turkish.
+  Commons, in English, Dutch, Turkish, or Japanese.
 - If there is no good match, Shoppie shows fewer pictures or none instead of
   unrelated ones.
 - Images selected or uploaded by the user are resized in the browser before
@@ -89,8 +89,8 @@ Make a list for the kitchen, one for cleaning, and so on, with pictures if you l
 
 ### Languages, themes, and sharing
 
-- The flag selector switches the whole interface between English, Dutch, and
-  Turkish. Buttons, dialogs, messages, counts, and accessibility labels follow
+- The flag selector switches the whole interface between English, Dutch,
+  Turkish, and Japanese. Buttons, dialogs, messages, counts, and accessibility labels follow
   the selected language; item names you enter are kept as written. The choice
   is remembered in browser storage.
 - Follow the device's light or dark appearance preference.
@@ -129,8 +129,8 @@ product a name means and then only shows pictures of that product:
 1. It looks the name up in a built-in product dictionary for the selected language.
 2. If it isn't there, it asks Wikidata for a kind of thing with exactly that
    name, which leaves out people, places, companies, and songs.
-3. Next it tries the other two languages, and then the last words of the name
-   ("red apples" → "apples").
+3. Next it tries the other languages, and then the last words of the name
+   ("red apples" → "apples"). Japanese has no spaces, so there it tries the last characters.
 4. The pictures are the ones Wikidata lists for the product and the main
    pictures of its Wikipedia articles, without logos, maps, and drawings.
 
@@ -267,7 +267,7 @@ src/
 ├── media/     # Picture resizing, product dictionary, picture search
 ├── share/     # Shared lists: sync, encryption, links, share menu
 ├── offline/   # Service worker that opens the app without a connection
-├── i18n/      # English, Dutch and Turkish texts
+├── i18n/      # English, Dutch, Turkish and Japanese texts
 ├── styles/    # One stylesheet per area
 ├── config.ts  # Supabase project and tunable numbers
 └── main.ts    # Entry point
