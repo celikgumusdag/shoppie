@@ -2,8 +2,8 @@ import type { ItemChange, ListUpdate } from '../share/LiveLists';
 import type { LocalDatabase } from './LocalDatabase';
 
 /** Bits in `items.pending`: which parts of an item others don't have yet. */
-export const PENDING = { name: 1, picture: 2, done: 4 } as const;
-export const ALL_PENDING = PENDING.name | PENDING.picture | PENDING.done;
+export const PENDING = { name: 1, picture: 2, done: 4, position: 8 } as const;
+export const ALL_PENDING = PENDING.name | PENDING.picture | PENDING.done | PENDING.position;
 
 const WAITING = '(pending <> 0 OR deleted = 1)';
 
@@ -56,6 +56,7 @@ export class SyncStore {
           if (pending & PENDING.name) Object.assign(change, { name, created });
           if (pending & PENDING.picture) change.picture = picture;
           if (pending & PENDING.done) change.done = Boolean(done);
+          if (pending & PENDING.position) change.position = created;
         }
         return { change, edits };
       });
@@ -106,7 +107,7 @@ export class SyncStore {
 
   private apply(listId: number, item: ItemChange): 'waiting' | 'changed' | 'same' {
     const [row] = this.db.rows(
-      `SELECT id, name, picture, done, ${WAITING} FROM items WHERE list_id = ? AND uid = ?`,
+      `SELECT id, name, picture, done, ${WAITING}, created FROM items WHERE list_id = ? AND uid = ?`,
       [listId, item.id],
     );
     if (row?.[4]) return 'waiting';
@@ -127,11 +128,15 @@ export class SyncStore {
     }
     // Without a picture in the message, the one that is here is still right.
     const picture = item.picture === undefined ? (row[2] as string | null) : item.picture;
-    if (row[1] === name && row[2] === picture && row[3] === done) return 'same';
-    this.db.run('UPDATE items SET name = ?, picture = ?, done = ? WHERE id = ?', [
+    const created = item.created ?? (row[5] as number);
+    if (row[1] === name && row[2] === picture && row[3] === done && row[5] === created) {
+      return 'same';
+    }
+    this.db.run('UPDATE items SET name = ?, picture = ?, done = ?, created = ? WHERE id = ?', [
       name,
       picture,
       done,
+      created,
       row[0] as number,
     ]);
     return 'changed';

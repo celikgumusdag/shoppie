@@ -32,12 +32,12 @@ test('edits from the keyboard and empties the list after confirming', async ({ a
   await expect(app.locator('#empty')).toBeVisible();
 });
 
-test('opens the editor when a card is held', async ({ app }) => {
+test('opens the editor when a card is tapped, and not after a swipe', async ({ app }) => {
   await addItem(app, 'rice');
-  await card(app, 'rice').hover();
-  await app.mouse.down();
-  await expect(app.locator('#editor')).toBeVisible();
-  await app.mouse.up();
+  await swipe(app, 'rice', 200);
+  await expect(app.locator('#count')).toHaveText('0 of 1 left to buy');
+  await expect(app.locator('#editor')).toBeHidden();
+  await card(app, 'rice').click();
   await expect(app.locator('#entry')).toHaveValue('rice');
 });
 

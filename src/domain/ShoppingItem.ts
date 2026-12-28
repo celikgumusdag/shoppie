@@ -1,5 +1,7 @@
 /** What the list shows: enough for your own items and for shared ones. */
 export interface ListItem {
+  /** Absent for items that were shared as a copy. */
+  id?: number | null;
   name: string;
   picture: string | null;
   done: boolean;

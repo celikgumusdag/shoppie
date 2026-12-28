@@ -16,8 +16,10 @@ export interface ItemChange {
   name?: string;
   picture?: string | null;
   done?: boolean;
-  /** When it was added; decides the order. */
+  /** When it was added, or where it was moved to since; decides the order. */
   created?: number;
+  /** The new `created` of an item that was moved. Only sent, never received. */
+  position?: number;
   deleted?: boolean;
 }
 

@@ -10,6 +10,17 @@ li {
   margin-bottom: 10px;
 }
 
+/* Picked up to be moved */
+li.lift {
+  z-index: 2;
+  overflow: visible;
+}
+
+li.lift .card {
+  transform: none;
+  box-shadow: 0 2px 6px #0b3d2a26, 0 16px 36px #0b3d2a47;
+}
+
 li::before {
   content: attr(data-label);
   position: absolute;

@@ -4,7 +4,7 @@ const en = {
   language: 'Picture search language',
   share: 'Share list',
   home: 'Home',
-  hint: 'Swipe right when bought, left to delete. Hold to edit.',
+  hint: 'Swipe right when bought, left to delete. Tap to edit, hold to move.',
   emptyStrong: 'Your list is empty.',
   emptyHint: 'Tap the + button to add your first item.',
   clear: 'Empty the whole list',
@@ -70,7 +70,8 @@ const en = {
   boughtLabel: 'Bought',
   notBoughtLabel: 'Not bought',
   deleteLabel: 'Delete',
-  itemAria: '{name}{status}. Enter edits, Space marks bought, Delete removes.',
+  itemAria:
+    '{name}{status}. Enter edits, Alt with an arrow key moves, Space marks bought, Delete removes.',
   count: '{remaining} of {total} left to buy',
   emptyCount: 'Nothing in the list yet',
   lists: 'Lists',

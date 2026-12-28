@@ -5,6 +5,7 @@ import { showPicture } from './showPicture';
 /** The visual part of one list row. */
 export function itemCard(item: ListItem, ariaLabel: string) {
   const li = createElement('li', item.done ? 'done' : '');
+  if (item.id) li.dataset.id = String(item.id);
   const card = createElement('div', 'card');
   const picture = item.picture
     ? createElement('img', 'pic')

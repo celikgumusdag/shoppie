@@ -73,9 +73,11 @@ Make a list for the kitchen, one for cleaning, and so on, with pictures if you l
 
 - Swipe an item right to mark it bought or unbought.
 - Swipe left to delete an item, then confirm the deletion.
-- Press and hold an item to edit it.
+- Tap an item to edit it.
+- Hold an item and drag it to change the order. Everyone who shares the list sees the
+  same order; items that are bought stay at the bottom.
 - Focus an item and press **Enter** to edit, **Space** to toggle bought status,
-  or **Delete** to remove it.
+  **Alt** with an arrow key to move it, or **Delete** to remove it.
 
 ### Suggested names
 

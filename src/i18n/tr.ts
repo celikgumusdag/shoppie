@@ -6,7 +6,7 @@ const tr: Record<MessageKey, string> = {
   language: 'Resim arama dili',
   share: 'Listeyi paylaş',
   home: 'Ana sayfa',
-  hint: 'Alındıysa sağa, silmek için sola kaydırın. Düzenlemek için basılı tutun.',
+  hint: 'Alındıysa sağa, silmek için sola kaydırın. Düzenlemek için dokunun, taşımak için basılı tutun.',
   emptyStrong: 'Listeniz boş.',
   emptyHint: 'İlk ürününüzü eklemek için + düğmesine dokunun.',
   clear: 'Listenin tamamını boşalt',
@@ -74,7 +74,7 @@ const tr: Record<MessageKey, string> = {
   notBoughtLabel: 'Alınmadı',
   deleteLabel: 'Sil',
   itemAria:
-    '{name}{status}. Düzenlemek için Enter, satın alındı olarak işaretlemek için Boşluk, silmek için Delete.',
+    '{name}{status}. Düzenlemek için Enter, taşımak için Alt ve ok tuşu, satın alındı olarak işaretlemek için Boşluk, silmek için Delete.',
   count: '{total} üründen {remaining} tane alınacak',
   emptyCount: 'Listede henüz ürün yok',
   lists: 'Listeler',

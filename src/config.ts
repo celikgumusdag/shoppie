@@ -17,7 +17,7 @@ export const SELECTED_LIST_STORAGE_KEY = 'shoppie-list';
 export const SYNC_INTERVAL_MS = 10_000;
 
 export const GESTURE = {
-  holdMs: 550,
+  holdMs: 400,
   tabHoldMs: 300,
   moveThresholdPx: 10,
   swipeThresholdPx: 110,

@@ -6,7 +6,7 @@ const nl: Record<MessageKey, string> = {
   language: 'Taal voor afbeeldingen',
   share: 'Lijst delen',
   home: 'Startpagina',
-  hint: 'Veeg naar rechts als gekocht, naar links om te verwijderen. Houd ingedrukt om te bewerken.',
+  hint: 'Veeg naar rechts als gekocht, naar links om te verwijderen. Tik om te bewerken, houd vast om te verplaatsen.',
   emptyStrong: 'Je lijst is leeg.',
   emptyHint: 'Tik op de + knop om je eerste item toe te voegen.',
   clear: 'Leeg de hele lijst',
@@ -76,7 +76,7 @@ const nl: Record<MessageKey, string> = {
   notBoughtLabel: 'Niet gekocht',
   deleteLabel: 'Verwijderen',
   itemAria:
-    '{name}{status}. Enter om te bewerken, spatie om gekocht te markeren, Delete om te verwijderen.',
+    '{name}{status}. Enter om te bewerken, Alt met een pijltje om te verplaatsen, spatie om gekocht te markeren, Delete om te verwijderen.',
   count: '{remaining} van {total} nog te kopen',
   emptyCount: 'Nog niets in de lijst',
   lists: 'Lijsten',

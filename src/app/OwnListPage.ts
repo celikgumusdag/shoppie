@@ -18,6 +18,7 @@ import { listDialog } from '../ui/listDialog';
 import type { Messages } from '../ui/Messages';
 import { makeTabsSortable } from '../ui/reorderTabs';
 import { shareDialog } from '../ui/shareDialog';
+import { makeItemsSortable } from '../ui/sortItems';
 import type { ListPage } from './ListPage';
 
 /** Your lists. Anyone you give the link of a list to keeps it together with you. */
@@ -82,6 +83,10 @@ export class OwnListPage implements ListPage {
     makeTabsSortable(byId('tabs'), (ids) => {
       void this.data.lists.reorder(ids);
       this.render();
+    });
+    makeItemsSortable(byId('list'), async (id, above, below) => {
+      await this.data.items.move(id, above, below);
+      this.changed();
     });
     byId('newList').onclick = () => this.askNewList();
     byId('renameList').onclick = () => this.askRename();
@@ -253,7 +258,7 @@ export class OwnListPage implements ListPage {
   /** Redrawing would pull a card from under the finger that is swiping it. */
   private renderWhenIdle(): void {
     clearTimeout(this.redraw);
-    if (document.querySelector('.card.held, .card.drag, .tab.drag')) {
+    if (document.querySelector('.card.held, .card.drag, .lift, .tab.drag')) {
       this.redraw = setTimeout(() => this.renderWhenIdle(), 300);
     } else this.render();
   }

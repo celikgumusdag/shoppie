@@ -1,7 +1,6 @@
 import { GESTURE } from '../config';
 import type { ListItem } from '../domain/ShoppingItem';
 import { t } from '../i18n';
-import { byId } from './dom';
 
 export interface CardActions {
   toggle: () => void;
@@ -10,7 +9,7 @@ export interface CardActions {
   remove?: () => void;
 }
 
-/** Swipe, hold and keyboard handling for one card. */
+/** Tap, swipe and keyboard handling for one card. Holding it is for sortItems.ts. */
 export function attachGestures(
   li: HTMLLIElement,
   card: HTMLElement,
@@ -20,12 +19,12 @@ export function attachGestures(
   let startX = 0;
   let startY = 0;
   let dx = 0;
-  let holdTimer: ReturnType<typeof setTimeout> | undefined;
   let active = false;
   let swiping = false;
+  /** The release after a swipe also counts as a click, which shouldn't open the item. */
+  let swiped = false;
 
   const reset = () => {
-    clearTimeout(holdTimer);
     active = false;
     swiping = false;
     dx = 0;
@@ -36,34 +35,25 @@ export function attachGestures(
   card.onpointerdown = (event) => {
     if (!event.isPrimary || event.button !== 0) return;
     reset();
+    swiped = false;
     active = true;
     startX = event.clientX;
     startY = event.clientY;
-
-    if (edit) {
-      holdTimer = setTimeout(() => {
-        reset();
-        navigator.vibrate?.(30);
-        ignoreTouchUntilRelease(byId('editor'));
-        edit();
-      }, GESTURE.holdMs);
-    }
-
     card.classList.add('held');
   };
 
   card.onpointermove = (event) => {
     if (!active) return;
+    if (li.classList.contains('lift')) return reset();
     const mx = event.clientX - startX;
     const my = event.clientY - startY;
 
     if (!swiping) {
       if (Math.hypot(mx, my) < GESTURE.moveThresholdPx) return;
-      clearTimeout(holdTimer);
       card.classList.remove('held');
       if (Math.abs(mx) <= Math.abs(my)) return reset();
       if (mx < 0 && !remove) return reset();
-      swiping = true;
+      swiping = swiped = true;
       card.classList.add('drag');
       card.setPointerCapture(event.pointerId);
     }
@@ -97,6 +87,10 @@ export function attachGestures(
   };
 
   card.onpointercancel = reset;
+  card.onclick = (event) => {
+    // Tapping the picture shows it larger.
+    if (!swiped && !(event.target as Element).closest('.zoom')) edit?.();
+  };
   card.oncontextmenu = (event) => event.preventDefault();
 
   card.onkeydown = (event) => {
@@ -105,18 +99,4 @@ export function attachGestures(
     event.preventDefault();
     action();
   };
-}
-
-/** Stops the finger that opened the editor from also tapping something inside it. */
-function ignoreTouchUntilRelease(element: HTMLElement): void {
-  element.style.pointerEvents = 'none';
-  const release = () => {
-    removeEventListener('pointerup', release);
-    removeEventListener('pointercancel', release);
-    setTimeout(() => {
-      element.style.pointerEvents = '';
-    }, 350);
-  };
-  addEventListener('pointerup', release);
-  addEventListener('pointercancel', release);
 }

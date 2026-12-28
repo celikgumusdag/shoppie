@@ -16,6 +16,27 @@ describe('lists and items', () => {
     expect(saves()).toBe(3);
   });
 
+  it('moves items between others, also when there is no room left', async () => {
+    const { items } = openPhone();
+    for (const name of ['D', 'C', 'B', 'A']) await items.add(1, name);
+    const id = (name: string) => items.listAll(1).find((item) => item.name === name)?.id as number;
+    expect(names(items.listAll(1))).toEqual(['A', 'B', 'C', 'D']);
+    // Added right after each other, so there is no room in between.
+    await items.move(id('D'), id('A'), id('B'));
+    expect(names(items.listAll(1))).toEqual(['A', 'D', 'B', 'C']);
+    await items.move(id('C'), null, id('A'));
+    expect(names(items.listAll(1))).toEqual(['C', 'A', 'D', 'B']);
+    await items.move(id('A'), id('B'), null);
+    expect(names(items.listAll(1))).toEqual(['C', 'D', 'B', 'A']);
+    for (let i = 0; i < 40; i++) {
+      const [first, second, third] = items.listAll(1).map((item) => item.id as number);
+      await items.move(third as number, first as number, second as number);
+    }
+    expect(names(items.listAll(1))).toEqual(['C', 'D', 'B', 'A']);
+    await items.add(1, 'New');
+    expect(names(items.listAll(1))[0]).toBe('New');
+  });
+
   it('keeps lists apart', async () => {
     const { lists, items } = openPhone();
     const cleaning = await lists.create('Cleaning');

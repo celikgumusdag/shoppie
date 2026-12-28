@@ -146,6 +146,8 @@ begin
     update public.live_items
     set name = coalesce(v_change ->> 'name', name),
         done = coalesce((v_change ->> 'done')::boolean, done),
+        -- Not taken from 'created': apps from before items could be moved send an old one along
+        created = coalesce((v_change ->> 'position')::bigint, created),
         picture = case when v_change ? 'picture' then v_change ->> 'picture' else picture end,
         picture_version = case when v_change ? 'picture' then v_version else picture_version end,
         version = v_version
@@ -156,7 +158,7 @@ begin
       values (
         p_id, v_item, v_change ->> 'name', v_change ->> 'picture',
         coalesce((v_change ->> 'done')::boolean, false),
-        coalesce((v_change ->> 'created')::bigint, 0), v_version, v_version
+        coalesce((v_change ->> 'position')::bigint, (v_change ->> 'created')::bigint, 0), v_version, v_version
       )
       on conflict do nothing;
     end if;

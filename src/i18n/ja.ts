@@ -6,7 +6,7 @@ const ja: Record<MessageKey, string> = {
   language: '画像検索の言語',
   share: 'リストを共有',
   home: 'ホーム',
-  hint: '買ったら右へ、削除は左へスワイプ。長押しで編集。',
+  hint: '買ったら右へ、削除は左へスワイプ。タップで編集、長押しで並べ替え。',
   emptyStrong: 'リストは空です。',
   emptyHint: '「＋」ボタンから最初の商品を追加しましょう。',
   clear: 'リストをすべて空にする',
@@ -74,7 +74,8 @@ const ja: Record<MessageKey, string> = {
   boughtLabel: '購入済み',
   notBoughtLabel: '未購入',
   deleteLabel: '削除',
-  itemAria: '{name}{status}。Enter で編集、スペースで購入済み、Delete で削除します。',
+  itemAria:
+    '{name}{status}。Enter で編集、Alt と矢印キーで移動、スペースで購入済み、Delete で削除します。',
   count: '全{total}点中、残り{remaining}点',
   emptyCount: 'リストにはまだ何もありません',
   lists: 'リスト',

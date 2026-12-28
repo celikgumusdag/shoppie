@@ -64,6 +64,7 @@ function phone() {
         .listAll(id())
         .map((item) => (item.done ? `${item.name} ✓` : item.name))
         .sort(),
+    order: () => data.items.listAll(id()).map((item) => item.name),
     async share(name: string) {
       await data.lists.rename(id(), name);
       return (await listSync.remoteId(id())) as string;
@@ -143,6 +144,66 @@ describe('a list two people keep together', () => {
     expect(husband.names()).toEqual(['sünger']);
     expect(husband.item('sünger').picture).toBeNull();
     expect(husband.lists.all()[0]?.name).toBe('Banyo');
+  });
+
+  it('has the same order for everyone', async () => {
+    const { wife, husband, remoteId } = await couple();
+    await wife.add('sünger');
+    await wife.add('deterjan');
+    await wife.sync();
+    await husband.sync();
+    const start = ['deterjan', 'sünger', 'sabun'];
+    expect([wife.order(), husband.order()]).toEqual([start, start]);
+
+    await wife.items.move(wife.item('sabun').id, null, wife.item('deterjan').id);
+    // At the same time, something else about the same item changes.
+    await husband.items.toggleDone(husband.item('deterjan').id);
+    await husband.items.toggleDone(husband.item('deterjan').id);
+    await husband.sync();
+    await wife.sync();
+    await husband.sync();
+    const moved = ['sabun', 'deterjan', 'sünger'];
+    const newcomer = phone();
+    await newcomer.join(remoteId);
+    expect([wife.order(), husband.order(), newcomer.order()]).toEqual([moved, moved, moved]);
+
+    // The one who joined can move things as well, and a new name leaves them in place.
+    await husband.items.move(
+      husband.item('sünger').id,
+      husband.item('sabun').id,
+      husband.item('deterjan').id,
+    );
+    await husband.sync();
+    await wife.items.update(wife.item('sünger').id, 'bez');
+    await wife.sync();
+    await husband.sync();
+    expect([wife.order(), husband.order()]).toEqual([
+      ['sabun', 'bez', 'deterjan'],
+      ['sabun', 'bez', 'deterjan'],
+    ]);
+  });
+
+  it('is not put back in the old order by an app from before items could be moved', async () => {
+    const { wife, husband, remoteId } = await couple();
+    await wife.add('sünger');
+    await wife.sync();
+    await husband.sync();
+    const live = new LiveLists();
+    const old = (await live.sync(remoteId, 0)) as {
+      items: { id: string; name: string; created: number }[];
+    };
+    const soap = old.items.find((item) => item.name === 'sabun');
+    await wife.items.move(wife.item('sabun').id, null, wife.item('sünger').id);
+    await wife.sync();
+    await live.sync(remoteId, 0, null, [
+      { id: soap?.id as string, name: 'kalıp sabun', created: soap?.created as number },
+    ]);
+    await wife.sync();
+    await husband.sync();
+    expect([wife.order(), husband.order()]).toEqual([
+      ['kalıp sabun', 'sünger'],
+      ['kalıp sabun', 'sünger'],
+    ]);
   });
 
   it('keeps both changes when two people edit the same item', async () => {
