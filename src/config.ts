@@ -22,4 +22,7 @@ export const GESTURE = {
   swipeThresholdRatio: 0.3,
 } as const;
 
+/** Short enough to read in the row of lists. */
+export const MAX_LIST_NAME = 25;
+
 export const TOAST_MS = 5000;

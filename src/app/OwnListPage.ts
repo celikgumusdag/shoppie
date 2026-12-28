@@ -1,4 +1,4 @@
-import { SELECTED_LIST_STORAGE_KEY, SUPABASE, SYNC_INTERVAL_MS } from '../config';
+import { MAX_LIST_NAME, SELECTED_LIST_STORAGE_KEY, SUPABASE, SYNC_INTERVAL_MS } from '../config';
 import type { LocalData } from '../data/openLocalData';
 import type { ShoppingItem } from '../domain/ShoppingItem';
 import type { ShoppingList } from '../domain/ShoppingList';
@@ -18,8 +18,6 @@ import type { Messages } from '../ui/Messages';
 import { makeTabsSortable } from '../ui/reorderTabs';
 import { shareDialog } from '../ui/shareDialog';
 import type { ListPage } from './ListPage';
-
-const MAX_LIST_NAME = 40;
 
 /** Your lists. Anyone you give the link of a list to keeps it together with you. */
 export class OwnListPage implements ListPage {
@@ -268,7 +266,7 @@ export class OwnListPage implements ListPage {
       submit: async (text) => {
         const remoteId = readLiveListId(text);
         if (remoteId) await this.join(remoteId);
-        else this.select(await this.data.lists.create(text.slice(0, MAX_LIST_NAME)));
+        else this.select(await this.data.lists.create(text.slice(0, MAX_LIST_NAME).trim()));
       },
     });
   }
@@ -281,7 +279,7 @@ export class OwnListPage implements ListPage {
       missing: this.messages.text('listNameMissing'),
       isNew: false,
       submit: async (text) => {
-        await this.data.lists.rename(list.id, text);
+        await this.data.lists.rename(list.id, text.slice(0, MAX_LIST_NAME).trim());
         this.changed();
       },
     });

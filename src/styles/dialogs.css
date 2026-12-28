@@ -5,6 +5,8 @@ html:has(dialog[open]) {
 
 dialog {
   overscroll-behavior: contain;
+  user-select: none;
+  -webkit-user-select: none;
   border: 0;
   border-radius: 26px 26px 0 0;
   padding: 12px 20px calc(20px + env(safe-area-inset-bottom));
@@ -111,6 +113,8 @@ h2 {
   background: var(--field);
   color: var(--ink);
   caret-color: var(--act);
+  user-select: text;
+  -webkit-user-select: text;
 }
 
 #entry::placeholder,

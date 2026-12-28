@@ -1,7 +1,7 @@
 import type { Page } from '@playwright/test';
 import { addItem, card, expect, test } from './fixtures';
 
-const LONG = 'Haftasonualisverisiicincokuzunbirlisteadi';
+const LONG = 'W'.repeat(41);
 
 /** Moves a real finger over the screen, and says how far the page went along. */
 async function swipeUp(page: Page, y: number): Promise<number> {
@@ -54,8 +54,29 @@ test('still scrolls inside a dialog that is taller than the screen', async ({ ph
   await page.locator('#share').click();
   await page.waitForTimeout(400);
   expect(await swipeUp(page, 300)).toBe(0);
+  // At the end of the dialog the page doesn't take over.
+  expect(await swipeUp(page, 300)).toBe(0);
+  expect(await swipeUp(page, 300)).toBe(0);
   const inside = () => page.locator('#shareDialog').evaluate((dialog) => dialog.scrollTop);
   expect(await inside()).toBeGreaterThan(50);
+});
+
+test('keeps the name of a list short, but takes a whole link', async ({ phone }) => {
+  const page = await phone();
+  const input = page.locator('#listName');
+  await page.locator('#newList').click();
+  await input.pressSequentially('Weekend groceries for everybody');
+  await expect(input).toHaveValue('Weekend groceries for eve');
+  const link = `Look: https://example.com/#l=${'a'.repeat(80)}`;
+  await input.fill(link);
+  await expect(input).toHaveValue(link);
+  await input.fill('Weekend');
+  await page.locator('#listForm .primary').click();
+  await page.locator('#renameList').click();
+  await input.fill('');
+  await input.pressSequentially('Weekend groceries for everybody');
+  await page.locator('#listForm .primary').click();
+  await expect(page.locator('.tab[aria-current]')).toHaveText('Weekend groceries for eve');
 });
 
 test('keeps very long names inside the screen', async ({ phone }) => {

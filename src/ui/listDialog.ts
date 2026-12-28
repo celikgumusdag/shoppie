@@ -1,3 +1,4 @@
+import { MAX_LIST_NAME } from '../config';
 import { byId } from './dom';
 import { askToFill, clearHint } from './requiredField';
 
@@ -13,9 +14,13 @@ export function listDialog(options: {
   const dialog = byId<HTMLDialogElement>('listDialog');
   const input = byId<HTMLInputElement>('listName');
   byId('listTitle').textContent = options.title;
-  // A link has to fit as well; a name is cut to size when it is saved.
-  input.maxLength = options.isNew ? 2000 : 40;
-  input.value = options.name;
+  // A link has to fit as well, so only a name is kept short.
+  input.maxLength = options.isNew ? 2000 : MAX_LIST_NAME;
+  input.oninput = (event) => {
+    if ((event as InputEvent).isComposing || input.value.includes('://')) return;
+    if (input.value.length > MAX_LIST_NAME) input.value = input.value.slice(0, MAX_LIST_NAME);
+  };
+  input.value = options.name.slice(0, MAX_LIST_NAME);
   clearHint(input);
   byId('listForm').onsubmit = (event) => {
     event.preventDefault();
