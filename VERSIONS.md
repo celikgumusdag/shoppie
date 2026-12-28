@@ -2,6 +2,7 @@
 
 | Version | What changed | Code |
 | :---: | :--- | :---: |
+| **1.3.14** | Keep the language menu for languages only | [compare](https://github.com/celikgumusdag/shoppie/compare/36dfbd3...cf53dc0) |
 | **1.3.13** | Suggest the home screen sooner to people with their own lists, and hardly to those who only open a link | [compare](https://github.com/celikgumusdag/shoppie/compare/0d99418...93971cd) |
 | **1.3.12** | Show iPhone users how to add Shoppie to their home screen | [compare](https://github.com/celikgumusdag/shoppie/compare/d2eda09...50f2f43) |
 | **1.3.11** | Suggest the home screen on Android, with a shortcut to add an item, and start the iPhone app in the language of Safari | [compare](https://github.com/celikgumusdag/shoppie/compare/09111a8...2adbadb) |
