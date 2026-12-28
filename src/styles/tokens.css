@@ -11,6 +11,7 @@
   --green: #14704f;
   --on: #fff;
   --act: #14704f;
+  --tint: #e0eee8;
   --red: #c0392f;
   --shadow: 0 1px 2px #1018120d, 0 6px 16px #1018120f;
 }
@@ -25,6 +26,7 @@
     --line: #3a4a42;
     --green: #2a9d72;
     --act: #6fdcb0;
+    --tint: #2a463b;
     --red: #ff8e82;
     --shadow: 0 1px 2px #0006;
   }

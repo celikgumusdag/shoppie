@@ -13,6 +13,8 @@ const en = {
   namePlaceholder: 'Item to add',
   itemNameMissing: 'Please type what you’d like to add.',
   listNameMissing: 'Please give the list a name.',
+  suggestedNames: 'Suggested names',
+  onList: '{name}: on the list',
   choosePicture: 'Take or choose a picture',
   removePicture: 'Remove picture',
   retry: 'Try again',

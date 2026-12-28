@@ -15,6 +15,8 @@ const ja: Record<MessageKey, string> = {
   namePlaceholder: '追加する商品',
   itemNameMissing: '追加する商品を入力してください。',
   listNameMissing: 'リストの名前を入力してください。',
+  suggestedNames: '商品名の候補',
+  onList: '{name}：追加済み',
   choosePicture: '写真を撮る・選ぶ',
   removePicture: '写真を削除',
   retry: '再試行',

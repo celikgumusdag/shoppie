@@ -125,7 +125,10 @@
     <h2 id="title"></h2>
     <input id="entry" aria-describedby="entryHint" maxlength="80" required autocomplete="off" autocapitalize="sentences" enterkeyhint="done" placeholder="Item to add" data-i18n-placeholder="namePlaceholder" aria-label="Item to add" data-i18n-aria="namePlaceholder">
     <p id="entryHint" class="hint" role="alert" hidden></p>
-    <label class="file"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></svg><span data-i18n="choosePicture">Take or choose a picture</span><input id="photo" type="file" accept="image/*"></label>
+    <div id="extras">
+      <div id="names" role="group" aria-label="Suggested names" data-i18n-aria="suggestedNames" hidden></div>
+      <label class="file"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></svg><span data-i18n="choosePicture">Take or choose a picture</span><input id="photo" type="file" accept="image/*"></label>
+    </div>
     <img id="preview" alt="Picture preview" data-i18n-alt="preview" hidden>
     <button type="button" id="nopic" class="del" data-i18n="removePicture" hidden>Remove picture</button>
     <div id="suggest" hidden>

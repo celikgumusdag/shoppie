@@ -15,6 +15,8 @@ const tr: Record<MessageKey, string> = {
   namePlaceholder: 'Eklemek istediğiniz ürün',
   itemNameMissing: 'Lütfen eklemek istediğiniz ürünü yazın.',
   listNameMissing: 'Lütfen listeye bir ad verin.',
+  suggestedNames: 'Önerilen adlar',
+  onList: '{name} listede',
   choosePicture: 'Fotoğraf çekin veya seçin',
   removePicture: 'Fotoğrafı kaldır',
   retry: 'Tekrar dene',

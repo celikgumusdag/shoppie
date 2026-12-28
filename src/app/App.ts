@@ -29,6 +29,7 @@ export class App {
     images: this.images,
     messages: this.messages,
     language: this.language,
+    knownNames: () => this.ownList?.knownNames() ?? { own: [], onList: [] },
     save: async (draft) => this.ownList?.save(draft),
     saved: () => this.ownList?.render(),
   });

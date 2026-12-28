@@ -1,3 +1,5 @@
+import { foldName } from '../media/foldName';
+
 export type SqlValue = number | string | Uint8Array | null;
 
 /** The part of an sql.js database that is used here. */
@@ -100,6 +102,26 @@ export class LocalDatabase {
     }
     if (!this.rows('SELECT id FROM lists LIMIT 1').length) {
       this.db.run('INSERT INTO lists(id) VALUES(1)');
+    }
+    if (!this.rows("SELECT name FROM sqlite_master WHERE name = 'names'").length) {
+      // See NameStore. The items that are there already are the first names.
+      this.db.run(
+        'CREATE TABLE names(' +
+          'key TEXT PRIMARY KEY,' +
+          'name TEXT NOT NULL,' +
+          'uses INTEGER NOT NULL DEFAULT 1,' +
+          'used INTEGER NOT NULL' +
+          ')',
+      );
+      for (const [name = '', created = 0] of this.rows(
+        'SELECT name, created FROM items WHERE deleted = 0',
+      )) {
+        this.db.run('INSERT OR IGNORE INTO names(key, name, used) VALUES(?, ?, ?)', [
+          foldName(String(name)),
+          name,
+          created,
+        ]);
+      }
     }
   }
 }

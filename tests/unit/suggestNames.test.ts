@@ -1,0 +1,77 @@
+import { readFileSync } from 'node:fs';
+import { describe, expect, it } from 'vitest';
+import { LANGUAGES } from '../../src/i18n';
+import { suggestNames } from '../../src/names/suggestNames';
+
+const suggest = (
+  typed: string,
+  language: string,
+  { own = [], onList = [], limit = 3 }: { own?: string[]; onList?: string[]; limit?: number } = {},
+) => suggestNames({ typed, language, own, onList, limit });
+const names = (...options: Parameters<typeof suggest>) =>
+  suggest(...options).map(({ name }) => name);
+
+describe('suggesting names', () => {
+  it('suggests what everybody buys, the most bought first', () => {
+    expect(names('pe', 'tr')).toEqual(['Peynir', 'Peçete', 'Pekmez']);
+    expect(names('ka', 'nl')[0]).toBe('Kaas');
+    expect(names('mi', 'en')[0]).toBe('Milk');
+    expect(names('xyz', 'en')).toEqual([]);
+  });
+
+  it('forgives accents, Turkish dots and capitals', () => {
+    expect(names('cilek', 'tr')).toEqual(['Çilek']);
+    expect(names('ISP', 'tr')).toEqual(['Ispanak']);
+    expect(names('inc', 'tr')).toEqual(['İncir', 'Kuru incir']);
+  });
+
+  it('waits for the second letter, but not in Japanese', () => {
+    expect(names('p', 'tr')).toEqual([]);
+    expect(names(' p ', 'tr')).toEqual([]);
+    expect(names('', 'ja')).toEqual([]);
+    expect(names('ぎ', 'ja')).toContain('牛乳');
+  });
+
+  it('finds Japanese names by their sound, also halfway through one', () => {
+    expect(names('ぎゅう', 'ja')).toContain('牛乳');
+    expect(names('とま', 'ja')[0]).toBe('トマト');
+    expect(names('とm', 'ja')).toEqual(names('と', 'ja'));
+    expect(names('牛', 'ja')[0]).toBe('牛乳');
+  });
+
+  it('puts your own names first, in the order given and as you wrote them', () => {
+    const own = ['Peynirli börek', 'peynir', 'Beyaz peynir'];
+    expect(names('pe', 'tr', { own })).toEqual(['Peynirli börek', 'peynir', 'Peçete']);
+    // In a later word only after everything that starts with it.
+    expect(names('peyn', 'tr', { own })).toEqual(['Peynirli börek', 'peynir', 'Beyaz peynir']);
+  });
+
+  it('tells what is on the list already', () => {
+    expect(suggest('ekm', 'tr', { onList: ['ekmek'], own: ['Ekmek'] })[0]).toEqual({
+      name: 'ekmek',
+      own: true,
+      onList: true,
+    });
+    const own = ['Peynir', 'Peçete'];
+    expect(names('pe', 'tr', { own, onList: ['Peçete'], limit: 2 })).toEqual(own);
+  });
+
+  it('has a well-formed list of products', () => {
+    const lines = readFileSync('src/names/products.txt', 'utf8').trim().split('\n');
+    const rows = lines.filter((line) => !line.startsWith('#')).map((line) => line.split('|'));
+    expect(rows.filter((row) => row.length !== LANGUAGES.length)).toEqual([]);
+    LANGUAGES.forEach((language, column) => {
+      const all = rows.flatMap((row) => row[column]?.split(',') ?? []).filter(Boolean);
+      expect(all.length).toBeGreaterThan(500);
+      expect(all.filter((name) => name !== name.trim() || name.length > 40)).toEqual([]);
+      const twice = all.filter((name, i) => all.indexOf(name) !== i);
+      expect(twice, language).toEqual([]);
+      if (language === 'ja') {
+        // Without how it is typed, a name in kanji would only be found once converted.
+        expect(all.filter((name) => /[\u4E00-\u9FFF]/.test(name) && !name.includes('='))).toEqual(
+          [],
+        );
+      }
+    });
+  });
+});

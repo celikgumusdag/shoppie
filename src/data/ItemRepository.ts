@@ -1,16 +1,20 @@
 import { ShoppingItem } from '../domain/ShoppingItem';
 import { newId } from '../ids';
 import type { LocalDatabase, SqlValue } from './LocalDatabase';
+import { NameStore } from './NameStore';
 import { ALL_PENDING, PENDING } from './SyncStore';
 
 const SELECT_ITEMS = 'SELECT id, name, picture, done FROM items WHERE list_id = ? AND deleted = 0';
 
 /** The items of every list. Changes also note what a shared list still has to send. */
 export class ItemRepository {
+  /** What was added on this phone before. */
+  readonly names: NameStore;
   private readonly db: LocalDatabase;
 
   constructor(db: LocalDatabase) {
     this.db = db;
+    this.names = new NameStore(db);
   }
 
   listAll(listId: number): ShoppingItem[] {
@@ -22,12 +26,13 @@ export class ItemRepository {
   }
 
   async add(listId: number, name: string, picture: string | null = null): Promise<void> {
-    await this.db.change(() =>
+    await this.db.change(() => {
       this.db.run(
         'INSERT INTO items(list_id, name, picture, uid, created, pending) VALUES(?, ?, ?, ?, ?, ?)',
         [listId, name, picture, newId(), Date.now(), ALL_PENDING],
-      ),
-    );
+      );
+      this.names.remember(name);
+    });
   }
 
   /** Returns false when the item is gone, for example deleted by somebody else. */
@@ -38,12 +43,13 @@ export class ItemRepository {
     if (!before) return false;
     const pending =
       (before[0] === name ? 0 : PENDING.name) | (before[1] === picture ? 0 : PENDING.picture);
-    await this.db.change(() =>
+    await this.db.change(() => {
       this.db.run(
         'UPDATE items SET name = ?, picture = ?, pending = pending | ?, edits = edits + 1 WHERE id = ?',
         [name, picture, pending, id],
-      ),
-    );
+      );
+      if (before[0] !== name) this.names.replace(before[0] as string, name);
+    });
     return true;
   }
 

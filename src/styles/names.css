@@ -1,0 +1,62 @@
+#extras {
+  display: flex;
+  gap: 8px;
+}
+
+#extras .file {
+  flex: 1;
+}
+
+/* Next to suggested names only the icon is left of the picture button */
+#names:not([hidden]) + .file {
+  flex: 0 0 52px;
+}
+
+#names:not([hidden]) + .file span {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+#names:not([hidden]) {
+  flex: 1;
+  min-width: 0;
+  height: 52px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  align-content: flex-start;
+  gap: 4px 8px;
+  overflow: hidden;
+}
+
+.chip {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  max-width: 100%;
+  min-height: 52px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 16px;
+  background: var(--tint);
+  color: var(--act);
+  font: 600 1.0625rem var(--product-font);
+}
+
+.chip span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.chip svg {
+  flex: none;
+}
+
+.chip.there {
+  background: var(--field);
+  color: var(--mute);
+}

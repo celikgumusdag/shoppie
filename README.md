@@ -77,6 +77,17 @@ Make a list for the kitchen, one for cleaning, and so on, with pictures if you l
 - Focus an item and press **Enter** to edit, **Space** to toggle bought status,
   or **Delete** to remove it.
 
+### Suggested names
+
+- While you type a new item, Shoppie suggests up to three names: what you added before
+  comes first, then common products in the selected language. Tap one to go straight to
+  its pictures.
+- An item that you still have to buy is marked as on the list, so you don't add it twice.
+- Accents are optional ("cilek" finds "Çilek"), and Japanese names are found by their sound.
+- It works without a connection. What you added before stays on your device.
+
+To add a product, edit [`src/names/products.txt`](src/names/products.txt).
+
 ### Pictures
 
 - Take a picture or choose an image file when creating or editing an item.
@@ -269,6 +280,7 @@ src/
 ├── ui/        # Editor, list, tabs, gestures, language menu, dialogs
 ├── domain/    # The shopping item and the list
 ├── data/      # Lists and items in SQLite, saved in IndexedDB
+├── names/     # Suggested item names
 ├── media/     # Picture resizing, product dictionary, picture search
 ├── share/     # Shared lists: sync, encryption, links, share menu
 ├── install/   # Suggests adding Shoppie to the home screen

@@ -3,6 +3,7 @@ import type { ImageProcessor } from '../media/ImageProcessor';
 import type { PictureSuggestService } from '../media/PictureSuggestService';
 import { byId } from './dom';
 import type { Messages } from './Messages';
+import { NameSuggestions } from './NameSuggestions';
 import { PictureSuggestions } from './PictureSuggestions';
 import { askToFill, clearHint } from './requiredField';
 
@@ -18,6 +19,7 @@ export class ItemEditor {
   private editingId: number | null = null;
   private picture: string | null = null;
   private readonly suggestions: PictureSuggestions;
+  private readonly names: NameSuggestions;
   private readonly images: ImageProcessor;
   private readonly messages: Messages;
   private readonly save: (draft: ItemDraft) => Promise<void>;
@@ -28,6 +30,8 @@ export class ItemEditor {
     images: ImageProcessor;
     messages: Messages;
     language: () => string;
+    /** Names to suggest: used before, and still to buy on the open list. */
+    knownNames: () => { own: string[]; onList: string[] };
     save: (draft: ItemDraft) => Promise<void>;
     /** Called once the dialog is closed, so the list can be redrawn. */
     saved: () => void;
@@ -41,6 +45,15 @@ export class ItemEditor {
       onPick: (dataUrl) => {
         this.setPicture(dataUrl);
         void this.submit();
+      },
+    });
+    this.names = new NameSuggestions({
+      ...options,
+      onPick: (name) => {
+        // Closes the keyboard, which covers the pictures, and ends what is being composed.
+        this.nameInput.blur();
+        this.nameInput.value = name;
+        this.proceed();
       },
     });
   }
@@ -67,24 +80,26 @@ export class ItemEditor {
     clearHint(this.nameInput);
     byId<HTMLButtonElement>('save').disabled = false;
     this.setPicture(item ? item.picture : null);
+    this.names.start();
     this.dialog.showModal();
   }
 
   resetSuggestions(): void {
     this.suggestions.reset();
+    this.names.clear();
   }
 
   bindEvents(): void {
     this.photoInput.onchange = () => void this.loadPhoto();
     byId('form').onsubmit = (event) => {
       event.preventDefault();
-      const name = this.nameInput.value.trim();
-      if (!name) return askToFill(this.nameInput, this.messages.text('itemNameMissing'));
-      // The first press of Save without a picture offers some instead.
-      if (!this.picture && !this.suggestions.asked) void this.suggestions.search(name);
-      else void this.submit();
+      this.proceed();
     };
-    this.nameInput.oninput = () => this.suggestions.reset();
+    this.nameInput.oninput = () => {
+      this.suggestions.reset();
+      // Someone who changes an item knows what it should be called.
+      if (this.editingId === null) this.names.show(this.nameInput.value);
+    };
     byId('retry').onclick = () => {
       const name = this.nameInput.value.trim();
       if (name) void this.suggestions.search(name);
@@ -95,6 +110,15 @@ export class ItemEditor {
       this.photoInput.value = '';
       this.setPicture(null);
     };
+  }
+
+  /** What Save does. The first time without a picture, it offers some instead. */
+  private proceed(): void {
+    this.names.clear();
+    const name = this.nameInput.value.trim();
+    if (!name) askToFill(this.nameInput, this.messages.text('itemNameMissing'));
+    else if (!this.picture && !this.suggestions.asked) void this.suggestions.search(name);
+    else void this.submit();
   }
 
   private setPicture(dataUrl: string | null): void {

@@ -15,6 +15,8 @@ const nl: Record<MessageKey, string> = {
   namePlaceholder: 'Item om toe te voegen',
   itemNameMissing: 'Vul alsjeblieft in wat je wilt toevoegen.',
   listNameMissing: 'Geef de lijst alsjeblieft een naam.',
+  suggestedNames: 'Voorgestelde namen',
+  onList: '{name}: staat erop',
   choosePicture: 'Foto maken of kiezen',
   removePicture: 'Foto verwijderen',
   retry: 'Opnieuw proberen',

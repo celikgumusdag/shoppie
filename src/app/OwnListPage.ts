@@ -139,6 +139,13 @@ export class OwnListPage implements ListPage {
     });
   }
 
+  /** For the suggestions while an item name is typed. */
+  knownNames(): { own: string[]; onList: string[] } {
+    const { items } = this.data;
+    const onList = items.listUnboughtItems(this.current().id).map(({ name }) => name);
+    return { own: items.names.all(), onList };
+  }
+
   async save({ id, name, picture }: ItemDraft): Promise<void> {
     const { items } = this.data;
     // Somebody else may have deleted the item while it was being edited.
