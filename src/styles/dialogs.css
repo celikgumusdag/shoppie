@@ -4,7 +4,7 @@ dialog {
   padding: 12px 20px calc(20px + env(safe-area-inset-bottom));
   width: 100%;
   max-width: 560px;
-  margin: auto auto var(--keyboard, 0px);
+  margin: auto auto 0;
   max-height: calc(var(--visible-height, 100dvh) - 12px);
   overflow-y: auto;
   background: var(--card);
@@ -33,8 +33,39 @@ dialog::before {
   }
 }
 
+/*
+ * Sheets to type in hang from the top, clear of the on-screen keyboard. At the
+ * bottom, iOS pans the page to reveal the field while the sheet moves up too,
+ * which makes it jump every time the keyboard opens or closes.
+ */
+#editor,
+#listDialog {
+  margin: 0 auto auto;
+  border-radius: 0 0 26px 26px;
+  padding: calc(20px + env(safe-area-inset-top)) 20px 20px;
+}
+
+#editor[open],
+#listDialog[open] {
+  animation-name: sheet-down;
+}
+
+#editor::before,
+#listDialog::before {
+  content: none;
+}
+
+@keyframes sheet-down {
+  from {
+    transform: translateY(-40px);
+    opacity: 0;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
-  dialog[open] {
+  dialog[open],
+  #editor[open],
+  #listDialog[open] {
     animation: none;
   }
 }

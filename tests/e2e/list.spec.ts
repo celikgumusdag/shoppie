@@ -62,18 +62,42 @@ test('enlarges a picture on your own list when it is tapped', async ({ app }) =>
   await expect(app.locator('#editor')).toBeHidden();
 });
 
-test('keeps the editor above an on-screen keyboard', async ({ app }) => {
-  await app.locator('#add').click();
-  // Desktop browsers have no keyboard to open, so report a shorter visible area.
-  await app.evaluate(() => {
-    const viewport = window.visualViewport as VisualViewport;
-    Object.defineProperty(viewport, 'height', { get: () => window.innerHeight - 300 });
-    viewport.dispatchEvent(new Event('resize'));
+for (const { sheet, opener, field } of [
+  { sheet: '#editor', opener: '#add', field: '#entry' },
+  { sheet: '#listDialog', opener: '#newList', field: '#listName' },
+]) {
+  test(`keeps ${sheet} still while an on-screen keyboard opens and closes`, async ({ app }) => {
+    await app.locator(opener).click();
+    const box = async (selector: string) => {
+      const found = await app.locator(selector).boundingBox();
+      if (!found) throw new Error(`${selector} is not visible`);
+      return found;
+    };
+    // Desktop browsers have no keyboard to open, so report a shorter visible area.
+    const keyboard = (height: number) =>
+      app.evaluate((covered) => {
+        const viewport = window.visualViewport as VisualViewport;
+        Object.defineProperty(viewport, 'height', {
+          configurable: true,
+          get: () => window.innerHeight - covered,
+        });
+        viewport.dispatchEvent(new Event('resize'));
+      }, height);
+    await app.locator(sheet).evaluate(async (element) => {
+      await Promise.all(element.getAnimations().map((animation) => animation.finished));
+    });
+    const visible = await app.evaluate(() => window.innerHeight - 380);
+    const before = await box(sheet);
+
+    // iOS pans the page when the field would end up behind the keyboard,
+    // so it has to be clear of it before the keyboard is there.
+    const input = await box(field);
+    expect(input.y + input.height).toBeLessThan(visible);
+
+    await keyboard(380);
+    expect(await box(sheet)).toEqual(before);
+    expect(before.y + before.height).toBeLessThanOrEqual(visible);
+    await keyboard(0);
+    expect(await box(sheet)).toEqual(before);
   });
-  const visible = await app.evaluate(() => window.innerHeight - 300);
-  const bottom = async () => {
-    const box = await app.locator('#editor').boundingBox();
-    return box ? box.y + box.height : Number.POSITIVE_INFINITY;
-  };
-  await expect.poll(bottom).toBeLessThanOrEqual(visible + 1);
-});
+}
