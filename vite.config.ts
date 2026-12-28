@@ -1,3 +1,5 @@
+import { createHash } from 'node:crypto';
+import { readFileSync } from 'node:fs';
 import type { Plugin } from 'vite';
 import { defineConfig } from 'vitest/config';
 import { LANGUAGES, type Language, t } from './src/i18n';
@@ -72,10 +74,42 @@ function linkPreviews(): Plugin {
   };
 }
 
+/** Files from public/ that the app needs without a connection. */
+const PUBLIC_FILES = ['manifest.webmanifest', 'icon.svg', 'icon-180.png', 'icon-192.png'];
+
+/**
+ * Writes sw.js, which stores the app for use without a connection. The product
+ * dictionaries stay out: they are large, and only help to find pictures online.
+ */
+function offlineCopy(): Plugin {
+  return {
+    name: 'offline-copy',
+    apply: 'build',
+    enforce: 'post',
+    generateBundle(_, bundle) {
+      const hash = createHash('sha256');
+      const files = [...PUBLIC_FILES];
+      for (const file of PUBLIC_FILES) hash.update(readFileSync(`public/${file}`));
+      for (const [name, part] of Object.entries(bundle).sort(([a], [b]) => (a < b ? -1 : 1))) {
+        if (name === 'version.json' || /^assets\/(en|nl|tr)-/.test(name)) continue;
+        files.push(
+          name.endsWith('index.html') ? name.slice(0, -'index.html'.length) || './' : name,
+        );
+        hash.update(name).update(part.type === 'chunk' ? part.code : part.source);
+      }
+      const template = readFileSync('src/offline/serviceWorker.js', 'utf8');
+      const source = template
+        .replace("'__VERSION__'", `'${hash.digest('hex').slice(0, 12)}'`)
+        .replace('const FILES = [];', `const FILES = ${JSON.stringify(files)};`);
+      this.emitFile({ type: 'asset', fileName: 'sw.js', source });
+    },
+  };
+}
+
 export default defineConfig({
   // Relative URLs, so the build works under any path (GitHub Pages serves /shoppie/).
   base: './',
-  plugins: [deploymentVersion(), linkPreviews()],
+  plugins: [deploymentVersion(), linkPreviews(), offlineCopy()],
   // Keeps media queries readable for iPhones older than the Vite default.
   build: { cssTarget: 'safari15' },
   test: { include: ['tests/unit/**/*.test.ts'] },

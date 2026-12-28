@@ -66,6 +66,8 @@ Make a list for the kitchen, one for cleaning, and so on, with pictures if you l
   can). Emptying and deleting ask for confirmation first.
 - Lists and pictures are kept on your device between visits, so they also open
   without a connection to the database.
+- After one visit Shoppie itself opens without internet too, and doesn't wait longer than
+  a few seconds for a weak signal.
 
 ### Touch and keyboard controls
 
@@ -242,6 +244,7 @@ flowchart TD
 - **Two pages, one interface:** `OwnListPage` shows your lists. `SharedListPage` opens the read-only links from before version 1.2. Both implement `ListPage`.
 - **SQLite** (sql.js) is bundled with the app and only downloaded for your lists, not for those old links.
 - **Your phone first:** every change is saved locally and marked as waiting. `ListSync` sends what is waiting and brings in what others changed since last time.
+- **Offline copy:** the build writes `sw.js`, a service worker that stores each version as one set. Pages come from the network first, so a new version always wins; the stored one opens when the network fails or takes over 3 seconds.
 - **Services** (storage, pictures, sharing) don't know about the interface and are unit tested in Node.
 
 ### Project structure
@@ -254,6 +257,7 @@ src/
 ├── data/      # Lists and items in SQLite, saved in IndexedDB
 ├── media/     # Picture resizing, product dictionary, picture search
 ├── share/     # Shared lists: sync, encryption, links, share menu
+├── offline/   # Service worker that opens the app without a connection
 ├── i18n/      # English, Dutch and Turkish texts
 ├── styles/    # One stylesheet per area
 ├── config.ts  # Supabase project and tunable numbers

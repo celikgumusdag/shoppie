@@ -10,6 +10,8 @@ export default defineConfig({
     viewport: { width: 390, height: 740 },
     hasTouch: true,
     isMobile: true,
+    // Only offline.spec.ts is about the offline copy; elsewhere it would hide requests.
+    serviceWorkers: 'block',
     // Lets a locally installed Chromium stand in for the downloaded one.
     launchOptions: { executablePath: process.env.CHROMIUM_PATH || undefined },
   },

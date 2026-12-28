@@ -5,7 +5,7 @@ What you need to use or work on Shoppie.
 ## To use it
 
 - A current browser with JavaScript, WebAssembly and IndexedDB.
-- A network connection for picture search and shared lists.
+- A network connection for the first visit, picture search and sending changes to shared lists.
 
 ## To develop it
 
