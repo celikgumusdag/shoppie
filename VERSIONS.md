@@ -2,6 +2,7 @@
 
 | Version | What changed | Code |
 | :---: | :--- | :---: |
+| **1.3.5** | Ask more kindly for a missing name | [compare](https://github.com/celikgumusdag/shoppie/compare/34f1191...bb592fc) |
 | **1.3.4** | Say what is missing below an empty name, in the language of the app | [compare](https://github.com/celikgumusdag/shoppie/compare/37310e8...e6b80f7) |
 | **1.3.3** | Explain what sharing a list means before its link goes out | [compare](https://github.com/celikgumusdag/shoppie/compare/590adb2...63972e4) |
 | **1.3.2** | Show the add item and list name sheets as floating cards above the keyboard | [compare](https://github.com/celikgumusdag/shoppie/compare/f304ef3...2049dd3) |
