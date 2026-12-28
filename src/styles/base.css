@@ -5,6 +5,8 @@
 
 /* No pinch or double-tap zoom on touch screens; scrolling still works */
 html {
+  /* No jump on computers when a dialog hides the scrollbar */
+  scrollbar-gutter: stable;
   touch-action: pan-x pan-y;
 }
 

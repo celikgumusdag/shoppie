@@ -13,8 +13,9 @@ export function renderTabs(
 ): void {
   let current: HTMLElement | null = null;
   const tabs = lists.map((list) => {
-    const tab = createElement('button', 'tab', options.name(list)) as HTMLButtonElement;
+    const tab = createElement('button', 'tab');
     tab.type = 'button';
+    tab.append(createElement('span', 'tab-name', options.name(list)));
     tab.dataset.id = String(list.id);
     if (list.id === selectedId) {
       tab.setAttribute('aria-current', 'true');

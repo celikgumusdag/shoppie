@@ -32,8 +32,13 @@
   white-space: nowrap;
 }
 
+.tab-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
 .tab {
-  max-width: 260px;
+  max-width: min(220px, 100%);
   padding: 0 16px;
 }
 
@@ -55,6 +60,7 @@
 }
 
 .badge {
+  flex: none;
   min-width: 22px;
   padding: 1px 6px;
   border-radius: 11px;
