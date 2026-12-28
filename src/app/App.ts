@@ -33,7 +33,7 @@ export class App {
     saved: () => this.ownList?.render(),
   });
   // From the start, because the browser announces only once that Shoppie can be added.
-  private readonly install = new InstallOffer();
+  private readonly install = new InstallOffer(this.messages);
   private page: ListPage | null = null;
   private ownList: OwnListPage | null = null;
 
@@ -114,6 +114,7 @@ export class App {
     this.localize();
     this.editor.resetSuggestions();
     this.page?.render();
+    if (this.ownList) this.install.render();
   }
 
   private showBrokenLink(message: 'shareTooLarge' | 'invalidSharedList'): void {

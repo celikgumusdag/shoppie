@@ -98,6 +98,22 @@ const ja: Record<MessageKey, string> = {
   installOffer: 'Shoppie をホーム画面に追加',
   installAdd: '追加',
   installMenu: 'ホーム画面に追加',
+  installHow: '方法',
+  guideTitle: 'ホーム画面に追加',
+  guideLists: 'リストは自動で引き継がれます。',
+  guideMenu: 'メニューをタップし、「{share}」を選びます。',
+  guideShare: '「{share}」をタップします。',
+  guideAdd:
+    '「{add}」をタップします。見つからないときは、先に矢印をタップするか下にスクロールしてください。',
+  guideConfirm: '上の「{confirm}」をタップします。',
+  guideOther: '共有ボタンがすでに見えている場合は、それをタップしてください。',
+  guideLater: 'あとで',
+  guideStart: 'ここから',
+  appReady: '準備完了！Safari のリストはこちらです。',
+  // As Safari itself calls them, in this language
+  iosShare: '共有',
+  iosAddToHome: 'ホーム画面に追加',
+  iosAdd: '追加',
   // The preview of a link in WhatsApp and other apps, see vite.config.ts
   previewTitle: 'リストが共有されました 🛒',
   previewText: '開いて、一緒に商品を追加したりチェックしたりできます。アカウントは不要です。',

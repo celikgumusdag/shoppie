@@ -71,6 +71,8 @@ interface Device {
   /** Only there on an iPhone. */
   standalone?: boolean;
   android?: boolean;
+  /** The version of Safari on an iPhone. */
+  safari?: string;
   /** What adding the app to the home screen copied from Safari. */
   cookies?: Cookie[];
 }
@@ -105,6 +107,9 @@ export const test = base.extend<Fixtures, { supabase: Supabase }>({
       const context = await browser.newContext({
         ...contextOptions,
         permissions: ['clipboard-read', 'clipboard-write'],
+        ...(device.safari && {
+          userAgent: `Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/${device.safari} Mobile/15E148 Safari/604.1`,
+        }),
         ...(device.android && { userAgent: 'Mozilla/5.0 (Linux; Android 16) Chrome/158.0' }),
       });
       contexts.push(context);

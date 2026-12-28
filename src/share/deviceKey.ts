@@ -11,24 +11,26 @@ const PATIENCE_MS = 8000;
  * cookies are copied, once, when the app is added. So Safari keeps a key in a cookie,
  * and the app finds it there and joins the same lists.
  *
- * Other browsers share their storage with the app and don't need this.
+ * Other browsers share their storage with the app and don't need this. Returns whether
+ * this is an app that has just found its Safari.
  */
 export async function connectDevice(
   sync: DeviceSync,
   known: string | null,
   /** The language goes along, so the app starts in the one chosen in Safari. */
   language: { current: string; adopt: (language: string) => void },
-): Promise<void> {
-  if (!('standalone' in navigator)) return;
+): Promise<boolean> {
+  if (!('standalone' in navigator)) return false;
   if (navigator.standalone) {
-    if (known) return;
-    await withCookies(async (page) => {
+    if (known) return false;
+    const found = await withCookies(async (page) => {
       const chosen = read(page, LANGUAGE_COOKIE);
       if (chosen) language.adopt(chosen);
       const key = readKey(page);
       if (key) await sync.connect(key);
+      return Boolean(key);
     });
-    return;
+    return Boolean(found);
   }
   await withCookies(async (page) => {
     const key = known ?? readKey(page) ?? newRemoteId();
@@ -37,6 +39,7 @@ export async function connectDevice(
     write(page, COOKIE, key);
     write(page, LANGUAGE_COOKIE, language.current);
   });
+  return false;
 }
 
 /** For when another language is chosen in Safari before the app is added. */

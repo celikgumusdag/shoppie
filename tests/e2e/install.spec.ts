@@ -93,3 +93,40 @@ test('opens the editor from the shortcut behind the icon', async ({ phone, reque
     /\/manifest\.ja\.webmanifest$/,
   );
 });
+
+test('shows an iPhone where to tap, and stops once the app is there', async ({ phone }) => {
+  const safari = await phone(HOSTED, { standalone: false, safari: '27.0' });
+  const strip = safari.locator('#install');
+  const guide = safari.locator('#installGuide');
+  await safari.locator('#langToggle').click();
+  await safari.locator('[data-lang=tr]').click();
+  for (const name of ['ekmek', 'süt', 'sabun']) {
+    await safari.locator('#add').click();
+    await safari.locator('#entry').fill(name);
+    await safari.locator('#save').click();
+    await safari.locator('#save').click();
+    await expect(safari.locator('#editor')).toBeHidden();
+  }
+  await strip.getByRole('button', { name: 'Nasıl?' }).click();
+  // The phone is set to English, and so are the menus of Safari.
+  await expect(guide).toContainText('Menüye, sonra “Share” seçeneğine dokunun.');
+  await expect(guide).toContainText('Add to Home Screen');
+  await guide.getByRole('button', { name: 'Sonra' }).click();
+  await expect(strip).toBeHidden();
+
+  const cookies = await safari.context().cookies(`${HOSTED}device.html`);
+  const app = await phone(HOSTED, { standalone: true, safari: '27.0', cookies });
+  await expect(app.locator('#toast')).toContainText('Safari’deki listeleriniz burada');
+  await expect(app.locator('#install')).toBeHidden();
+  await app.locator('#langToggle').click();
+  await expect(app.locator('#installMenu')).toBeHidden();
+
+  await safari.reload();
+  await expect
+    .poll(() => safari.evaluate(() => localStorage.getItem('shoppie-install')))
+    .toContain('"installed":true');
+  // Still to be found by somebody who removed the app.
+  await safari.locator('#langToggle').click();
+  await safari.locator('#installMenu').click();
+  await expect(guide).toBeVisible();
+});

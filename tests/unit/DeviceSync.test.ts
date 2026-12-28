@@ -24,7 +24,7 @@ beforeEach(() => {
 afterEach(() => vi.unstubAllGlobals());
 
 /** Safari, or the app on the home screen: each has a storage of its own. */
-function side() {
+function side(isApp = false) {
   const data = openPhone();
   const live = new LiveLists();
   const listSync = new ListSync({
@@ -34,7 +34,12 @@ function side() {
     shrink: async (picture) => picture,
     changed: () => {},
   });
+  let appFound = false;
   const device = new DeviceSync({
+    isApp,
+    appFound: () => {
+      appFound = true;
+    },
     store: data.device,
     lists: data.lists,
     listSync,
@@ -49,6 +54,7 @@ function side() {
   return {
     ...data,
     device,
+    appFound: () => appFound,
     live,
     find,
     names: () =>
@@ -75,7 +81,7 @@ function side() {
 async function pair() {
   const key = newRemoteId();
   const safari = side();
-  const app = side();
+  const app = side(true);
   await safari.device.connect(key);
   await app.device.connect(key);
   return { safari, app, key };
@@ -180,6 +186,28 @@ it('keeps the same list once when both sides already had it', async () => {
   await app.sync();
   await safari.sync();
   expect(safari.names()).not.toContain('Y');
+});
+
+it('lets Safari know that the app is there, and says it only once', async () => {
+  const { safari, app, key } = await pair();
+  await safari.add('AH', 'milk');
+  await safari.sync();
+  expect(safari.appFound()).toBe(false);
+  await app.sync();
+  await safari.sync();
+  expect(safari.appFound()).toBe(true);
+  const version = async () => {
+    const id = key.split('.')[0];
+    const { rows } = await supabase.db.query<{ version: string }>(
+      'SELECT version FROM public.live_lists WHERE id = $1',
+      [id],
+    );
+    return rows[0]?.version;
+  };
+  const before = await version();
+  await app.sync();
+  await safari.sync();
+  expect(await version()).toBe(before);
 });
 
 it('stores nothing for somebody who only has a look', async () => {

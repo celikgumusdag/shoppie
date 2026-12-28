@@ -70,6 +70,8 @@ export class OwnListPage implements ListPage {
       lists: options.data.lists,
       listSync: this.listSync,
       live: this.live,
+      isApp: 'standalone' in navigator && Boolean(navigator.standalone),
+      appFound: () => this.install.installed(),
       changed: () => this.renderWhenIdle(),
     });
   }
@@ -218,7 +220,11 @@ export class OwnListPage implements ListPage {
       void connectDevice(this.deviceSync, this.data.device.state()?.remoteId ?? null, {
         current: this.messages.lang,
         adopt: this.adoptLanguage,
-      }).then(() => this.deviceSync.sync());
+      }).then(async (justFound) => {
+        await this.deviceSync.sync();
+        const arrived = this.data.lists.all().some((list) => list.remoteId);
+        if (justFound && arrived) this.messages.success('appReady');
+      });
     }
   }
 

@@ -41,6 +41,129 @@
   color: var(--mute);
 }
 
+#installGuide {
+  max-height: calc(100dvh - var(--top) - 12px);
+}
+
+.guide-top {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 14px;
+}
+
+.guide-top svg {
+  flex: none;
+  width: 56px;
+  height: 56px;
+  border-radius: 14px;
+}
+
+.guide-top p,
+#guideOther {
+  color: var(--mute);
+  font-size: 0.95rem;
+}
+
+#guideTitle {
+  margin: 0;
+  line-height: 1.25;
+  outline: none;
+}
+
+#installGuide ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+#installGuide li {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 0;
+  padding: 12px 0;
+  border-top: 1px solid var(--line);
+  border-radius: 0;
+  line-height: 1.35;
+}
+
+.guide-icons {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  flex: none;
+  width: 96px;
+}
+
+.guide-icons span {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--act) 14%, var(--card));
+  color: var(--act);
+}
+
+#guideButton {
+  display: grid;
+  place-items: center;
+  min-height: 40px;
+  max-width: 96px;
+  padding: 0 14px;
+  border-radius: 20px;
+  background: #0a63e0;
+  color: #fff;
+  font-size: 0.95rem;
+}
+
+#installGuide:not([data-menu="lines"]) .lines,
+#installGuide:not([data-menu="dots"]) .dots,
+#installGuide[data-menu="none"] .more {
+  display: none;
+}
+
+#guideLater {
+  width: 100%;
+  min-height: 52px;
+  margin-top: 12px;
+  border-radius: 16px;
+}
+
+/* Points at the button in Safari's own bar, right below the page */
+#guideArrow {
+  position: fixed;
+  bottom: 10px;
+  left: 28px;
+  right: 28px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #fff;
+  font-weight: 700;
+  pointer-events: none;
+}
+
+#installGuide[data-corner="right"] #guideArrow {
+  flex-direction: row-reverse;
+}
+
+#installGuide[data-corner="middle"] #guideArrow {
+  flex-direction: column-reverse;
+  gap: 2px;
+}
+
+#installGuide[data-corner="none"] #guideArrow {
+  display: none;
+}
+
+@media (max-height: 640px) {
+  #guideArrow {
+    display: none;
+  }
+}
+
 #langMenu #installMenu {
   margin-top: 6px;
   color: var(--act);
