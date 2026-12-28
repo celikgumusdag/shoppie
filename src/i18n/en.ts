@@ -11,6 +11,8 @@ const en = {
   addItem: 'Add item',
   editItem: 'Edit item',
   namePlaceholder: 'Item to add',
+  itemNameMissing: 'Type what you want to add first.',
+  listNameMissing: 'Give the list a name first.',
   choosePicture: 'Take or choose a picture',
   removePicture: 'Remove picture',
   retry: 'Try again',

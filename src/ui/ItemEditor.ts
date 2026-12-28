@@ -4,6 +4,7 @@ import type { PictureSuggestService } from '../media/PictureSuggestService';
 import { byId } from './dom';
 import type { Messages } from './Messages';
 import { PictureSuggestions } from './PictureSuggestions';
+import { askToFill, clearHint } from './requiredField';
 
 export interface ItemDraft {
   /** Null for a new item. */
@@ -63,6 +64,7 @@ export class ItemEditor {
     title.hidden = !item;
     byId<HTMLFormElement>('form').reset();
     this.nameInput.value = item ? item.name : '';
+    clearHint(this.nameInput);
     byId<HTMLButtonElement>('save').disabled = false;
     this.setPicture(item ? item.picture : null);
     this.dialog.showModal();
@@ -77,7 +79,7 @@ export class ItemEditor {
     byId('form').onsubmit = (event) => {
       event.preventDefault();
       const name = this.nameInput.value.trim();
-      if (!name) return this.nameInput.focus();
+      if (!name) return askToFill(this.nameInput, this.messages.text('itemNameMissing'));
       // The first press of Save without a picture offers some instead.
       if (!this.picture && !this.suggestions.asked) void this.suggestions.search(name);
       else void this.submit();
@@ -120,7 +122,7 @@ export class ItemEditor {
 
   private async submit(): Promise<void> {
     const name = this.nameInput.value.trim();
-    if (!name) return this.nameInput.focus();
+    if (!name) return askToFill(this.nameInput, this.messages.text('itemNameMissing'));
     await this.save({ id: this.editingId, name, picture: this.picture });
     this.dialog.close();
     this.saved();

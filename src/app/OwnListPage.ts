@@ -247,6 +247,7 @@ export class OwnListPage implements ListPage {
     listDialog({
       title: this.messages.text('newList'),
       name: '',
+      missing: this.messages.text('listNameMissing'),
       isNew: true,
       submit: async (text) => {
         const remoteId = readLiveListId(text);
@@ -261,6 +262,7 @@ export class OwnListPage implements ListPage {
     listDialog({
       title: this.messages.text('renameList'),
       name: this.nameOf(list),
+      missing: this.messages.text('listNameMissing'),
       isNew: false,
       submit: async (text) => {
         await this.data.lists.rename(list.id, text);

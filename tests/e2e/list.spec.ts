@@ -49,6 +49,38 @@ test('switches the whole interface to Dutch and remembers it', async ({ app }) =
   await expect(app.locator('html')).toHaveAttribute('lang', 'nl');
 });
 
+for (const { opener, field, save, text } of [
+  { opener: '#add', field: '#entry', save: '#save', text: 'Önce eklemek istediğiniz ürünü yazın.' },
+  {
+    opener: '#newList',
+    field: '#listName',
+    save: '#listForm .primary',
+    text: 'Önce listeye bir ad verin.',
+  },
+]) {
+  test(`says in the language of the app that ${field} is empty`, async ({ app }) => {
+    await app.locator('#langToggle').click();
+    await app.locator('[data-lang=tr]').click();
+    await app.locator(opener).click();
+    const hint = app.locator(`${field}Hint`);
+    await expect(hint).toBeHidden();
+    await app.locator(field).fill('  ');
+    await app.locator(save).click();
+    await expect(hint).toHaveText(text);
+    await expect(app.locator(field)).toBeFocused();
+    await app.locator(field).fill('S');
+    await expect(hint).toBeHidden();
+
+    // It doesn't linger when the dialog is opened again.
+    await app.locator(field).fill('');
+    await app.locator(save).click();
+    await expect(hint).toBeVisible();
+    await app.locator('dialog[open]').getByRole('button', { name: 'İptal' }).click();
+    await app.locator(opener).click();
+    await expect(hint).toBeHidden();
+  });
+}
+
 test('enlarges a picture on your own list when it is tapped', async ({ app }) => {
   await app.locator('#add').click();
   await app.locator('#entry').fill('apple');

@@ -13,6 +13,8 @@ const tr: Record<MessageKey, string> = {
   addItem: 'Ürün ekle',
   editItem: 'Ürünü düzenle',
   namePlaceholder: 'Eklemek istediğiniz ürün',
+  itemNameMissing: 'Önce eklemek istediğiniz ürünü yazın.',
+  listNameMissing: 'Önce listeye bir ad verin.',
   choosePicture: 'Fotoğraf çekin veya seçin',
   removePicture: 'Fotoğrafı kaldır',
   retry: 'Tekrar dene',
