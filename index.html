@@ -110,7 +110,7 @@
   <span data-i18n="addItem">Add item</span>
 </button>
 
-<dialog id="editor">
+<dialog id="editor" class="floating">
   <form id="form">
     <h2 id="title"></h2>
     <input id="entry" maxlength="80" required autocomplete="off" autocapitalize="sentences" enterkeyhint="done" placeholder="Item to add" data-i18n-placeholder="namePlaceholder" aria-label="Item to add" data-i18n-aria="namePlaceholder">
@@ -133,7 +133,7 @@
   </form>
 </dialog>
 
-<dialog id="listDialog">
+<dialog id="listDialog" class="floating">
   <form id="listForm">
     <h2 id="listTitle"></h2>
     <input id="listName" required autocomplete="off" autocapitalize="sentences" enterkeyhint="done" placeholder="For example: Cleaning" data-i18n-placeholder="listPlaceholder" aria-label="List name" data-i18n-aria="listName">
@@ -142,6 +142,25 @@
       <button class="primary" data-i18n="save">Save</button>
     </div>
   </form>
+</dialog>
+
+<dialog id="shareDialog" class="floating" aria-labelledby="shareTitle">
+  <h2 id="shareTitle" tabindex="-1" autofocus></h2>
+  <div id="sharedPreview">
+    <p id="shareName"></p>
+    <p id="shareCount"></p>
+    <ul id="shareItems"></ul>
+  </div>
+  <ul id="sharePoints">
+    <li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg><span data-i18n="sharePointContent"></span></li>
+    <li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg><span data-i18n="sharePointTogether"></span></li>
+    <li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg><span data-i18n="sharePointLink"></span></li>
+  </ul>
+  <p id="shareCopyNote" data-i18n="shareCopyNote" hidden></p>
+  <div class="row">
+    <button type="button" id="shareCancel" data-i18n="cancel">Cancel</button>
+    <button type="button" class="primary" id="shareSend"></button>
+  </div>
 </dialog>
 
 <dialog id="ask">

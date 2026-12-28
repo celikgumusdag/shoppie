@@ -14,6 +14,7 @@ async function shareLink(page: Page): Promise<string> {
   // The share menu of a phone can't be driven, so this takes the clipboard route.
   await page.evaluate(() => Object.defineProperty(navigator, 'share', { value: undefined }));
   await page.locator('#share').click();
+  await page.locator('#shareSend').click();
   await expect(page.locator('#toast')).toContainText('copied');
   return page.evaluate(() => navigator.clipboard.readText());
 }
@@ -43,6 +44,46 @@ test('keeps several lists apart, and renames and deletes them', async ({ app }) 
   await app.getByRole('button', { name: 'Delete for everyone' }).click();
   await expect(app.locator('.tab')).toHaveCount(1);
   await expect(card(app, 'bread')).toBeVisible();
+});
+
+test('explains what sharing means before the link goes out', async ({ phone }) => {
+  const wife = await phone();
+  await newList(wife, 'Cleaning');
+  for (const name of ['soap', 'bleach', 'sponge', 'gloves']) await addItem(wife, name);
+  await wife.evaluate(() => {
+    Object.defineProperty(navigator, 'share', {
+      value: async (data: ShareData) => {
+        document.documentElement.dataset.sent = data.url;
+      },
+    });
+  });
+  const sent = () => wife.evaluate(() => document.documentElement.dataset.sent);
+  const dialog = wife.locator('#shareDialog');
+  await wife.setViewportSize({ width: 375, height: 500 });
+
+  await wife.locator('#share').click();
+  await expect(dialog.locator('#shareName')).toHaveText('Cleaning');
+  // On a small phone the card scrolls, and has to start at the name.
+  await expect.poll(() => dialog.evaluate((element) => element.scrollTop)).toBe(0);
+  await expect(dialog.locator('#shareItems li')).toHaveText(['gloves', 'sponge', 'bleach', '+1']);
+  await expect(dialog).toContainText('can also add, change and delete items');
+  await dialog.locator('#shareCancel').click();
+  await expect(dialog).toBeHidden();
+  expect(await sent()).toBeUndefined();
+
+  await wife.locator('#share').click();
+  await dialog.getByRole('button', { name: 'Send link' }).click();
+  await expect(dialog).toBeHidden();
+  expect(await sent()).toContain('#l=');
+});
+
+test('says so when only a copy can be shared', async ({ phone }) => {
+  const wife = await phone();
+  await wife.context().route('**/rpc/**', (route) => route.abort());
+  await addItem(wife, 'soap');
+  await wife.locator('#share').click();
+  await expect(wife.locator('#shareCopyNote')).toBeVisible();
+  await expect(wife.locator('#sharePoints')).toBeHidden();
 });
 
 test('two phones keep one list together', async ({ phone }) => {
@@ -206,6 +247,7 @@ test('gives links a preview in the language of the sender', async ({ phone, requ
   await wife.locator('[data-lang=tr]').click();
   await wife.evaluate(() => Object.defineProperty(navigator, 'share', { value: undefined }));
   await wife.locator('#share').click();
+  await wife.locator('#shareSend').click();
   await expect(wife.locator('#toast')).toBeVisible();
   const link = await wife.evaluate(() => navigator.clipboard.readText());
   expect(link).toContain(`${HOSTED}tr/#l=`);

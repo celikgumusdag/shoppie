@@ -98,7 +98,7 @@ Make a list for the kitchen, one for cleaning, and so on, with pictures if you l
   to the clipboard when native sharing is unavailable.
 - A shared link shows a preview with a picture in WhatsApp and similar apps, in the
   language of whoever shares it. Somebody new starts in that language too.
-- On iPhone, a second tap on share may be needed the first time you share a list.
+- Before the link goes out, Shoppie shows what is shared and what the other person can do.
 - Share links require a hosted Shoppie address that your contact can reach;
   `localhost` development links are not shareable with other devices.
 

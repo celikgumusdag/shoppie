@@ -35,6 +35,18 @@ const nl: Record<MessageKey, string> = {
   servicesUnavailable: 'De fotodiensten zijn hier niet bereikbaar. Je kunt het item toch opslaan.',
   offline: 'Je bent offline. Je kunt het item toch opslaan.',
   badPicture: 'Die foto kon niet worden gelezen. Probeer een JPG of PNG.',
+  shareTitle: 'Houd deze lijst samen bij',
+  sharePointContent:
+    'De naam van de lijst en alles wat erin staat worden gedeeld, ook de foto’s. Je andere lijsten blijven privé.',
+  sharePointTogether:
+    'Dit wordt een gezamenlijke lijst: de ander kan ook items toevoegen, wijzigen en verwijderen. Jullie zien elkaars wijzigingen.',
+  sharePointLink:
+    'Iedereen met de link kan de lijst openen. Stuur hem dus alleen naar mensen die je vertrouwt.',
+  sendLink: 'Link versturen',
+  copyLink: 'Link kopiëren',
+  shareCopyTitle: 'Stuur een kopie van deze lijst',
+  shareCopyNote:
+    'Een gezamenlijke lijst maken lukt nu niet. De ander krijgt een kopie van wat nog gekocht moet worden en kan niets toevoegen of verwijderen. Probeer het opnieuw met verbinding om de lijst samen bij te houden.',
   shareReady: 'Link klaar. Tik nogmaals op delen.',
   shareEmpty: 'Voeg een item toe om te kopen voordat je deelt.',
   shareRequiresHostedSite:

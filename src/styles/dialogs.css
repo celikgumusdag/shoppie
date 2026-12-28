@@ -39,8 +39,7 @@ dialog::before {
  * at the bottom, iOS pans the page to reveal the field while the card moves up
  * too, which makes it jump every time the keyboard opens or closes.
  */
-#editor,
-#listDialog {
+dialog.floating {
   --top: calc(env(safe-area-inset-top) + clamp(16px, 40svh - 210px, 112px));
   width: calc(100% - 32px);
   max-width: 480px;
@@ -51,18 +50,15 @@ dialog::before {
   box-shadow: 0 2px 6px #0b3d2a1f, 0 24px 60px #0b3d2a52;
 }
 
-#editor[open],
-#listDialog[open] {
+dialog.floating[open] {
   animation: card-in 0.26s cubic-bezier(0.2, 0.9, 0.3, 1.15);
 }
 
-#editor::before,
-#listDialog::before {
+dialog.floating::before {
   content: none;
 }
 
-#editor::backdrop,
-#listDialog::backdrop {
+dialog.floating::backdrop {
   background: #0a1f1673;
   -webkit-backdrop-filter: blur(6px);
   backdrop-filter: blur(6px);
@@ -77,8 +73,7 @@ dialog::before {
 
 @media (prefers-reduced-motion: reduce) {
   dialog[open],
-  #editor[open],
-  #listDialog[open] {
+  dialog.floating[open] {
     animation: none;
   }
 }
@@ -119,8 +114,7 @@ h2 {
   background: var(--card);
 }
 
-#editor .row button,
-#listDialog .row button {
+.floating .row button {
   min-height: 52px;
   border-radius: 16px;
 }

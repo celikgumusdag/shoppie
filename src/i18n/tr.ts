@@ -33,6 +33,18 @@ const tr: Record<MessageKey, string> = {
   servicesUnavailable: 'Resim servislerine buradan ulaşılamıyor. Ürünü yine de kaydedebilirsiniz.',
   offline: 'Çevrimdışısınız. Ürünü yine de kaydedebilirsiniz.',
   badPicture: 'Bu resim okunamadı. JPG veya PNG deneyin.',
+  shareTitle: 'Bu listeyi birlikte kullanın',
+  sharePointContent:
+    'Listenin adı ve içindeki her şey, fotoğraflar dahil, paylaşılır. Diğer listeleriniz size özel kalır.',
+  sharePointTogether:
+    'Bu ortak bir liste olur: karşınızdaki kişi de ürün ekleyebilir, değiştirebilir ve silebilir. Birbirinizin değişikliklerini görürsünüz.',
+  sharePointLink:
+    'Bağlantıya sahip olan herkes listeyi açabilir. Yalnızca güvendiğiniz kişilere gönderin.',
+  sendLink: 'Bağlantıyı gönder',
+  copyLink: 'Bağlantıyı kopyala',
+  shareCopyTitle: 'Bu listenin kopyasını gönderin',
+  shareCopyNote:
+    'Şu anda ortak liste oluşturulamıyor. Karşınızdaki kişi, alınacak ürünlerin yalnızca bir kopyasını görür; ürün ekleyemez veya silemez. Birlikte kullanmak için bağlantınız varken yeniden deneyin.',
   shareReady: 'Bağlantı hazır. Paylaş’a tekrar dokunun.',
   shareEmpty: 'Paylaşmadan önce alınacak bir ürün ekleyin.',
   shareRequiresHostedSite:

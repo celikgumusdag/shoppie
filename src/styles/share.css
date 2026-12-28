@@ -1,0 +1,100 @@
+/* Nothing to type here, so it can sit in the middle of the screen */
+#shareDialog {
+  margin: auto;
+  max-height: calc(100dvh - 24px);
+}
+
+#shareTitle {
+  margin: 4px 4px 14px;
+  line-height: 1.25;
+  outline: none;
+}
+
+/* The list itself, as the other person will get it */
+#sharedPreview {
+  padding: 14px 16px 16px;
+  border-radius: 18px;
+  background: var(--field);
+}
+
+#shareName {
+  font: 600 1.25rem/1.3 var(--product-font);
+  overflow-wrap: anywhere;
+}
+
+#shareCount {
+  color: var(--mute);
+  font-size: 0.9rem;
+}
+
+#shareItems {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 10px;
+  padding: 0;
+  list-style: none;
+}
+
+#shareItems:empty {
+  display: none;
+}
+
+#shareItems li,
+#sharePoints li {
+  margin: 0;
+}
+
+#shareItems li {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  max-width: 100%;
+  min-height: 32px;
+  padding: 4px 12px;
+  border-radius: 16px;
+  background: var(--card);
+  font: 500 0.95rem var(--product-font);
+}
+
+#shareItems img {
+  flex: none;
+  width: 24px;
+  height: 24px;
+  margin-left: -8px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+#shareItems span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+#sharePoints {
+  display: grid;
+  gap: 14px;
+  margin: 18px 4px 20px;
+  padding: 0;
+  list-style: none;
+}
+
+#sharePoints li {
+  display: flex;
+  gap: 12px;
+}
+
+#sharePoints svg {
+  flex: none;
+  margin-top: 1px;
+  color: var(--act);
+}
+
+#shareCopyNote {
+  margin: 18px 4px 20px;
+}
+
+#shareSend {
+  flex: 1.6;
+}

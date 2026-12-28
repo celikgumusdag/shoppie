@@ -14,6 +14,7 @@ import { renderTabs } from '../ui/ListTabs';
 import { listDialog } from '../ui/listDialog';
 import type { Messages } from '../ui/Messages';
 import { makeTabsSortable } from '../ui/reorderTabs';
+import { shareDialog } from '../ui/shareDialog';
 import type { ListPage } from './ListPage';
 
 const MAX_LIST_NAME = 40;
@@ -94,10 +95,19 @@ export class OwnListPage implements ListPage {
   }
 
   shareButtonPressed(): void {
-    if (this.sharing) return;
-    this.sharing = true;
-    void this.share().finally(() => {
-      this.sharing = false;
+    if (this.sharing || !this.shareSheet.canShareFromHere()) return;
+    const list = this.current();
+    shareDialog({
+      name: this.nameOf(list),
+      items: this.data.items.listAll(list.id),
+      messages: this.messages,
+      prepare: async () => (SUPABASE.url ? this.listSync.remoteId(list.id) : null),
+      send: (remoteId) => {
+        this.sharing = true;
+        void this.share(list, remoteId).finally(() => {
+          this.sharing = false;
+        });
+      },
     });
   }
 
@@ -156,10 +166,7 @@ export class OwnListPage implements ListPage {
 
   // --- Sharing -----------------------------------------------------------
 
-  private async share(): Promise<void> {
-    if (!this.shareSheet.canShareFromHere()) return;
-    const list = this.current();
-    const remoteId = SUPABASE.url ? await this.listSync.remoteId(list.id) : null;
+  private async share(list: ShoppingList, remoteId: string | null): Promise<void> {
     if (remoteId)
       await this.shareSheet.handOver(liveListUrl(remoteId, this.messages.lang), this.nameOf(list));
     // Without the database, a read-only copy is the next best thing.

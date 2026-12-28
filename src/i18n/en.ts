@@ -33,6 +33,17 @@ const en = {
     'The picture services can’t be reached from here. You can still save the item.',
   offline: 'You’re offline. You can still save the item.',
   badPicture: 'That picture could not be read. Try a JPG or PNG.',
+  shareTitle: 'Keep this list together',
+  sharePointContent:
+    'The list name and everything in it are shared, pictures included. Your other lists stay private.',
+  sharePointTogether:
+    'This becomes a list you share: the other person can also add, change and delete items. You see each other’s changes.',
+  sharePointLink: 'Anyone with the link can open the list, so only send it to people you trust.',
+  sendLink: 'Send link',
+  copyLink: 'Copy link',
+  shareCopyTitle: 'Send a copy of this list',
+  shareCopyNote:
+    'A shared list can’t be made right now. The other person gets a read-only copy of the items still to buy, and can’t add or delete anything. For a list you keep together, try again when you have a connection.',
   shareReady: 'Link ready. Tap share again.',
   shareEmpty: 'Add an item to buy before sharing.',
   shareRequiresHostedSite: 'Open the hosted Shoppie page to create a link your contact can open.',
