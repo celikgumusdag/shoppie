@@ -2,6 +2,7 @@
 
 | Version | What changed | Code |
 | :---: | :--- | :---: |
+| **1.3.10** | Shoppie in Japanese, with Japanese product names and link previews | [compare](https://github.com/celikgumusdag/shoppie/compare/6f45a69...e4b4c55) |
 | **1.3.9** | List names of at most 25 characters, and dialogs that stay put above the keyboard | [compare](https://github.com/celikgumusdag/shoppie/compare/1078774...655c602) |
 | **1.3.8** | Keep the page still behind dialogs, and long list names inside the screen | [compare](https://github.com/celikgumusdag/shoppie/compare/94a7514...c6ef81f) |
 | **1.3.7** | Keep the lists of Safari and the home screen app on an iPhone the same | [compare](https://github.com/celikgumusdag/shoppie/compare/4c514fe...179e2c4) |
