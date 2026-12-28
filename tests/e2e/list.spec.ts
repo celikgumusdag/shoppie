@@ -50,12 +50,17 @@ test('switches the whole interface to Dutch and remembers it', async ({ app }) =
 });
 
 for (const { opener, field, save, text } of [
-  { opener: '#add', field: '#entry', save: '#save', text: 'Önce eklemek istediğiniz ürünü yazın.' },
+  {
+    opener: '#add',
+    field: '#entry',
+    save: '#save',
+    text: 'Lütfen eklemek istediğiniz ürünü yazın.',
+  },
   {
     opener: '#newList',
     field: '#listName',
     save: '#listForm .primary',
-    text: 'Önce listeye bir ad verin.',
+    text: 'Lütfen listeye bir ad verin.',
   },
 ]) {
   test(`says in the language of the app that ${field} is empty`, async ({ app }) => {
