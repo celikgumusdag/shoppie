@@ -47,15 +47,6 @@ export class ListRepository {
     return id;
   }
 
-  /** Remembers that somebody else sent this list. */
-  async markJoined(id: number): Promise<void> {
-    await this.db.change(() => this.db.run('UPDATE lists SET joined = 1 WHERE id = ?', [id]));
-  }
-
-  isOwn(id: number): boolean {
-    return this.db.rows('SELECT 1 FROM lists WHERE id = ? AND joined = 0', [id]).length > 0;
-  }
-
   /** The order of the tabs, which everyone chooses on their own phone. */
   async reorder(ids: number[]): Promise<void> {
     await this.db.change(() => {

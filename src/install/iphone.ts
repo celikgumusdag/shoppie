@@ -11,6 +11,8 @@ export interface SafariLayout {
  * takes iOS 17.2, and Safari itself rather than another browser.
  */
 export function safariLayout(agent: string, touchPoints: number): SafariLayout | null {
+  // Other browsers with a similar name don't hand their cookies to the app.
+  if (/EdgiOS|OPT\/|OPiOS|DuckDuckGo|Ddg\//.test(agent)) return null;
   // An iPad introduces itself as a Mac, but a Mac has no touch screen.
   const tablet = /iPad/.test(agent) || (/Macintosh/.test(agent) && touchPoints > 1);
   const version = agent.match(/Version\/(\d+)\.(\d+).* Safari\//);

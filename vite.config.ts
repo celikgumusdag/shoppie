@@ -75,13 +75,7 @@ function linkPreviews(): Plugin {
 }
 
 /** Files from public/ that the app needs without a connection. */
-const PUBLIC_FILES = [
-  'device.html',
-  'manifest.webmanifest',
-  'icon.svg',
-  'icon-180.png',
-  'icon-192.png',
-];
+const PUBLIC_FILES = ['device.html', 'icon.svg', 'icon-180.png', 'icon-192.png'];
 
 const DICTIONARY = new RegExp(`^assets/(${LANGUAGES.join('|')})-`);
 
@@ -114,24 +108,23 @@ function offlineCopy(): Plugin {
   };
 }
 
-/** A manifest per language, for the "Add item" behind the icon on Android. */
-function manifests(): Plugin {
+/**
+ * With its own address in the manifest, Chrome on Android tells whether Shoppie is on the
+ * phone. It only recognizes the exact file that Shoppie was added with, so there is one
+ * for all languages.
+ */
+function installedCheck(): Plugin {
   return {
-    name: 'manifests',
+    name: 'installed-check',
     apply: 'build',
     generateBundle() {
       const manifest = JSON.parse(readFileSync('public/manifest.webmanifest', 'utf8'));
-      for (const lang of LANGUAGES) {
-        const shortcuts = [
-          {
-            name: t(lang, 'addItem'),
-            url: './?add',
-            icons: [{ src: 'icon-192.png', sizes: '192x192', type: 'image/png' }],
-          },
-        ];
-        const source = JSON.stringify({ ...manifest, lang, shortcuts });
-        this.emitFile({ type: 'asset', fileName: `manifest.${lang}.webmanifest`, source });
-      }
+      const url = `${SITE}manifest.webmanifest`;
+      const source = JSON.stringify({
+        ...manifest,
+        related_applications: [{ platform: 'webapp', url }],
+      });
+      this.emitFile({ type: 'asset', fileName: 'manifest.webmanifest', source });
     },
   };
 }
@@ -139,7 +132,7 @@ function manifests(): Plugin {
 export default defineConfig({
   // Relative URLs, so the build works under any path (GitHub Pages serves /shoppie/).
   base: './',
-  plugins: [deploymentVersion(), linkPreviews(), manifests(), offlineCopy()],
+  plugins: [deploymentVersion(), linkPreviews(), installedCheck(), offlineCopy()],
   // Keeps media queries readable for iPhones older than the Vite default.
   build: { cssTarget: 'safari15' },
   test: { include: ['tests/unit/**/*.test.ts'] },

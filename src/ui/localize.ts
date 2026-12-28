@@ -5,11 +5,6 @@ import { toggleHidden } from './dom';
 export function localize(lang: string, sharedPage: boolean): void {
   document.documentElement.lang = lang;
   document.title = t(lang, 'title');
-  // The menu behind the icon on the home screen comes from the manifest.
-  const manifest = document.querySelector<HTMLLinkElement>('link[rel="manifest"]');
-  if (manifest && import.meta.env.PROD) {
-    manifest.href = new URL(`manifest.${lang}.webmanifest`, manifest.href).href;
-  }
   const each = (attribute: string, apply: (element: HTMLElement, key: string) => void) => {
     for (const element of document.querySelectorAll<HTMLElement>(`[${attribute}]`)) {
       apply(element, element.getAttribute(attribute) ?? '');

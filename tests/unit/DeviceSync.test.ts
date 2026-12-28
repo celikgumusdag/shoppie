@@ -34,11 +34,11 @@ function side(isApp = false) {
     shrink: async (picture) => picture,
     changed: () => {},
   });
-  let appFound = false;
+  let appSeen = 0;
   const device = new DeviceSync({
     isApp,
-    appFound: () => {
-      appFound = true;
+    appSeen: (time) => {
+      appSeen = time;
     },
     store: data.device,
     lists: data.lists,
@@ -54,7 +54,7 @@ function side(isApp = false) {
   return {
     ...data,
     device,
-    appFound: () => appFound,
+    appSeen: () => appSeen,
     live,
     find,
     names: () =>
@@ -188,26 +188,24 @@ it('keeps the same list once when both sides already had it', async () => {
   expect(safari.names()).not.toContain('Y');
 });
 
-it('lets Safari know that the app is there, and says it only once', async () => {
+it('lets Safari know when the app was open, also without lists, and not every time', async () => {
   const { safari, app, key } = await pair();
-  await safari.add('AH', 'milk');
   await safari.sync();
-  expect(safari.appFound()).toBe(false);
+  expect(safari.appSeen()).toBe(0);
+  const start = Date.now();
   await app.sync();
   await safari.sync();
-  expect(safari.appFound()).toBe(true);
-  const version = async () => {
-    const id = key.split('.')[0];
-    const { rows } = await supabase.db.query<{ version: string }>(
-      'SELECT version FROM public.live_lists WHERE id = $1',
-      [id],
-    );
-    return rows[0]?.version;
-  };
-  const before = await version();
+  expect(safari.appSeen()).toBeGreaterThanOrEqual(start);
+
+  const first = safari.appSeen();
   await app.sync();
   await safari.sync();
-  expect(await version()).toBe(before);
+  expect(safari.appSeen()).toBe(first);
+  const live = new LiveLists();
+  await live.sync(key, 0, String(start - 7 * 3_600_000));
+  await app.sync();
+  await safari.sync();
+  expect(safari.appSeen()).toBeGreaterThanOrEqual(start);
 });
 
 it('stores nothing for somebody who only has a look', async () => {

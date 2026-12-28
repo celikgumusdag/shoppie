@@ -114,7 +114,6 @@ export class App {
     this.localize();
     this.editor.resetSuggestions();
     this.page?.render();
-    if (this.ownList) this.install.render();
   }
 
   private showBrokenLink(message: 'shareTooLarge' | 'invalidSharedList'): void {

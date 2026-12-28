@@ -43,8 +43,8 @@ async function store() {
   const script = FILES.find((file) => /^assets\/index-.*\.js$/.test(file));
   await Promise.all(
     FILES.map(async (file) => {
-      // The names of other files change with their content, but a page can be outdated.
-      const response = await fetch(file, isPage(file) ? { cache: 'reload' } : {});
+      // Files in assets/ get another name when they change; the others can be outdated.
+      const response = await fetch(file, file.startsWith('assets/') ? {} : { cache: 'reload' });
       if (!response.ok) throw new Error(`${file}: ${response.status}`);
       if (isPage(file) && !(await response.clone().text()).includes(script)) {
         throw new Error(`${file} is not of this version yet.`);

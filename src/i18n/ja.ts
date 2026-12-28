@@ -95,7 +95,6 @@ const ja: Record<MessageKey, string> = {
   deleteListFailed: 'リストを削除できませんでした。接続を確認して、もう一度お試しください。',
   listDeleted: '共有リストが全員から削除されました。',
   sharedListGone: 'この共有リストはもうありません。',
-  installOffer: 'Shoppie をホーム画面に追加',
   installKeep: 'Shoppie を手元に',
   installWhy: 'ホーム画面に追加できます。',
   installAdd: '追加',
@@ -106,9 +105,12 @@ const ja: Record<MessageKey, string> = {
   guideShare: '「{share}」をタップします。',
   guideAdd:
     '「{add}」をタップします。見つからないときは、先に矢印をタップするか下にスクロールしてください。',
-  guideConfirm: '上の「{confirm}」をタップします。',
+  guideConfirm: '上の「{confirm}」をタップし、ホーム画面から Shoppie を開きます。',
   guideOther: '共有ボタンがすでに見えている場合は、それをタップしてください。',
-  guideLater: 'あとで',
+  guideAdded: '追加しました',
+  androidMenu: 'ブラウザのメニューを開きます。',
+  androidAdd: '「ホーム画面に追加」または「インストール」をタップします。',
+  androidConfirm: '「追加」または「インストール」で確定します。',
   guideStart: 'ここから',
   appReady: '準備完了！Safari のリストはこちらです。',
   // As Safari itself calls them, in this language

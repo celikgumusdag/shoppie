@@ -3,8 +3,8 @@ import type { ListRepository } from '../data/ListRepository';
 import type { ListSync } from './ListSync';
 import { isRemoteId, type LiveLists } from './LiveLists';
 
-/** Safari sees from the name of the shared list of lists that there is an app. */
-const APP = 'app';
+/** How often the app reports that it is in use. */
+const REPORT_MS = 6 * 3_600_000;
 
 /** Gives Safari and the app on the home screen of one device the same lists. */
 export class DeviceSync {
@@ -15,7 +15,7 @@ export class DeviceSync {
   private readonly listSync: ListSync;
   private readonly live: LiveLists;
   private readonly isApp: boolean;
-  private readonly appFound: () => void;
+  private readonly appSeen: (time: number) => void;
   private readonly changed: () => void;
 
   constructor(options: {
@@ -25,8 +25,8 @@ export class DeviceSync {
     live: LiveLists;
     /** Whether this is the app on the home screen, and not Safari. */
     isApp: boolean;
-    /** Called in Safari once the app has been opened. */
-    appFound: () => void;
+    /** Called in Safari with the last time that the app was open. */
+    appSeen: (time: number) => void;
     /** Called when a list came or went. */
     changed: () => void;
   }) {
@@ -35,7 +35,7 @@ export class DeviceSync {
     this.listSync = options.listSync;
     this.live = options.live;
     this.isApp = options.isApp;
-    this.appFound = options.appFound;
+    this.appSeen = options.appSeen;
     this.changed = options.changed;
   }
 
@@ -75,24 +75,26 @@ export class DeviceSync {
   private async exchange(): Promise<void> {
     let restored = false;
     let sent = this.store.outgoing();
-    let name: string | null = null;
+    // The list of lists has no name to show, so it carries the time the app was open.
+    let report: string | null = null;
     do {
       const state = this.store.state();
       if (!state) return;
-      const update = await this.live.sync(state.remoteId, state.version, name, sent);
+      const update = await this.live.sync(state.remoteId, state.version, report, sent);
       if (update === 'deleted') return;
       if (!update) {
         await this.store.startOver();
         sent = this.store.outgoing();
         // Nothing to share yet, so nothing worth storing either.
-        if (!sent.length) return;
+        if (!sent.length && !this.isApp) return;
         if (restored) throw new Error('The lists of this device could not be stored.');
         restored = true;
-        await this.live.restore(state.remoteId, this.isApp ? APP : '');
+        await this.live.restore(state.remoteId, this.isApp ? String(Date.now()) : '');
         continue;
       }
-      name = this.isApp && update.name !== APP ? APP : null;
-      if (!this.isApp && update.name === APP) this.appFound();
+      const seen = Number(update.name) || 0;
+      report = this.isApp && Math.abs(Date.now() - seen) > REPORT_MS ? String(Date.now()) : null;
+      if (!this.isApp) this.appSeen(seen);
       for (const remoteId of await this.store.receive(sent, update)) {
         const list = this.lists.findShared(remoteId);
         if (!list) continue;
@@ -101,7 +103,7 @@ export class DeviceSync {
       }
       for (const remoteId of this.store.missing()) await this.fetch(remoteId);
       sent = this.store.outgoing();
-    } while (sent.length || name !== null);
+    } while (sent.length || report);
   }
 
   private async fetch(remoteId: string): Promise<void> {

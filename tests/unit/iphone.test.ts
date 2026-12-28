@@ -14,6 +14,7 @@ it.each([
   ['iOS 17.1', agent(IPHONE, 'Version/17.1 Mobile/15E148'), 5, null],
   ['an iPad', agent(MAC, 'Version/26.0'), 5, { menu: null, corner: null }],
   ['a Mac', agent(MAC, 'Version/26.0'), 0, null],
+  ['Edge on an iPhone', agent(IPHONE, 'Version/27.0 EdgiOS/150.0 Mobile/15E148'), 5, null],
   ['Chrome on an iPhone', agent(IPHONE, 'CriOS/158.0 Mobile/15E148'), 5, null],
 ])('knows where the buttons are on %s', (_, text, touchPoints, layout) => {
   expect(safariLayout(text, touchPoints)).toEqual(layout);

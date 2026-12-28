@@ -98,10 +98,6 @@ export class LocalDatabase {
     if (!listColumns.includes('position')) {
       this.db.run('ALTER TABLE lists ADD COLUMN position INTEGER NOT NULL DEFAULT 0');
     }
-    // Whether the list came from somebody else's link
-    if (!listColumns.includes('joined')) {
-      this.db.run('ALTER TABLE lists ADD COLUMN joined INTEGER NOT NULL DEFAULT 0');
-    }
     if (!this.rows('SELECT id FROM lists LIMIT 1').length) {
       this.db.run('INSERT INTO lists(id) VALUES(1)');
     }

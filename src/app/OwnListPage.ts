@@ -2,7 +2,7 @@ import { MAX_LIST_NAME, SELECTED_LIST_STORAGE_KEY, SUPABASE, SYNC_INTERVAL_MS } 
 import type { LocalData } from '../data/openLocalData';
 import type { ShoppingItem } from '../domain/ShoppingItem';
 import type { ShoppingList } from '../domain/ShoppingList';
-import type { InstallOffer } from '../install/InstallOffer';
+import { type InstallOffer, isApp } from '../install/InstallOffer';
 import type { ImageProcessor } from '../media/ImageProcessor';
 import { DeviceSync } from '../share/DeviceSync';
 import { connectDevice } from '../share/deviceKey';
@@ -70,8 +70,8 @@ export class OwnListPage implements ListPage {
       lists: options.data.lists,
       listSync: this.listSync,
       live: this.live,
-      isApp: 'standalone' in navigator && Boolean(navigator.standalone),
-      appFound: () => this.install.installed(),
+      isApp: isApp(),
+      appSeen: (time) => this.install.appSeen(time),
       changed: () => this.renderWhenIdle(),
     });
   }
@@ -91,7 +91,6 @@ export class OwnListPage implements ListPage {
     byId('listBar').hidden = false;
     this.render();
     this.keepInSync();
-    this.install.start();
     this.openShortcut();
   }
 
@@ -110,6 +109,7 @@ export class OwnListPage implements ListPage {
       }),
     });
     byId('listActions').hidden = false;
+    this.install.render();
     byId('offlineNote').hidden = !this.offline;
   }
 
@@ -145,7 +145,6 @@ export class OwnListPage implements ListPage {
     if (id === null || !(await items.update(id, name, picture))) {
       await items.add(this.current().id, name, picture);
     }
-    if (id === null && this.data.lists.isOwn(this.current().id)) this.install.ownItemAdded();
     this.syncNow();
   }
 
@@ -162,7 +161,6 @@ export class OwnListPage implements ListPage {
         this.messages.error('sharedListGone');
         return true;
       }
-      await this.data.lists.markJoined(id);
       this.select(id);
       this.messages.success('joined');
       return true;
