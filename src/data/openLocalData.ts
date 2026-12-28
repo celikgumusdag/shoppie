@@ -1,4 +1,5 @@
 import wasmUrl from 'sql.js/dist/sql-wasm.wasm?url';
+import { DeviceStore } from './DeviceStore';
 import { IndexedDbStorage } from './IndexedDbStorage';
 import { ItemRepository } from './ItemRepository';
 import { ListRepository } from './ListRepository';
@@ -9,6 +10,7 @@ export interface LocalData {
   lists: ListRepository;
   items: ItemRepository;
   sync: SyncStore;
+  device: DeviceStore;
   storage: IndexedDbStorage;
 }
 
@@ -22,6 +24,7 @@ export async function openLocalData(onSaveError: (error: unknown) => void): Prom
     lists: new ListRepository(db),
     items: new ItemRepository(db),
     sync: new SyncStore(db),
+    device: new DeviceStore(db),
     storage,
   };
 }

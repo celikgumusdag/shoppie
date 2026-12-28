@@ -1,5 +1,11 @@
 import { readFileSync } from 'node:fs';
-import { type BrowserContext, test as base, expect, type Page } from '@playwright/test';
+import {
+  type BrowserContext,
+  test as base,
+  type Cookie,
+  expect,
+  type Page,
+} from '@playwright/test';
 import { startSupabase } from '../support/supabase';
 
 const PICTURE = readFileSync('docs/screenshots/shopping-list-en.jpg');
@@ -61,10 +67,17 @@ async function fakeServices(context: BrowserContext, supabase: Supabase): Promis
   );
 }
 
+/** Only an iPhone tells whether it shows the app or Safari. */
+interface IPhone {
+  standalone: boolean;
+  /** What adding the app to the home screen copied from Safari. */
+  cookies?: Cookie[];
+}
+
 interface Fixtures {
   app: Page;
   /** Opens Shoppie on another phone, with its own storage. */
-  phone: (url?: string) => Promise<Page>;
+  phone: (url?: string, iphone?: IPhone) => Promise<Page>;
 }
 
 export const test = base.extend<Fixtures, { supabase: Supabase }>({
@@ -87,12 +100,18 @@ export const test = base.extend<Fixtures, { supabase: Supabase }>({
   phone: async ({ browser, contextOptions, supabase }, use) => {
     const contexts: BrowserContext[] = [];
     const errors: string[] = [];
-    await use(async (url = HOSTED) => {
+    await use(async (url = HOSTED, iphone) => {
       const context = await browser.newContext({
         ...contextOptions,
         permissions: ['clipboard-read', 'clipboard-write'],
       });
       contexts.push(context);
+      if (iphone) {
+        await context.addCookies(iphone.cookies ?? []);
+        await context.addInitScript((standalone) => {
+          Object.defineProperty(navigator, 'standalone', { value: standalone });
+        }, iphone.standalone);
+      }
       await fakeServices(context, supabase);
       const page = await context.newPage();
       page.on('pageerror', (error) => errors.push(error.message));

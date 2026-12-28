@@ -3,6 +3,8 @@ import type { LocalData } from '../data/openLocalData';
 import type { ShoppingItem } from '../domain/ShoppingItem';
 import type { ShoppingList } from '../domain/ShoppingList';
 import type { ImageProcessor } from '../media/ImageProcessor';
+import { DeviceSync } from '../share/DeviceSync';
+import { connectDevice } from '../share/deviceKey';
 import { ListSync } from '../share/ListSync';
 import { LiveLists, liveListUrl, readLiveListId } from '../share/LiveLists';
 import type { ShareSheet } from '../share/ShareSheet';
@@ -28,6 +30,7 @@ export class OwnListPage implements ListPage {
   private readonly messages: Messages;
   private readonly live = new LiveLists();
   private readonly listSync: ListSync;
+  private readonly deviceSync: DeviceSync;
   private selectedId: number;
   private offline = false;
   private sharing = false;
@@ -55,6 +58,13 @@ export class OwnListPage implements ListPage {
           quality: 0.7,
           mimeType: 'image/webp',
         }),
+      changed: () => this.renderWhenIdle(),
+    });
+    this.deviceSync = new DeviceSync({
+      store: options.data.device,
+      lists: options.data.lists,
+      listSync: this.listSync,
+      live: this.live,
       changed: () => this.renderWhenIdle(),
     });
   }
@@ -128,13 +138,11 @@ export class OwnListPage implements ListPage {
       return true;
     }
     try {
-      const update = await this.live.sync(remoteId, 0);
-      if (!update || update === 'deleted') {
+      const id = await this.listSync.adopt(remoteId);
+      if (typeof id !== 'number') {
         this.messages.error('sharedListGone');
         return true;
       }
-      const id = await this.data.lists.create(update.name, remoteId);
-      await this.data.sync.receive(id, { items: [], name: null }, update);
       this.select(id);
       this.messages.success('joined');
       return true;
@@ -177,6 +185,7 @@ export class OwnListPage implements ListPage {
   private keepInSync(): void {
     const syncAll = () => {
       for (const list of this.data.lists.all()) this.syncNow(list.id);
+      if (SUPABASE.url) void this.deviceSync.sync();
     };
     document.addEventListener('visibilitychange', async () => {
       if (document.hidden) return;
@@ -188,6 +197,11 @@ export class OwnListPage implements ListPage {
       if (!document.hidden) this.syncNow();
     }, SYNC_INTERVAL_MS);
     syncAll();
+    if (SUPABASE.url) {
+      void connectDevice(this.deviceSync, this.data.device.state()?.remoteId ?? null).then(() =>
+        this.deviceSync.sync(),
+      );
+    }
   }
 
   private syncNow(id = this.current().id): void {
@@ -195,6 +209,8 @@ export class OwnListPage implements ListPage {
     void this.listSync.sync(id).then((result) => {
       this.showConnection(result === 'offline');
       if (result === 'deleted') this.messages.error('listDeleted');
+      // A new list gets its ID from the first exchange, so only now it can be passed on.
+      void this.deviceSync.send();
     });
   }
 

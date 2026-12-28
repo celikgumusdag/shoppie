@@ -13,7 +13,11 @@ export default defineConfig({
     // Only offline.spec.ts is about the offline copy; elsewhere it would hide requests.
     serviceWorkers: 'block',
     // Lets a locally installed Chromium stand in for the downloaded one.
-    launchOptions: { executablePath: process.env.CHROMIUM_PATH || undefined },
+    launchOptions: {
+      executablePath: process.env.CHROMIUM_PATH || undefined,
+      // The tests fake the database; a request that slips through must not reach the real one.
+      args: ['--host-resolver-rules=MAP *.supabase.co ~NOTFOUND'],
+    },
   },
   webServer: {
     // Test what gets deployed: the production build.

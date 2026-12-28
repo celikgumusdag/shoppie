@@ -1,4 +1,5 @@
 import initSqlJs from 'sql.js';
+import { DeviceStore } from '../../src/data/DeviceStore';
 import { ItemRepository } from '../../src/data/ItemRepository';
 import { ListRepository } from '../../src/data/ListRepository';
 import { LocalDatabase } from '../../src/data/LocalDatabase';
@@ -20,6 +21,7 @@ export function openPhone(prepare = '') {
     lists: new ListRepository(db),
     items: new ItemRepository(db),
     sync: new SyncStore(db),
+    device: new DeviceStore(db),
     saves: () => saves,
     /** Everything in the saved file, also what is no longer in use. */
     file: () => Buffer.from(sqlite.export()).toString('latin1'),

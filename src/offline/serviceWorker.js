@@ -33,7 +33,8 @@ self.addEventListener('fetch', (event) => {
   url.search = '';
   url.hash = '';
   if (!stored.has(url.href)) return;
-  if (request.mode === 'navigate') event.respondWith(openPage(request, url.href));
+  // device.html opens in a frame, and never has to come from the network.
+  if (request.destination === 'document') event.respondWith(openPage(request, url.href));
   else event.respondWith(fromCache(url.href).then((found) => found ?? fetch(request)));
 });
 

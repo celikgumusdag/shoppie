@@ -115,8 +115,10 @@ Make a list for the kitchen, one for cleaning, and so on, with pictures if you l
   change the same item, both changes are kept where possible, and a deleted item
   stays deleted.
 - Delete a list for everyone, or only remove it from your own device.
-- On an iPhone, the app on the home screen has its own storage. To get a shared
-  list there, tap **+** next to the lists and paste the link.
+- On an iPhone, Safari and the app on the home screen have separate storage. Shoppie keeps
+  their lists the same: a list that you open, make, or remove in one shows up in the other
+  the next time you open it. This works for apps added with iOS 17.2 or later, from a
+  Safari that has opened Shoppie before.
 
 ### How pictures are matched
 
@@ -156,7 +158,11 @@ What is in the database is protected like this:
   `#`, and browsers don't send that part to any server. The database holds
   unreadable text; it can only see how many items there are, how big they are,
   when they changed, and which are ticked off.
-- **No public files.** Pictures have no web address. They are only handed out,
+- **One key per iPhone.** Which lists Safari and the app on the home screen share is stored
+  the same way, encrypted, under a key of its own. That key travels in a cookie, the only
+  thing an iPhone copies to a new app. The cookie belongs to one empty page, so it isn't
+  sent along when you use Shoppie, and it is never part of a link you share.
+- **No public files. Pictures have no web address. They are only handed out,
   encrypted, to someone who knows the random ID of the list.
 - **Closed tables.** Visitors can't read, list, or search the tables, only call
   four functions that need the exact ID.
@@ -235,6 +241,9 @@ flowchart TD
   Own --> Sync["ListSync"]
   Repo --> IDB[(IndexedDB)]
   Sync --> Repo
+  Own --> Device["DeviceSync (iPhone: Safari and app)"]
+  Device --> Sync
+  Device --> Live
   Sync --> Live["LiveLists (encrypts)"]
   Live --> DB[(Supabase)]
   Shared --> Progress["SharedListProgress"]

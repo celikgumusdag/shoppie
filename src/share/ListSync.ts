@@ -64,6 +64,19 @@ export class ListSync {
     return this.lists.get(listId)?.remoteId ?? null;
   }
 
+  /** Fetches a list this device doesn't have; 'unknown' if the database hasn't got it either. */
+  async adopt(remoteId: string): Promise<number | 'deleted' | 'unknown'> {
+    const update = await this.live.sync(remoteId, 0);
+    if (!update) return 'unknown';
+    if (update === 'deleted') return 'deleted';
+    // It may have come in another way in the meantime.
+    const known = this.lists.findShared(remoteId);
+    if (known) return known.id;
+    const id = await this.lists.create(update.name, remoteId);
+    await this.store.receive(id, { items: [], name: null }, update);
+    return id;
+  }
+
   private start(listId: number): Promise<SyncResult> {
     const exchange = this.exchange(listId).finally(() => this.running.delete(listId));
     this.running.set(listId, exchange);

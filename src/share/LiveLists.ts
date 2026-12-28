@@ -1,4 +1,5 @@
 import { LANGUAGES } from '../i18n';
+import { newId } from '../ids';
 import { ListCipher } from './ListCipher';
 import { isPicture } from './SharedListLink';
 import { supabaseRpc } from './supabaseRpc';
@@ -24,6 +25,15 @@ export interface ListUpdate {
   name: string;
   version: number;
   items: ItemChange[];
+}
+
+export function isRemoteId(text: string): boolean {
+  return new RegExp(`^${REMOTE_ID}$`, 'i').test(text);
+}
+
+/** An ID for a list that doesn't exist yet; `restore` creates it. */
+export function newRemoteId(): string {
+  return `${newId()}.${ListCipher.newKey()}`;
 }
 
 /** The address in a language is what gives the link a preview in that language. */

@@ -75,7 +75,13 @@ function linkPreviews(): Plugin {
 }
 
 /** Files from public/ that the app needs without a connection. */
-const PUBLIC_FILES = ['manifest.webmanifest', 'icon.svg', 'icon-180.png', 'icon-192.png'];
+const PUBLIC_FILES = [
+  'device.html',
+  'manifest.webmanifest',
+  'icon.svg',
+  'icon-180.png',
+  'icon-192.png',
+];
 
 /**
  * Writes sw.js, which stores the app for use without a connection. The product
