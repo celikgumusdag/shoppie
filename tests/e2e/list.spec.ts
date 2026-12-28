@@ -88,6 +88,8 @@ for (const { sheet, opener, field } of [
     });
     const visible = await app.evaluate(() => window.innerHeight - 380);
     const before = await box(sheet);
+    // A floating card, not a sheet glued to the top edge.
+    expect(before.y).toBeGreaterThan(60);
 
     // iOS pans the page when the field would end up behind the keyboard,
     // so it has to be clear of it before the keyboard is there.

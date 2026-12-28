@@ -34,20 +34,26 @@ dialog::before {
 }
 
 /*
- * Sheets to type in hang from the top, clear of the on-screen keyboard. At the
- * bottom, iOS pans the page to reveal the field while the sheet moves up too,
- * which makes it jump every time the keyboard opens or closes.
+ * Cards to type in float in the middle of the space above the on-screen
+ * keyboard. Their place depends on the screen only (svh ignores the keyboard):
+ * at the bottom, iOS pans the page to reveal the field while the card moves up
+ * too, which makes it jump every time the keyboard opens or closes.
  */
 #editor,
 #listDialog {
-  margin: 0 auto auto;
-  border-radius: 0 0 26px 26px;
-  padding: calc(20px + env(safe-area-inset-top)) 20px 20px;
+  --top: calc(env(safe-area-inset-top) + clamp(16px, 40svh - 210px, 112px));
+  width: calc(100% - 32px);
+  max-width: 480px;
+  margin: var(--top) auto auto;
+  max-height: calc(var(--visible-height, 100dvh) - var(--top) - 12px);
+  padding: 18px;
+  border-radius: 28px;
+  box-shadow: 0 2px 6px #0b3d2a1f, 0 24px 60px #0b3d2a52;
 }
 
 #editor[open],
 #listDialog[open] {
-  animation-name: sheet-down;
+  animation: card-in 0.26s cubic-bezier(0.2, 0.9, 0.3, 1.15);
 }
 
 #editor::before,
@@ -55,9 +61,16 @@ dialog::before {
   content: none;
 }
 
-@keyframes sheet-down {
+#editor::backdrop,
+#listDialog::backdrop {
+  background: #0a1f1673;
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+}
+
+@keyframes card-in {
   from {
-    transform: translateY(-40px);
+    transform: scale(0.94);
     opacity: 0;
   }
 }
@@ -83,13 +96,33 @@ h2 {
 #listName {
   display: block;
   width: 100%;
-  margin-bottom: 12px;
-  font: 400 1.0625rem var(--product-font);
-  padding: 16px;
-  border-radius: 12px;
-  border: 1px solid transparent;
+  margin-bottom: 10px;
+  font: 500 1.25rem var(--product-font);
+  padding: 15px 16px;
+  border-radius: 16px;
+  border: 2px solid transparent;
   background: var(--field);
   color: var(--ink);
+  caret-color: var(--act);
+}
+
+#entry::placeholder,
+#listName::placeholder {
+  color: var(--mute);
+  opacity: 1;
+}
+
+#entry:focus,
+#listName:focus {
+  outline: none;
+  border-color: var(--act);
+  background: var(--card);
+}
+
+#editor .row button,
+#listDialog .row button {
+  min-height: 52px;
+  border-radius: 16px;
 }
 
 .file {
@@ -97,8 +130,15 @@ h2 {
   display: flex;
   align-items: center;
   justify-content: center;
+  gap: 8px;
   position: relative;
   border: 1px dashed var(--mute);
+  border-radius: 16px;
+}
+
+.file svg {
+  flex: none;
+  color: var(--act);
 }
 
 .file input {
