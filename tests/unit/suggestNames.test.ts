@@ -1,6 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { LANGUAGES } from '../../src/i18n';
+import { ProductDictionary } from '../../src/media/ProductDictionary';
 import { suggestNames } from '../../src/names/suggestNames';
 
 const suggest = (
@@ -20,9 +21,16 @@ describe('suggesting names', () => {
   });
 
   it('forgives accents, Turkish dots and capitals', () => {
-    expect(names('cilek', 'tr')).toEqual(['Çilek']);
+    expect(names('cilek', 'tr')[0]).toBe('Çilek');
     expect(names('ISP', 'tr')).toEqual(['Ispanak']);
     expect(names('inc', 'tr')).toEqual(['İncir', 'Kuru incir']);
+  });
+
+  it('puts a plain name before the longer ones that begin with it', () => {
+    expect(names('çik', 'tr')[0]).toBe('Çikolata');
+    expect(names('choc', 'en')[0]).toBe('Chocolate');
+    expect(names('choc', 'nl')[0]).toBe('Chocolade');
+    expect(names('チョコ', 'ja')[0]).toBe('チョコレート');
   });
 
   it('waits for the second letter, but not in Japanese', () => {
@@ -56,13 +64,28 @@ describe('suggesting names', () => {
     expect(names('pe', 'tr', { own, onList: ['Peçete'], limit: 2 })).toEqual(own);
   });
 
+  it('knows which product every name means, to find its pictures', async () => {
+    const dictionary = new ProductDictionary();
+    const lines = readFileSync('src/names/products.txt', 'utf8').trim().split('\n');
+    const unknown: string[] = [];
+    for (const line of lines.filter((each) => !each.startsWith('#'))) {
+      for (const [column, entries] of line.split('|').entries()) {
+        for (const entry of entries.split(',').filter(Boolean)) {
+          const name = entry.split('=')[0] as string;
+          if (!(await dictionary.find(name, LANGUAGES[column] as string))) unknown.push(name);
+        }
+      }
+    }
+    expect(unknown).toEqual([]);
+  });
+
   it('has a well-formed list of products', () => {
     const lines = readFileSync('src/names/products.txt', 'utf8').trim().split('\n');
     const rows = lines.filter((line) => !line.startsWith('#')).map((line) => line.split('|'));
     expect(rows.filter((row) => row.length !== LANGUAGES.length)).toEqual([]);
     LANGUAGES.forEach((language, column) => {
       const all = rows.flatMap((row) => row[column]?.split(',') ?? []).filter(Boolean);
-      expect(all.length).toBeGreaterThan(500);
+      expect(all.length).toBeGreaterThan(900);
       expect(all.filter((name) => name !== name.trim() || name.length > 40)).toEqual([]);
       const twice = all.filter((name, i) => all.indexOf(name) !== i);
       expect(twice, language).toEqual([]);

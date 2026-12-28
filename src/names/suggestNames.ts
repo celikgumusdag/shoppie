@@ -63,7 +63,20 @@ export function suggestNames(options: {
   // What is on the list was collected first, but takes its place among your other names.
   const place = ({ name }: NameSuggestion) => usual.get(foldName(name)) ?? usual.size;
   for (const rank of [ranks[0], ranks[2]]) rank?.sort((a, b) => place(a) - place(b));
+  for (const rank of [ranks[1], ranks[3]]) if (rank) shortNamesFirst(rank);
   return ranks.flat().slice(0, options.limit);
+}
+
+/** Moves a name before the longer ones that begin with it: chocolate, chocolate milk. */
+function shortNamesFirst(names: NameSuggestion[]): void {
+  const keys = names.map(({ name }) => foldName(name));
+  for (let i = 1; i < names.length; i++) {
+    const key = keys[i] as string;
+    const longer = keys.findIndex((each, place) => place < i && each.startsWith(key));
+    if (longer < 0) continue;
+    names.splice(longer, 0, ...names.splice(i, 1));
+    keys.splice(longer, 0, ...keys.splice(i, 1));
+  }
 }
 
 function productsIn(language: string): Candidate[] {

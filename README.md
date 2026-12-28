@@ -86,7 +86,8 @@ Make a list for the kitchen, one for cleaning, and so on, with pictures if you l
 - Accents are optional ("cilek" finds "Çilek"), and Japanese names are found by their sound.
 - It works without a connection. What you added before stays on your device.
 
-To add a product, edit [`src/names/products.txt`](src/names/products.txt).
+To add a product, edit [`src/names/products.txt`](src/names/products.txt), and
+`scripts/data/groceries.txt` for its pictures (see below).
 
 ### Pictures
 

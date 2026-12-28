@@ -3,12 +3,12 @@
 Apple|apple,apples|appel,appels|elma|りんご,林檎
 Banana|banana,bananas|banaan,bananen|muz|バナナ
 Orange (fruit)|orange,oranges|sinaasappel,sinaasappels|portakal|オレンジ
-Lemon|lemon,lemons|citroen,citroenen|limon|レモン,檸檬
+Lemon|lemon,lemons|citroen,citroenen|limon,Limon suyu|レモン,檸檬,レモン汁
 Strawberry|strawberry,strawberries|aardbei,aardbeien|çilek|いちご,苺
 Grape|grape,grapes|druif,druiven|üzüm|ぶどう,葡萄
 Pear|pear,pears|peer,peren|armut|洋梨,洋なし,西洋梨
 Peach|peach,peaches|perzik,perziken|şeftali|桃,もも
-Cherry|cherry,cherries|kers,kersen|kiraz|さくらんぼ,チェリー
+Cherry|cherry,cherries|kers,kersen,Kersensap|kiraz,Vişne suyu|さくらんぼ,チェリー
 Watermelon|watermelon|watermeloen|karpuz|すいか,西瓜
 Melon|melon|meloen|kavun|メロン
 Pineapple|pineapple|ananas|ananas|パイナップル,パイン
@@ -34,11 +34,11 @@ Broccoli|broccoli|broccoli|brokoli|ブロッコリー
 Cauliflower|cauliflower|bloemkool|karnabahar|カリフラワー
 Cabbage|cabbage|kool,witte kool|lahana|キャベツ
 Leek|leek|prei|pırasa|リーキ,西洋ねぎ,ポロねぎ
-Agaricus bisporus|mushroom,mushrooms|champignon,champignons,paddenstoelen|mantar|マッシュルーム
+Agaricus bisporus|mushroom,mushrooms,Portobello mushrooms|champignon,champignons,paddenstoelen,Portobello's|mantar,Portobello mantarı|マッシュルーム,ポートベロー
 Parsley|parsley|peterselie|maydanoz|パセリ
 Ginger|ginger|gember|zencefil|しょうが,生姜
-Sweet corn|corn,sweet corn|mais|mısır|とうもろこし,コーン,スイートコーン
-Lentil|lentils,lentil|linzen|mercimek|レンズ豆
+Sweet corn|corn,sweet corn,Canned corn|mais,Mais in blik|mısır,Konserve mısır|とうもろこし,コーン,スイートコーン,コーン缶
+Lentil|lentils,lentil,Red lentils,Green lentils|linzen,Rode linzen,Groene linzen|mercimek,Kırmızı mercimek,Yeşil mercimek|レンズ豆
 Chickpea|chickpeas,chickpea|kikkererwten|nohut|ひよこ豆
 Bean|beans,bean|bonen|fasulye,kuru fasulye|豆,いんげん豆
 Rice|rice|rijst|pirinç|米,お米,白米
@@ -53,40 +53,40 @@ Olive oil|olive oil|olijfolie|zeytinyağı|オリーブオイル,オリーブ油
 Sunflower oil|sunflower oil|zonnebloemolie|ayçiçek yağı,sıvı yağ|ひまわり油
 Vinegar|vinegar|azijn|sirke|酢,お酢
 Honey|honey|honing|bal|はちみつ,蜂蜜,ハチミツ
-Fruit preserves|jam|jam|reçel|ジャム
+Fruit preserves|jam,Strawberry jam|jam|reçel,Çilek reçeli|ジャム
 Peanut butter|peanut butter|pindakaas|fıstık ezmesi|ピーナッツバター
 Chocolate|chocolate|chocolade|çikolata|チョコレート,チョコ
 Cookie|cookies,cookie,biscuits,biscuit|koekjes,koekje|bisküvi,kurabiye|クッキー,ビスケット
 Potato chip|chips,crisps,potato chips|chips|cips,patates cipsi|ポテトチップス,ポテチ
 Ice cream|ice cream|ijs,roomijs|dondurma|アイスクリーム,アイス
-Cake|cake|taart,cake|pasta tatlısı,kek|ケーキ
+Cake|cake|taart,cake|pasta tatlısı,kek,Pasta|ケーキ
 Nut (food)|nuts|noten|kuruyemiş|ナッツ,ミックスナッツ
 Walnut|walnut,walnuts|walnoot,walnoten|ceviz|くるみ,胡桃
 Hazelnut|hazelnut,hazelnuts|hazelnoot,hazelnoten|fındık|ヘーゼルナッツ
 Almond|almond,almonds|amandel,amandelen|badem|アーモンド
 Q1621080|olives,olive|olijven,olijf|zeytin|オリーブ
-Milk|milk|melk|süt|牛乳,ミルク
-Yogurt|yogurt,yoghurt|yoghurt|yoğurt|ヨーグルト
+Milk|milk|melk,Lactosevrije melk|süt,Tam yağlı süt,Laktozsuz süt|牛乳,ミルク
+Yogurt|yogurt,yoghurt,Fruit yogurt|yoghurt,Vruchtenyoghurt|yoğurt,Meyveli yoğurt|ヨーグルト,フルーツヨーグルト
 Cheese|cheese|kaas|peynir|チーズ
 Feta|feta|feta|beyaz peynir|フェタ,フェタチーズ
 Butter|butter|boter,roomboter|tereyağı|バター
-Cream|cream|room,slagroom|krema|クリーム,生クリーム
-Ayran|ayran|ayran|ayran|アイラン
+Cream|cream,Cooking cream|room,slagroom|krema,Yemeklik krema|クリーム,生クリーム
+Ayran|ayran|ayran|ayran,Yayık ayranı|アイラン
 Eggs as food|eggs,egg|eieren,ei|yumurta|卵,玉子,たまご
-Chicken as food|chicken|kip|tavuk|鶏肉,とり肉,チキン
+Chicken as food|chicken,Chicken breast,Chicken thighs|kip,Kipfilet,Kippendijen|tavuk,Tavuk göğsü,Tavuk but|鶏肉,とり肉,チキン,鶏むね肉,鶏もも肉
 Turkey as food|turkey|kalkoen|hindi|七面鳥,ターキー
-Beef|beef|rundvlees|dana eti,sığır eti|牛肉
+Beef|beef,Stewing beef|rundvlees,Runderlappen|dana eti,sığır eti,Kuşbaşı et|牛肉
 Ground meat|ground beef,minced meat,mince|gehakt|kıyma|ひき肉,挽肉,挽き肉
-Lamb and mutton|lamb|lamsvlees|kuzu eti|ラム肉,羊肉
+Lamb and mutton|lamb,Lamb chops|lamsvlees,Lamskoteletten|kuzu eti,Kuzu pirzola|ラム肉,羊肉,ラムチョップ,マトン
 Sausage|sausage,sausages|worst,worstjes|sosis|ソーセージ,ウインナー
 Sujuk|sucuk|sucuk|sucuk|スジュク
 Fish as food|fish|vis|balık|魚
 Salmon as food|salmon|zalm|somon|鮭,サーモン,しゃけ
-Tuna|tuna|tonijn|ton balığı|ツナ,マグロ,まぐろ,鮪
+Tuna|tuna|tonijn,Tonijn in blik|ton balığı,Konserve ton balığı|ツナ,マグロ,まぐろ,鮪,ツナ缶
 Shrimp and prawn as food|shrimp,prawns|garnalen|karides|えび,海老,エビ
-Coffee|coffee|koffie|kahve|コーヒー,珈琲
+Coffee|coffee,Ground coffee|koffie,Gemalen koffie|kahve,Filtre kahve|コーヒー,珈琲
 Tea|tea|thee|çay|紅茶,お茶
-Bottled water|water|water|su|水,ミネラルウォーター
+Bottled water|water,Still water|water|su,Damacana su|水,ミネラルウォーター
 Orange juice|orange juice|sinaasappelsap,jus d'orange|portakal suyu|オレンジジュース
 Apple juice|apple juice|appelsap|elma suyu|りんごジュース,アップルジュース
 Cola|cola|cola|kola|コーラ
@@ -95,7 +95,7 @@ Wine|wine|wijn|şarap|ワイン
 Ketchup|ketchup|ketchup|ketçap|ケチャップ
 Mayonnaise|mayonnaise|mayonaise|mayonez|マヨネーズ
 Tomato paste|tomato paste|tomatenpuree|salça,domates salçası|トマトペースト
-Pizza|pizza|pizza|pizza|ピザ
+Pizza|pizza,Frozen pizza|pizza,Diepvriespizza|pizza,Dondurulmuş pizza|ピザ,冷凍ピザ
 Soup|soup|soep|çorba|スープ
 Toilet paper|toilet paper|toiletpapier,wc papier|tuvalet kağıdı|トイレットペーパー
 Paper towel|paper towel,paper towels|keukenpapier,keukenrol|kağıt havlu|キッチンペーパー,ペーパータオル
@@ -107,20 +107,20 @@ Toothbrush|toothbrush|tandenborstel|diş fırçası|歯ブラシ
 Deodorant|deodorant|deodorant|deodorant|デオドラント
 Laundry detergent|detergent,laundry detergent|wasmiddel,waspoeder|deterjan,çamaşır deterjanı|洗濯洗剤,洗剤
 Dishwashing liquid|dish soap,dishwashing liquid|afwasmiddel|bulaşık deterjanı|食器用洗剤,台所用洗剤
-Dishwasher detergent|dishwasher tablets|vaatwastabletten|bulaşık tableti,bulaşık makinesi tableti|食洗機用洗剤
+Dishwasher detergent|dishwasher tablets,Rinse aid|vaatwastabletten,Glansspoelmiddel|bulaşık tableti,bulaşık makinesi tableti,Bulaşık parlatıcısı|食洗機用洗剤
 Bleach|bleach|bleek,bleekmiddel|çamaşır suyu|漂白剤
-Sponge (tool)|sponge,sponges|spons,sponsjes|sünger|スポンジ
+Sponge (tool)|sponge,sponges|spons,sponsjes|sünger,Bulaşık süngeri|スポンジ
 Bin bag|trash bags,garbage bags|vuilniszakken|çöp poşeti,çöp torbası|ゴミ袋,ごみ袋
 Diaper|diapers,nappies|luiers,luier|bebek bezi|おむつ,オムツ,紙おむつ
 AA battery|batteries,battery|batterijen,batterij|pil|電池,乾電池
 LED lamp|light bulb|gloeilamp,lamp|ampul|電球
 Candle|candle,candles|kaars,kaarsen|mum|ろうそく,キャンドル
-Cat food|cat food|kattenvoer|kedi maması|キャットフード
+Cat food|cat food,Wet cat food,Cat snacks|kattenvoer,Natvoer kat,Kattensnacks|kedi maması,Yaş kedi maması,Kedi ödülü|キャットフード,猫のおやつ
 Dog food|dog food|hondenvoer|köpek maması|ドッグフード
 Celery|celery|selderij,bleekselderij|kereviz sapı|セロリ
-Beetroot|beetroot,beet,beets|biet,bieten,rode biet|pancar|ビーツ
+Beetroot|beetroot,beet,beets|biet,bieten,rode biet,Rode bieten|pancar|ビーツ
 Pumpkin|pumpkin|pompoen|bal kabağı|かぼちゃ,南瓜
-Radish|radish,radishes|radijs,radijzen|turp|ラディッシュ,二十日大根
+Radish|radish,radishes|radijs,radijzen,Radijsjes|turp|ラディッシュ,二十日大根
 Mandarin orange|mandarin,mandarins,tangerine|mandarijn,mandarijnen|mandalina|みかん,マンダリン
 Lime (fruit)|lime,limes|limoen,limoenen|misket limonu,lime|ライム
 Plum|plum,plums|pruim,pruimen|erik|プラム,すもも
@@ -133,13 +133,13 @@ Basil|basil|basilicum|fesleğen|バジル
 Mentha|mint|munt|nane|ミント
 Dill|dill|dille|dereotu|ディル
 Arugula|arugula,rocket|rucola|roka|ルッコラ
-Scallion|spring onion,spring onions,scallion|lente ui,bosui|yeşil soğan,taze soğan|ねぎ,ネギ,葱,長ねぎ,青ねぎ
+Scallion|spring onion,spring onions,scallion|lente ui,bosui,Lente-uitjes|yeşil soğan,taze soğan|ねぎ,ネギ,葱,長ねぎ,青ねぎ
 Oat|oats,oatmeal|havermout,haver|yulaf,yulaf ezmesi|オートミール,オーツ麦
-Breakfast cereal|cereal,cornflakes|ontbijtgranen,cornflakes|mısır gevreği|シリアル,コーンフレーク
-Semolina|semolina|griesmeel|irmik|セモリナ
+Breakfast cereal|cereal,cornflakes,Breakfast cereal|ontbijtgranen,cornflakes|mısır gevreği,Kahvaltılık gevrek|シリアル,コーンフレーク
+Semolina|semolina|griesmeel|irmik|セモリナ,セモリナ粉
 Noodle|noodles,noodle|noedels,mie|erişte,noodle|麺,ヌードル
 Tofu|tofu|tofu|tofu|豆腐
-Tahini|tahini|tahin|tahin|タヒニ
+Tahini|tahini|tahin|tahin|タヒニ,練りごま
 Mustard (condiment)|mustard|mosterd|hardal|マスタード,からし
 Peanut|peanut,peanuts|pinda,pinda's|yer fıstığı|ピーナッツ,落花生
 Pistachio|pistachio,pistachios|pistache,pistachenoten|antep fıstığı,fıstık|ピスタチオ
@@ -160,9 +160,9 @@ Steak|steak|biefstuk|biftek|ステーキ
 Orange soft drink|orange soda,fanta|sinas|gazoz,portakallı gazoz|オレンジソーダ,ファンタ
 Lemonade|lemonade|limonade|limonata|レモネード
 Hand sanitizer|hand sanitizer|handgel|el dezenfektanı,dezenfektan|手指消毒液,ハンドサニタイザー
-Razor|razor,razors|scheermes,scheermesjes|tıraş bıçağı|カミソリ,かみそり,剃刀
+Razor|razor,razors|scheermes,scheermesjes,Scheerapparaat|tıraş bıçağı,Tıraş makinesi|カミソリ,かみそり,剃刀,シェーバー
 Sanitary napkin|sanitary pads,pads|maandverband|ped,hijyenik ped|生理用ナプキン,ナプキン
-Wet wipe|wet wipes,baby wipes|vochtige doekjes,billendoekjes|ıslak mendil|ウェットティッシュ,おしりふき
+Wet wipe|wet wipes,baby wipes|vochtige doekjes,billendoekjes|ıslak mendil,Islak bebek mendili|ウェットティッシュ,おしりふき
 Aluminium foil|aluminum foil,aluminium foil,tin foil|aluminiumfolie|alüminyum folyo,folyo|アルミホイル
 Plastic wrap|plastic wrap,cling film|vershoudfolie,huishoudfolie|streç film|ラップ,食品用ラップ
 Parchment paper|baking paper,parchment paper|bakpapier|pişirme kağıdı,yağlı kağıt|クッキングシート,オーブンシート
@@ -170,7 +170,7 @@ Fabric softener|fabric softener|wasverzachter|yumuşatıcı|柔軟剤
 Cat litter|cat litter|kattenbakvulling|kedi kumu|猫砂
 Baking powder|baking powder|bakpoeder|kabartma tozu|ベーキングパウダー
 Yeast|yeast|gist|maya|イースト,ドライイースト
-French fries|fries,french fries|friet,patat|patates kızartması|フライドポテト
+French fries|fries,french fries|friet,patat|patates kızartması,Parmak patates|フライドポテト
 Q235169||||味噌,みそ
 Q229385||||醤油,しょうゆ
 Q201565||||海苔,のり
@@ -205,3 +205,708 @@ Q13393||||おにぎり
 Q40802||||カニ,かに
 Q1311395||||ホタテ,ほたて
 Q107411||||牡蠣,カキ
+Sliced bread|Toast bread|||食パン
+Napkin|Napkins|Servetten||
+Cranberry|||Kızılcık|
+Persimmon|||Trabzon hurması|
+Passiflora edulis|||Çarkıfelek|パッションフルーツ
+Morus (plant)|Mulberries|Moerbeien|Dut|桑の実
+Frozen food|Frozen fruit|Diepvriesfruit|Dondurulmuş meyve|冷凍フルーツ
+Vegetable|Vegetables|Groente|Sebze|
+Red cabbage|Red cabbage|Rode kool|Kırmızı lahana|紫キャベツ
+Coriander|Cilantro|||パクチー
+Chives|Chives|Bieslook|Frenk soğanı|チャイブ
+Red onion||||赤玉ねぎ
+Shallot|||Arpacık soğan|
+Cherry tomato|||Çeri domates|
+Chili pepper||Rode pepers||
+Capsicum annuum|Pointed peppers||Çarliston biber,Kapya biber|
+Okra|||Bamya|
+Asparagus|||Kuşkonmaz|
+Chicory|Chicory|||チコリー
+Chard||||スイスチャード
+Portulaca oleracea|Purslane|Postelein|Semizotu|
+Bean sprout|Bean sprouts||Fasulye filizi|
+Iceberg lettuce|||Göbek marul|
+Salad|Salad|Salade|Salata|サラダ
+Frozen vegetables|Frozen vegetables|Diepvriesgroente|Dondurulmuş sebze|冷凍野菜
+Garlic powder||Knoflookpoeder||
+Whole wheat bread|Whole wheat bread|Volkorenbrood|Tam buğday ekmeği|全粒粉パン
+White bread|White bread|||
+Brown bread|Brown bread||Kepekli ekmek|
+Toast (food)||Toastbrood|Tost ekmeği|
+Pita|Turkish bread|Turks brood,Pitabroodjes|Pide,Pita ekmeği|
+Bread roll|||Sandviç ekmeği|
+Bun|Hamburger buns|Hamburgerbroodjes|Hamburger ekmeği|ハンバーガーバンズ
+Tortilla|Tortillas|||
+Lavash|||Lavaş|
+Flatbread||Platbrood||
+Yufka|||Yufka|
+Bagel|Bagels|||
+Açma|||Açma|
+Crispbread|||Kıtır ekmek|
+Pekmez|||Pekmez|
+Rusk|||Peksimet|
+Bread crumbs|||Galeta unu|
+Cracker (food)|Crackers|Crackers|Kraker|クラッカー
+Puffed rice|Rice cakes|Rijstwafels|Pirinç patlağı|
+Senbei||||せんべい
+Granola||Granola|Granola|グラノーラ
+Pancake|Pancakes,Pancake mix|Pannenkoekenmix|Pankek,Pankek karışımı|パンケーキ,ホットケーキミックス
+Sprinkles||Hagelslag|Çikolata granülü|チョコスプレー
+Processed cheese|Sliced cheese|Plakjes kaas,Smeltkaas|Dilimli peynir,Eritme peyniri,Üçgen peynir|スライスチーズ
+Grated cheese||Geraspte kaas|Rendelenmiş peynir|とろけるチーズ
+Parmesan|||Parmesan|パルメザンチーズ
+Cream cheese||Smeerkaas|Krem peynir|
+Cottage cheese||Hüttenkäse||
+Lor (cheese)|||Lor peyniri|
+Goat cheese||||ヤギのチーズ
+Halloumi||||ハルミチーズ
+String cheese|String cheese|Kaassticks||さけるチーズ
+Dil peyniri|||Dil peyniri|
+Ricotta||||リコッタチーズ
+Mascarpone|||Maskarpon|
+Whipped cream|Whipping cream|Verse slagroom|Sıvı krema|
+Sour cream|Sour cream|Zure room|Ekşi krema|サワークリーム
+Crème fraîche||Crème fraîche||
+Strained yogurt||Griekse yoghurt|Süzme yoğurt|
+Vla||Vla||
+Pudding|||Puding|
+Crème caramel||||プリン
+Skimmed milk|||Yağsız süt|低脂肪乳
+Chocolate milk|Chocolate milk||Çikolatalı süt|
+Condensed milk|Condensed milk|Gecondenseerde melk|Yoğunlaştırılmış süt|練乳
+Oat milk|||Yulaf sütü|オーツミルク
+Almond milk|Almond milk|Amandelmelk|Badem sütü|
+Coconut milk|||Hindistan cevizi sütü|
+Margarine|||Margarin|
+Buffalo wing|Chicken wings|Kippenvleugels|Tavuk kanat|手羽先
+Roast chicken|Whole chicken|Hele kip|Bütün tavuk|
+Chicken nugget|||Tavuk nugget|
+Pork chop|Pork chops|Karbonades||
+Pork loin||||豚ロース
+Pork belly||Speklap||豚バラ肉
+Meat|Meat|Vlees|Et|肉
+Meatball||Gehaktballen||
+Kofta|||Köfte|
+Hamburger|||Hamburger|
+Hamburg steak||||ハンバーグ
+Duck as food||Eend||
+Rookworst|Smoked sausage|Rookworst||
+Pastrami|Pastrami|Pastrami||パストラミ
+Pastirma|||Pastırma|
+Lunch meat|Cold cuts|Vleeswaren|Şarküteri|
+Liver (food)||Lever|Ciğer|レバー
+Doner kebab||Döner|Döner|ケバブ
+Smoked salmon|Smoked salmon|Gerookte zalm|Somon füme|スモークサーモン
+Cod||||たら
+Herring|||Ringa|
+Sardine||Sardines||
+European bass|Sea bass|Zeebaars|Levrek|
+Japanese sea bass||||すずき
+Gilt-head bream|Sea bream|Dorade|Çipura|
+Pagrus major||||鯛
+Squid as food||Inktvis||
+Octopus as food||Octopus|Ahtapot|
+Fish finger|||Balık kroket|
+Fried fish||||フィッシュフライ
+Tempeh||Tempé|Tempeh|
+Falafel|||Falafel|
+Veggie burger||Vegaburgers|Vejetaryen burger|
+Hummus||Hummus||
+Macaroni|Macaroni|Macaroni|Dirsek makarna|
+Penne|||Kalem makarna|
+Lasagna|Lasagna sheets|Lasagnebladen||
+Vermicelli|Vermicelli|Vermicelli|Şehriye|
+Tortellini||Tortellini||餃子
+Manti (food)|||Mantı|
+Basmati|||Basmati pirinç|
+Brown rice|||Esmer pirinç|
+Arborio rice|Risotto rice|Risottorijst|Risotto pirinci|
+Sushi|Sushi|Sushirijst,Sushi|Suşi pirinci,Suşi|
+Rice vinegar||||寿司酢
+Navy bean|White beans|Witte bonen||白いんげん豆
+Kidney bean|Kidney beans|Kidneybonen||
+Cranberry bean|||Barbunya|
+Black turtle bean|||Siyah fasulye|
+Kuromame||||黒豆
+Pilaki|||Barbunya pilaki|
+Pinto bean|Brown beans|Bruine bonen||
+Split pea|||Kırık bezelye|
+Corn starch||Maïzena||
+Cornmeal|Corn flour||Mısır unu|
+Sodium bicarbonate||Baksoda|Karbonat|重曹
+Vanilla sugar|||Şekerli vanilin|
+Vanilla extract||||バニラエッセンス
+Powdered sugar|||Pudra şekeri|
+Brown sugar|||Esmer şeker|黒糖
+Sugar cube|||Küp şeker|
+Sugar substitute|Sweetener|Zoetstof||
+Gelatin|Gelatin|Gelatine|Jelatin|ゼラチン
+Baking chocolate|Baking chocolate|Bakchocolade|Kuvertür çikolata|
+Chocolate bar|Chocolate bar|Chocoladereep|Tablet çikolata|板チョコ
+Puff pastry|Puff pastry|Bladerdeeg|Milföy hamuru|パイシート
+Filo|Phyllo dough|Filodeeg|Baklavalık yufka|
+Cooking oil|Frying oil|Bakolie,Frituurolie|Kızartma yağı|揚げ油
+Balsamic vinegar|||Balzamik sirke|
+Apple cider vinegar||Appelazijn|Elma sirkesi|
+Pomegranate molasses|Pomegranate molasses|Granaatappelmelasse|Nar ekşisi|
+Paprika|Paprika powder||Toz biber|パプリカパウダー
+Crushed red pepper||Chilivlokken|Pul biber|一味唐辛子
+Curry powder|||Köri|
+Oregano|||Oregano|
+Bay leaf||Laurierblaadjes|Defne yaprağı|
+Clove||Kruidnagel|Karanfil|
+Nigella sativa|Nigella seeds|Nigellazaad|Çörek otu|
+Bouillon cube|||Et bulyon,Tavuk bulyon|コンソメ
+Salça|Pepper paste|Paprikapasta|Biber salçası|
+Canned tomato||Tomatenblokjes|Konserve domates|トマト缶
+Tomato sauce|Pasta sauce|Pastasaus|Makarna sosu|パスタソース
+Pesto||Pesto|Pesto|ジェノベーゼ
+Sweet soy sauce|Sweet soy sauce|||
+Peanut sauce|Peanut sauce|Pindasaus|Fıstık sosu|
+Hot sauce||Hete saus||
+Chili sauce|||Biber sosu|
+Sambal||Sambal||
+Doubanjiang||||豆板醤
+Barbecue sauce|Barbecue sauce|Barbecuesaus|Barbekü sosu|焼肉のたれ
+Garlic sauce|Garlic sauce|Knoflooksaus|Sarımsaklı sos|
+Salad dressing|Salad dressing|Dressing|Salata sosu|
+Fritessaus|Fries sauce|Frietsaus||
+Pickled cucumber|Pickles|Augurken||
+Pickling|||Turşu|
+Tsukemono||||ピクルス,漬物
+Sauerkraut|||Lahana turşusu|
+Caper|||Kapari|ケッパー
+Sun-dried tomato||Zongedroogde tomaten|Kuru domates|
+Instant noodles|||Hazır noodle|
+Stroopwafel|Syrup waffles|||
+Maple syrup|Maple syrup||Akçaağaç şurubu|
+Chocolate spread|Chocolate spread|Chocoladepasta|Kakaolu fındık kreması|チョコクリーム
+Tortilla chip|||Mısır cipsi|
+Pine nut|||Çam fıstığı|松の実
+Sunflower seed|||Ay çekirdeği|
+Chia seed|||Chia tohumu|
+Flax||||亜麻仁
+Dried apricot|Dried apricots|Gedroogde abrikozen|Kuru kayısı|ドライアプリコット
+Dried fruit|Dried figs,Dried fruit|Gedroogde vijgen,Gedroogd fruit|Kuru incir,Kuru meyve|ドライフルーツ
+Liquorice (confectionery)||Drop||
+Liquorice|||Meyan kökü|
+Gummy bear|Gummy bears|Gombeertjes||
+Marshmallow|||Marşmelov|
+Granola bar|||Müsli bar|
+Protein bar||Eiwitrepen|Protein bar|
+Birthday cake|Birthday cake|Verjaardagstaart|Doğum günü pastası|誕生日ケーキ
+Muffin|||Muffin|
+Doughnut|Donuts|Donuts|Donut|ドーナツ
+Turkish delight||Turks fruit|Lokum|
+Baklava||Baklava|Baklava|
+Ice pop|Popsicles,Ice lollies||Buzlu dondurma|
+Ice cube|Ice cubes|IJsblokjes||
+Dough|Pizza dough|Pizzadeeg|Pizza hamuru|ピザ生地
+Börek||Börek|Börek|
+Croquette|||Kroket|
+Korokke||||コロッケ
+Frikandel|Deep-fried snacks|Frikandellen||
+Spring roll||Loempia's|Çin böreği|
+Tomato juice|Tomato juice||Domates suyu|
+Juice|Fruit juice|Vruchtensap||ジュース
+Soft drink||Frisdrank|Gazlı içecek|
+Iced tea|Iced tea|IJsthee||
+Tonic water|Tonic|Tonic|Tonik|
+Energy drink|Energy drink|Energiedrank||
+Sports drink|Sports drink|Sportdrank|Sporcu içeceği|スポーツドリンク
+Coffee bean|||Çekirdek kahve|
+Turkish coffee|Turkish coffee|Turkse koffie|Türk kahvesi|
+Single-serve coffee container|Coffee capsules,Coffee pods|Koffiecups,Koffiepads|Kapsül kahve|コーヒーカプセル
+Coffee filter|||Kahve filtresi|
+Non-dairy creamer|Coffee creamer||Kahve kreması|コーヒーフレッシュ
+Herbal tea|Herbal tea||Bitki çayı|
+Chamomile|Chamomile tea|Kamillethee|Papatya çayı|カモミールティー
+Tilia|Linden tea|Lindethee|Ihlamur|
+Non-alcoholic beer|||Alkolsüz bira|ノンアルコールビール
+Prosecco||Prosecco||
+Whisky|||Viski|
+Vodka|||Votka|
+Rum|Rum|||
+Rakı|||Rakı|
+Soap dispenser|Hand soap|Handzeep|Sıvı sabun|ハンドソープ
+Shower gel|Shower gel||Duş jeli|
+Hair conditioner|Conditioner|Conditioner|Saç kremi|リンス
+Dental floss||Flosdraad|Diş ipi|
+Perfume|Perfume|Parfum|Parfüm|香水
+Moisturizer|Hand cream,Face cream,Diaper cream|Handcrème,Gezichtscrème,Billencrème|El kremi,Yüz kremi,Pişik kremi|ハンドクリーム,フェイスクリーム
+Lotion|Body lotion|Bodylotion|Vücut losyonu|ボディローション
+Lip balm|Lip balm||Dudak kremi|
+Hair gel|Hair gel|Haargel|Saç jölesi|ヘアジェル
+Hair coloring|Hair dye|Haarverf|Saç boyası|ヘアカラー
+Cleanser|Makeup remover|Make-upremover|Makyaj temizleyici|メイク落とし
+Cotton pad|Cotton pads|Wattenschijfjes|Makyaj pamuğu|コットン
+Cotton swab|||Kulak çubuğu|
+Cotton|Cotton wool||Pamuk|脱脂綿
+Acetone||Aceton||
+Tampon|||Tampon|
+Pantyliner|Panty liners|Inlegkruisjes|Günlük ped|おりものシート
+Infant formula||Flesvoeding|Devam sütü|
+Baby food|||Kavanoz mama|離乳食
+Baby shampoo|Baby shampoo|Babyshampoo|Bebek şampuanı|ベビーシャンプー
+Adhesive bandage||Pleisters|Yara bandı|絆創膏
+Vitamin|Vitamins|Vitamines|Vitamin|ビタミン剤
+Surgical mask|Face masks|Mondkapjes|Maske|マスク
+Stain removal|Stain remover|Vlekkenverwijderaar|Leke çıkarıcı|染み抜き
+Dishwasher salt|Dishwasher salt|Vaatwaszout|Bulaşık makinesi tuzu|
+Cleaning agent|All-purpose cleaner,Bathroom cleaner,Floor cleaner,Degreaser|Allesreiniger,Badkamerreiniger,Vloerreiniger,Ontvetter|Yüzey temizleyici,Banyo temizleyici,Yer temizleyici,Yağ çözücü|住居用洗剤,お風呂用洗剤,床用洗剤,油汚れ用洗剤
+Glass cleaner|Glass cleaner|Glasreiniger|Cam temizleyici|ガラスクリーナー
+Toilet cleaner|Toilet cleaner|Toiletreiniger|Tuvalet temizleyici|
+Drain cleaner|Drain cleaner||Lavabo açıcı|パイプクリーナー
+Descaling agent|Descaler,Limescale remover|Ontkalker,Kalkreiniger|Kireç çözücü,Kireç sökücü|
+Air freshener|Air freshener|Luchtverfrisser|Oda kokusu|消臭剤
+Dishcloth|Cleaning cloths|Schoonmaakdoekjes|Temizlik bezi|
+Microfiber|Microfiber cloth|Microvezeldoek|Mikrofiber bez|マイクロファイバークロス
+Steel wool|Steel wool|Staalwol|Bulaşık teli|スチールウール
+Rubber glove|Rubber gloves|Huishoudhandschoenen|Bulaşık eldiveni|ゴム手袋
+Broom|Broom|Bezem|Süpürge|
+Mop|Mop|Dweil|Paspas|
+Bucket|Bucket|Emmer|Kova|
+Vacuum cleaner|Vacuum cleaner bags|Stofzuigerzakken|Elektrikli süpürge torbası|掃除機の紙パック
+Clothespin|||Mandal|
+Zipper storage bag|Freezer bags,Sandwich bags|Diepvrieszakjes,Boterhamzakjes|Buzdolabı poşeti,Kilitli poşet|フリーザーバッグ
+Plastic bag||||ポリ袋
+Paper plate|Paper plates|Kartonnen bordjes|Kağıt tabak|紙皿
+Paper cup|Paper cups|Kartonnen bekers|Kağıt bardak|紙コップ
+Drinking straw|Straws|Rietjes||
+Toothpick||Prikkers|Kürdan|つまようじ
+Skewer|Skewers|Satéprikkers|Çöp şiş|竹串
+Tealight|Tealights|Waxinelichtjes|Tealight mum|
+Match|Matches|Lucifers|Kibrit|マッチ
+Lighter|Lighter|Aansteker|Çakmak|ライター
+Charcoal|||Mangal kömürü|炭
+Firelighter|Fire starters|Aanmaakblokjes||着火剤
+Fatwood|||Çıra|
+Adhesive tape|Tape|Plakband|Bant|セロハンテープ
+Adhesive|Glue|Lijm|Yapıştırıcı|
+Cyanoacrylate|Super glue|Secondelijm|Japon yapıştırıcısı|瞬間接着剤
+Pen|||Kalem|
+Ballpoint pen||||ボールペン
+Pencil|||Kurşun kalem|
+Notebook|Notebook|Schrift|Defter|ノート
+Paper|Printer paper|Printpapier|A4 kağıt|コピー用紙
+Envelope|||Zarf|
+Postage stamp|Stamps||Pul|
+Gift wrapping|Gift wrap|Cadeaupapier|Hediye paketi|包装紙
+Greeting card|Birthday card|Verjaardagskaart|Doğum günü kartı|
+Gift|Gift|Cadeau|Hediye|プレゼント
+Balloon|||Balon|風船
+Flower|||Çiçek|
+Potting soil|Potting soil||Saksı toprağı|培養土
+Fertilizer|Plant food|Plantenvoeding|Çiçek besini|
+Seed||||種
+Insect repellent|Insect repellent|Muggenspray|Sinek kovucu|虫よけ
+Dog biscuit|Dog treats|Hondensnacks|Köpek ödülü|犬のおやつ
+Bird food|Bird seed||Kuş yemi|鳥のえさ
+Aquarium fish feed|||Balık yemi|
+Sock|||Çorap|
+Newspaper|Newspaper|Krant|Gazete|
+Magazine|Magazine|Tijdschrift|Dergi|
+Reusable shopping bag|Shopping bag|Boodschappentas|Alışveriş çantası|エコバッグ
+Nattō||||納豆
+Komatsuna||||小松菜
+Nelumbo nucifera||||れんこん
+Shimeji||||しめじ
+Enokitake||||えのき
+Grifola frondosa||||まいたけ
+Shiso||||大葉
+Myoga||||みょうが
+Sōmen||||そうめん
+Ramen||||ラーメン
+Yakisoba||||焼きそば
+Sake||||料理酒
+Shōchū||||焼酎
+Umeshu||||梅酒
+Tsuyu (sauce)||||めんつゆ
+Ponzu||||ポン酢
+Furikake||||ふりかけ
+Aburaage||||油揚げ,厚揚げ
+Chikuwa||||ちくわ
+Hanpen||||はんぺん
+Umeboshi||||梅干し
+Bento||||弁当
+Ruditapes philippinarum||||あさり
+Mentaiko||||明太子
+Red caviar||||いくら
+Whitebait||||しらす
+Barley tea||||麦茶
+Tempura||||天ぷら粉
+Okonomiyaki||||お好み焼き粉
+Snack||||お菓子
+Wagashi||||和菓子
+Chocolate truffle|Truffles|Bonbons|Truf|トリュフチョコ
+Hot chocolate|Hot chocolate|Warme chocolademelk|Sıcak çikolata|ホットチョコレート
+Chocolate chip|Chocolate chips|Chocoladedruppels|Damla çikolata|チョコチップ
+Chocolate cake|Chocolate cake|Chocoladetaart|Çikolatalı kek|
+Wafer|Wafers|Wafels||ウエハース
+Waffle|Waffles|||
+Brownie|||Browni|
+Cheesecake|Cheesecake|Kwarktaart|Cheesecake|
+Apple pie|Apple pie|Appeltaart|Elmalı turta|
+Tiramisu|||Tiramisu|
+Macaron|Macarons|Macarons|Makaron|マカロン
+Gingerbread||Ontbijtkoek|Zencefilli kurabiye|
+Speculaas|Speculoos|||
+Oliebol||Oliebollen||
+Sponge cake|Sponge cake|Biscuitdeeg|Pandispanya|カステラ
+Tart|Tart||Tart|タルト
+Jelly (fruit dessert)|Jelly|Gelatinepudding|Jöle|
+Rice pudding|Rice pudding|Rijstepap||
+Lollipop||Lolly's|Lolipop|棒付きキャンディー
+Caramel|Caramel|Karamel||
+Toffee|Toffees|Toffees|Tofi|タフィー
+Cotton candy|||Pamuk şeker|
+Pretzel|Pretzels|Zoute krakelingen|Çubuk kraker|
+Trail mix|Trail mix|Studentenhaver|Karışık kuruyemiş|
+Mixed nuts||Gemengde noten||
+Leblebi|||Leblebi|
+Macadamia|||Makademya fıstığı|
+Pecan|||Pikan cevizi|
+Brazil nut|||Brezilya cevizi|
+Prune|Prunes|Gedroogde pruimen|Kuru erik|
+Desiccated coconut|Shredded coconut|Geraspte kokos|Rendelenmiş hindistan cevizi|ココナッツフレーク
+Honeydew (melon)|Honeydew melon|Honingmeloen||
+Cantaloupe||Cantaloupe||
+Lychee||Lychees|Liçi|
+Pitaya||Drakenfruit|Ejder meyvesi|ドラゴンフルーツ
+Guava||Guave|Guava|
+Gooseberry||Kruisbessen||グーズベリー
+Redcurrant|Red currants||Frenk üzümü|赤すぐり
+Blackcurrant|||Siyah frenk üzümü|
+Loquat|Loquats|Loquat|Yenidünya,Malta eriği|びわ
+Plantain|Plantains||Pişirmelik muz|
+Sour cherry|Sour cherries|Zure kersen|Vişne|サワーチェリー
+Kumquat|Kumquats|Kumquats|Kamkat|きんかん
+Pomelo|||Pomelo|ポメロ
+Granny Smith|Green apples|Groene appels|Yeşil elma|青りんご
+Applesauce|Applesauce||Elma püresi|アップルソース
+Romaine lettuce|||Yedikule marulu|
+Valerianella locusta|||Kuzu gevreği|
+Coleslaw|||Lahana salatası|
+Potato salad|Potato salad||Patates salatası|
+Kohlrabi|||Alabaş|コールラビ
+Turnip||Raapjes||
+Parsnip|Parsnips|Pastinaken|Yaban havucu|パースニップ
+Jerusalem artichoke|Jerusalem artichokes|Aardperen|Yer elması|菊芋
+Horseradish||||西洋わさび
+Broad bean|Broad beans|||そら豆
+Snow pea|Snow peas|Peultjes|Sultani bezelye|さやえんどう
+Mung bean|||Maş fasulyesi|
+Soybean|||Soya fasulyesi|
+Adzuki bean||Adzukibonen||
+Shiitake|Shiitake mushrooms|Shiitake|Shiitake mantarı|
+Pleurotus ostreatus|Oyster mushrooms||İstiridye mantarı|
+Pleurotus eryngii|King oyster mushrooms|Koningsoesterzwammen|Kral istiridye mantarı|エリンギ
+Celery salt||Selderijzout||
+Baby corn|Baby corn|Mini-maïs|Bebek mısır|ヤングコーン
+Bamboo shoot|||Bambu filizi|
+Lemongrass|||Limon otu|
+Tarragon|Tarragon|Dragon|Tarhun|タラゴン
+Salvia officinalis|||Adaçayı|
+Marjoram|Marjoram|Marjolein|Mercanköşk|マジョラム
+Ciabatta||Ciabatta|Ciabatta|チャバタ
+Focaccia|Focaccia|Focaccia|Focaccia|フォカッチャ
+Sourdough|Sourdough bread|Zuurdesembrood|Ekşi mayalı ekmek|サワードウブレッド
+Rye bread|||Çavdar ekmeği|ライ麦パン
+Naan|Naan||Naan ekmeği|
+Bazlama|||Bazlama|
+Gözleme|Gözleme|Gözleme|Gözleme|
+Lahmacun|Lahmacun|Turkse pizza,Lahmacun|Lahmacun|
+Poğaça|||Poğaça|
+Garlic bread|Garlic bread|Kruidenboterbaguette,Knoflookbrood|Sarımsaklı ekmek|ガーリックトースト
+Raisin bread|Raisin bread|Rozijnenbrood,Krentenbollen|Üzümlü ekmek|レーズンパン
+Danish pastry|Danish pastries|Koffiebroodjes|Danimarka çöreği|デニッシュ
+Cinnamon roll||Kaneelbroodjes|Tarçınlı çörek|シナモンロール
+English muffin|||İngiliz muffini|
+Scone|Scones|Scones|Skon|スコーン
+Brie|||Brie peyniri|
+Camembert||Camembert|Kamamber peyniri|
+Emmental cheese||Emmentaler|Emmental|
+Gruyère cheese|Gruyère|Gruyère|Gravyer peyniri|グリュイエールチーズ
+Tulum cheese|||Tulum peyniri|
+Çökelek|||Çökelek|
+Labneh|Labneh|Labneh|Labne|ラブネ
+Ghee|||Sadeyağ|
+Milkshake|Milkshake|Milkshake|Milkşeyk|ミルクシェイク
+Powdered milk|Powdered milk|Melkpoeder||スキムミルク
+Goat milk||||ヤギミルク
+Rice milk|Rice milk|Rijstmelk|Pirinç sütü|
+Skyr||Skyr|Skyr|スキル
+Frozen yogurt|||Dondurulmuş yoğurt|
+Whey protein|Protein powder|Eiwitpoeder|Protein tozu|プロテイン
+Quail eggs||Kwarteleitjes|Bıldırcın yumurtası|
+Ground turkey|Ground turkey|Kalkoengehakt|Hindi kıyma|
+Ribs (food)|Ribs|Spareribs|Kaburga|スペアリブ
+Sirloin steak|Sirloin|Entrecote|Bonfile,Antrikot|サーロイン
+Roast beef|Roast beef|Rosbief,Rosbief beleg|Rozbif|ローストビーフ
+Pulled pork|Pulled pork|Pulled pork||
+Schnitzel|Schnitzel|Schnitzel|Şinitzel|シュニッツェル
+Kebab|Kebab|Kebab|Kebap|
+Shish kebab|Shish kebab|Shaslick|Şiş kebap|シシケバブ
+Satay|Satay|Saté|Satay|サテ
+Hot dog|Hot dogs||Sosisli sandviç|
+Bratwurst|Bratwurst||Bratwurst|ブラートヴルスト
+Chorizo|||Chorizo|チョリソー
+Mortadella|||Mortadella|
+Prosciutto|Prosciutto|Rauwe ham|Prosciutto|生ハム
+Pepperoni||Pepperoni|Pepperoni|
+Liverwurst||Leverworst||レバーペースト
+Pâté||Paté|Pate|
+Beef jerky|Beef jerky|Beef jerky|Kurutulmuş et|ビーフジャーキー
+Rabbit meat|||Tavşan eti|うさぎ肉
+Veal||Kalfsvlees|Süt danası|子牛肉
+Tripe|Tripe|Pens|İşkembe|ホルモン
+Kokoreç|||Kokoreç|
+Çiğ köfte|||Çiğ köfte|
+Kibbeh|||İçli köfte|
+Dolma|Dolma|Dolma|Dolma|ドルマ
+Sarma (food)||Gevulde druivenbladeren|Sarma,Yaprak sarma|
+Grape leaves|||Asma yaprağı|
+Cacık|||Cacık|
+Haydari|||Haydari|
+Tzatziki|Tzatziki|Tzatziki|Tzatziki|
+Guacamole|Guacamole|Guacamole|Guacamole|
+Salsa (sauce)|Salsa|Salsa|Salsa sos|サルサソース
+Tarhana|||Tarhana|
+Tomato soup|Tomato soup|||
+Lentil soup|Lentil soup|Linzensoep|Mercimek çorbası|
+Chicken soup|Chicken soup|Kippensoep|Tavuk suyuna çorba|チキンスープ
+Pea soup|Pea soup|Erwtensoep|Bezelye çorbası|
+Miso soup||Misosoep||
+Broth|||Et suyu|
+Tilapia||Tilapia|Tilapya|ティラピア
+Alaska pollock|Pollock|Koolvis||
+Halibut|Halibut|Heilbot|Pisi balığı|オヒョウ
+Plaice|Plaice|Schol||
+Bluefish|||Lüfer|
+Atlantic bonito|||Palamut|
+Turbot|Turbot|Tarbot|Kalkan balığı|
+Mullus|||Barbun|
+Lobster|Lobster|Kreeft|Istakoz|ロブスター
+Scallop||Sint-jakobsschelpen|Deniz tarağı|
+Clam||Venusschelpen|Kum midyesi|
+Oyster|||İstiridye|
+Eel as food|Eel|Paling|Yılan balığı|うなぎ
+Caviar|Caviar|||キャビア
+Crab stick||Krabsticks|Yengeç çubuğu,Surimi|カニカマ
+Fish and chips|Fish and chips|Kibbeling||フィッシュアンドチップス
+Seitan|||Seitan|
+Fusilli|||Burgu makarna|
+Farfalle|Farfalle|Vlinderpasta|Kelebek makarna|ファルファッレ
+Tagliatelle||Tagliatelle|Tagliatelle|
+Ravioli||Ravioli|Ravioli|
+Gnocchi||Gnocchi|Gnocchi|
+Rice noodles|||Pirinç noodle|ビーフン
+Orzo|Orzo|Orzo|Arpa şehriye|オルゾ
+Barley|Barley|Gerst|Arpa|大麦
+Millet||||きび
+Buckwheat||||そばの実
+Spelt||||スペルト小麦
+Whole-wheat flour|Whole wheat flour|Volkorenmeel|Tam buğday unu|全粒粉
+Almond meal|Almond flour|Amandelmeel|Badem unu|アーモンドプードル
+Bran|Bran|Zemelen|Kepek|ふすま
+Jasmine rice|||Yasemin pirinci|
+Potato wedges||Aardappelpartjes|Elma dilim patates|ポテトウェッジ
+Hash browns||Rösti|Patates mücver|ハッシュドポテト
+Onion ring|Onion rings|Uienringen|Soğan halkası|オニオンリング
+Nasi goreng||Nasi||
+Bami goreng||Bami||
+Prawn cracker|Prawn crackers|Kroepoek|Karides cipsi|えびせん
+Atjar||Atjar||
+Paella||Paella|Paella|
+Burrito|||Burrito|
+Taco|Tacos|Taco's|Taco|タコス
+Quesadilla|Quesadillas|Quesadilla's||ケサディーヤ
+Sandwich||Boterham|Sandviç|
+Quiche|Quiche|Quiche|Kiş|
+Samosa||Samosa's|Samosa|
+Avocado oil|||Avokado yağı|
+Rapeseed oil|Canola oil,Rapeseed oil||Kanola yağı|なたね油
+Peanut oil||Arachideolie||
+Linseed oil|||Keten tohumu yağı|
+Teriyaki|||Teriyaki sos|
+Oyster sauce|Oyster sauce|Oestersaus|İstiridye sosu|
+Fish sauce||Vissaus|Balık sosu|ナンプラー
+Worcestershire sauce|||Worcester sosu|
+Sriracha|Sriracha|Sriracha|Sriracha|シラチャーソース
+Harissa||Harissa|Harissa|
+Gravy|Gravy|Jus|Et sosu|グレービーソース
+Béchamel sauce||||ホワイトソース
+Hollandaise sauce||Hollandaisesaus|Hollandez sos|
+Tartar sauce|Tartar sauce||Tartar sos|
+Garam masala||Garam masala|Garam masala|
+Cardamom|||Kakule|
+Star anise||||八角
+Allspice||Piment|Yenibahar|
+Saffron|||Safran|
+Caraway||Karwijzaad|Karaman kimyonu|
+Anise|||Anason|
+White pepper|||Beyaz biber|
+Mastic (plant resin)|||Damla sakızı|
+Mahleb|||Mahlep|
+Salep|||Salep|
+Vanilla|Vanilla pods|Vanillestokjes|Vanilya çubuğu|バニラビーンズ
+Food coloring|Food coloring|Voedingskleurstof|Gıda boyası|食紅
+Icing (food)|Icing,Frosting|Glazuur|Şeker glazürü|アイシング
+Agave syrup|||Agave şurubu|
+Nutella|Hazelnut spread|Hazelnootpasta|Fındık ezmesi|ヘーゼルナッツスプレッド
+Marmalade|||Marmelat|
+Almond butter|Almond butter|Amandelpasta||
+Pineapple juice|Pineapple juice||Ananas suyu|
+Pomegranate juice|Pomegranate juice||Nar suyu|
+Şalgam|||Şalgam suyu|
+Vegetable juice|Vegetable juice|||
+Smoothie|Smoothie|Smoothie|Smoothie|
+Ginger ale|Ginger ale|Ginger ale|Zencefilli gazoz|ジンジャーエール
+Kombucha||Kombucha||
+Boza|||Boza|
+Espresso|Espresso|Espresso|Espresso|エスプレッソ
+Cappuccino|Cappuccino|Cappuccino|Kapuçino|カプチーノ
+Iced coffee|Iced coffee|||
+Decaffeination|Decaf coffee|Cafeïnevrije koffie|Kafeinsiz kahve|カフェインレスコーヒー
+Earl Grey tea|Earl Grey|Earl Grey|Earl Grey|アールグレイ
+Mint tea|Mint tea||Nane çayı|
+Rooibos|Rooibos tea|Rooibosthee|Roybos çayı|ルイボスティー
+Oolong|Oolong tea|Oolongthee|Oolong çayı|
+Rosé||Rosé|Roze şarap|
+Vermouth||Vermout||
+Jenever||Jenever||
+Electric toothbrush|Electric toothbrush|Elektrische tandenborstel|Elektrikli diş fırçası|電動歯ブラシ
+Interdental brush|Interdental brushes|Ragers|Arayüz fırçası|歯間ブラシ
+Hairspray|Hairspray|Haarlak|Saç spreyi|ヘアスプレー
+Dry shampoo|Dry shampoo|Droogshampoo|Kuru şampuan|
+Hair tie||Haarelastiekjes|Saç tokası|ヘアゴム
+Bobby pin|Bobby pins||Tel toka|
+Comb|Comb|Kam|Tarak|くし
+Hairbrush|Hairbrush|Haarborstel|Saç fırçası|ヘアブラシ
+Mascara|||Rimel|
+Micellar water|Micellar water|Micellair water|Misel suyu|クレンジングウォーター
+Bath salts||Badzout|Banyo tuzu|
+Bubble bath|Bubble bath|Badschuim|Banyo köpüğü|バブルバス
+Aloe vera|Aloe vera gel|Aloë-veragel|Aloe vera jeli|アロエジェル
+Baby powder|Baby powder|Babypoeder|Bebek pudrası|ベビーパウダー
+Pacifier|Pacifiers|Spenen,Fopspeen|Emzik|おしゃぶり
+Baby bottle|Baby bottle|Babyfles|Biberon|
+Bib (garment)||Slabbetjes|Mama önlüğü|
+Nail clipper||Nagelknipper|Tırnak makası|
+Nail file|Nail file|Nagelvijl|Tırnak törpüsü|爪やすり
+Tweezers|Tweezers|Pincet|Cımbız|ピンセット,毛抜き
+Aftershave|||Tıraş losyonu|アフターシェーブローション
+Condom|||Prezervatif|
+Medical thermometer|Thermometer|Thermometer|Ateş ölçer|体温計
+Gauze|Gauze|Verbandgaas|Gazlı bez|ガーゼ
+Bandage|Bandages|Verband|Sargı bezi|包帯
+Throat lozenge|Throat lozenges|Keelpastilles|Boğaz pastili|のど飴
+Nasal spray|Nasal spray|Neusspray|Burun spreyi|点鼻薬
+Eye drop|Eye drops|Oogdruppels|Göz damlası|目薬
+Contact lens solution||Lenzenvloeistof|Lens solüsyonu|コンタクトレンズ洗浄液
+Isopropyl alcohol|Rubbing alcohol|Ontsmettingsalcohol|Alkol|消毒用アルコール
+Laundry detergent pod|Laundry pods|Wascapsules|Çamaşır kapsülü|ジェルボール
+Dryer sheet|Dryer sheets|Drogerdoekjes|Kurutma mendili|乾燥機用シート
+Ironing board|Ironing board|Strijkplank|Ütü masası|
+Clothes hanger|Clothes hangers|Kledinghangers|Askı|
+Laundry basket|Laundry basket|Wasmand|Çamaşır sepeti|
+Lint roller|Lint roller|Kledingroller|Tüy toplayıcı|粘着クリーナー
+Dustpan|Dustpan|Blik|Faraş|
+Feather duster|Duster|Plumeau|Toz alma püskülü|はたき
+Toilet brush|Toilet brush|Toiletborstel|Tuvalet fırçası|トイレブラシ
+Plunger|Plunger|Ontstopper|Lavabo pompası|
+Furniture polish|Furniture polish|Meubelolie|Mobilya cilası|家具用ワックス
+Shoe polish|Shoe polish|Schoensmeer|Ayakkabı boyası|靴クリーム
+Mothball|Mothballs|Mottenballen|Naftalin|防虫剤
+Mousetrap|Mousetraps|Muizenvallen|Fare kapanı|ネズミ捕り
+Flypaper|Flypaper|Vliegenvanger|Sinek kağıdı|ハエ取り紙
+Incense|||Tütsü|線香
+Scented candle|Scented candles|Geurkaarsen|Kokulu mum|アロマキャンドル
+Rubber band||Elastiekjes|Paket lastiği|
+Rope|Rope|Touw|İp|ロープ
+Duct tape|Duct tape|Ducttape|Koli bandı|ガムテープ
+Scissors|Scissors|Schaar|Makas|はさみ
+Stapler|Stapler|Nietmachine||ホチキス
+Paper clip|||Ataş|クリップ
+Marker pen||Stiften|Keçeli kalem|マーカー
+Eraser|Eraser|Gum|Silgi|
+Ruler|Ruler|Liniaal|Cetvel|
+Crayon||Waskrijt|Pastel boya|
+Colored pencil|Colored pencils|Kleurpotloden|Kuru boya|色鉛筆
+Post-it note||Plaknotities|Yapışkan not kağıdı|
+Ink cartridge|Ink cartridges|Inktcartridges|Yazıcı kartuşu|インクカートリッジ
+Extension cord|Extension cord|Verlengsnoer|Uzatma kablosu|
+Battery charger|Charger|Oplader|Şarj aleti|充電器
+USB cable|USB cable|USB-kabel|USB kablosu|USBケーブル
+Flashlight|Flashlight|Zaklamp|El feneri|
+Screw|||Vida|
+Nail (fastener)|Nails||Çivi|
+Paint||||ペンキ
+Paintbrush|Paintbrush|Kwast|Boya fırçası|刷毛
+Umbrella|Umbrella|Paraplu|Şemsiye|傘
+Towel|||Havlu|
+Tea towel|Tea towels|Theedoeken|Kurulama bezi|
+Bed sheet||Lakens|Çarşaf|
+Pillow|Pillow|Kussen|Yastık|
+Blanket|Blanket|Deken|Battaniye|毛布
+Slipper|Slippers|Pantoffels|Terlik|スリッパ
+T-shirt|T-shirt|T-shirt|Tişört|Tシャツ
+Undergarment|||İç çamaşırı|下着
+Tights|Tights||Külotlu çorap|タイツ
+Glove|Gloves|Handschoenen|Eldiven|手袋
+Shoelace|||Ayakkabı bağcığı|
+Mug|||Kupa|
+Plate (dishware)|||Tabak|お皿
+Frying pan|Frying pan|Koekenpan|Tava|フライパン
+Cookware and bakeware|Pots and pans|Pannen|Tencere|鍋
+Lunch box|Lunch box|Broodtrommel|Beslenme çantası|弁当箱
+Water bottle|Water bottle|Waterfles|Matara,Su şişesi|
+Food storage container|Food containers|Bewaarbakjes|Saklama kabı|保存容器
+Can opener|Can opener|Blikopener|Konserve açacağı|缶切り
+Corkscrew|Corkscrew|Kurkentrekker|Tirbuşon|
+Peeler|Peeler|Dunschiller|Soyacak|ピーラー
+Chopsticks||Eetstokjes|Yemek çubuğu|割り箸
+Cutlery|Plastic cutlery|Wegwerpbestek|Plastik çatal bıçak|使い捨てカトラリー
+Tablecloth|Tablecloth|Tafelkleed|Masa örtüsü|
+Cupcake|Cupcakes,Baking cups|Cupcakes,Muffinvormpjes|Kapkek,Kek kalıbı kağıdı|カップケーキ
+Toy|||Oyuncak|
+Playing card|Playing cards|Speelkaarten|İskambil kağıdı|トランプ
+Book|Book|Boek|Kitap|
+Rose|Roses|Rozen|Gül|バラ
+Tulip|Tulips|Tulpen|Lale|チューリップ
+Houseplant|Houseplant|Kamerplant|Saksı çiçeği|観葉植物
+Flowerpot|Flower pots|Bloempotten|Saksı|植木鉢
+Christmas tree|Christmas tree|Kerstboom|Yılbaşı ağacı|クリスマスツリー
+Easter egg|||Paskalya yumurtası|イースターエッグ
+Firewood|||Odun|薪
+Dog toy||Hondenspeelgoed|Köpek oyuncağı|犬のおもちゃ
+Hay|Hay|Hooi|Saman|干し草
+Chūhai||||酎ハイ
+Highball||||ハイボール
+Curry|||Körili yemek|
+Yakitori||||焼き鳥
+Karaage||||唐揚げ
+Tonkatsu||||とんかつ
+Gyudon||||牛丼
+Sashimi||||刺身
+Oden||||おでん
+Takoyaki||||たこ焼き
+Daifuku||||大福
+Melonpan||||メロンパン
+Anpan||||あんぱん
+Rice bran||||ぬか
+Kombu||||とろろ昆布
+Soba||||年越しそば
+Yuzu koshō||||柚子胡椒
+Shichimi||||七味
+Mizuna||||京水菜
+Pacific saury||||さんま
+Japanese amberjack||||ぶり
+Shiokara||||塩辛
+Tsukudani||||佃煮
+Kinako||||きな粉
+Hōjicha||||ほうじ茶
+Genmaicha||||玄米茶
+Amazake||||甘酒
