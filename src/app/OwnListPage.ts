@@ -145,7 +145,7 @@ export class OwnListPage implements ListPage {
     if (id === null || !(await items.update(id, name, picture))) {
       await items.add(this.current().id, name, picture);
     }
-    if (id === null) this.install.itemAdded();
+    if (id === null && this.data.lists.isOwn(this.current().id)) this.install.ownItemAdded();
     this.syncNow();
   }
 
@@ -162,6 +162,7 @@ export class OwnListPage implements ListPage {
         this.messages.error('sharedListGone');
         return true;
       }
+      await this.data.lists.markJoined(id);
       this.select(id);
       this.messages.success('joined');
       return true;

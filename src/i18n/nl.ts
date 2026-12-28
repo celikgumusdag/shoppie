@@ -101,6 +101,8 @@ const nl: Record<MessageKey, string> = {
   listDeleted: 'Een gedeelde lijst is voor iedereen verwijderd.',
   sharedListGone: 'Deze gedeelde lijst bestaat niet meer.',
   installOffer: 'Zet Shoppie op je beginscherm',
+  installKeep: 'Raak Shoppie niet kwijt',
+  installWhy: 'Zet het op je beginscherm.',
   installAdd: 'Zet erop',
   installMenu: 'Op beginscherm zetten',
   installHow: 'Hoe?',

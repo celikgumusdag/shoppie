@@ -23,6 +23,7 @@ export class InstallOffer {
       ? safariLayout(navigator.userAgent, navigator.maxTouchPoints)
       : null;
   private prompt: InstallPromptEvent | null = null;
+  private started = false;
 
   constructor(messages: Messages) {
     this.messages = messages;
@@ -46,6 +47,7 @@ export class InstallOffer {
 
   /** Called once somebody's own lists are on the screen. */
   start(): void {
+    this.started = true;
     this.schedule.visit(Date.now());
     byId('installAdd').onclick = () => void this.install(() => this.close());
     // Looking it up in the menu and leaving again says nothing about the strip.
@@ -54,18 +56,23 @@ export class InstallOffer {
     this.render();
   }
 
-  itemAdded(): void {
-    this.schedule.itemAdded();
+  ownItemAdded(): void {
+    this.schedule.ownItemAdded();
     this.render();
   }
 
   render(): void {
-    const now = Date.now();
-    const offer = this.possible && this.schedule.shouldOffer(now);
+    // Chrome can be quicker than the lists; the buttons don't work before that.
+    if (!this.started) return;
+    const offer = this.possible ? this.schedule.offer(Date.now()) : null;
     byId('install').hidden = !offer;
+    // Whoever keeps lists here should hear why: a link in a chat is soon lost.
+    byId('installWhy').hidden = offer !== 'own';
+    byId('installTitle').textContent = this.messages.text(
+      offer === 'own' ? 'installKeep' : 'installOffer',
+    );
     byId('installMenu').hidden = !this.possible;
     byId('installAdd').textContent = this.messages.text(this.safari ? 'installHow' : 'installAdd');
-    if (offer) this.schedule.shown(now);
   }
 
   private get possible(): boolean {

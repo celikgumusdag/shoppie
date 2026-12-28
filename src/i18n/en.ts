@@ -92,6 +92,8 @@ const en = {
   listDeleted: 'A shared list was deleted for everyone.',
   sharedListGone: 'This shared list no longer exists.',
   installOffer: 'Add Shoppie to your home screen',
+  installKeep: 'Don’t lose Shoppie',
+  installWhy: 'Add it to your home screen.',
   installAdd: 'Add',
   installMenu: 'Add to home screen',
   installHow: 'How?',

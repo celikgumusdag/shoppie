@@ -96,6 +96,8 @@ const ja: Record<MessageKey, string> = {
   listDeleted: '共有リストが全員から削除されました。',
   sharedListGone: 'この共有リストはもうありません。',
   installOffer: 'Shoppie をホーム画面に追加',
+  installKeep: 'Shoppie を手元に',
+  installWhy: 'ホーム画面に追加できます。',
   installAdd: '追加',
   installMenu: 'ホーム画面に追加',
   installHow: '方法',

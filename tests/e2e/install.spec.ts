@@ -14,14 +14,18 @@ const announce = (page: Page, outcome: 'accepted' | 'dismissed') =>
     dispatchEvent(event);
   }, outcome);
 
-test('suggests the home screen on Android after the third item', async ({ phone }) => {
+test('suggests the home screen on Android after the second item, until it is answered', async ({
+  phone,
+}) => {
   const page = await phone(HOSTED, { android: true });
   const strip = page.locator('#install');
   await announce(page, 'accepted');
   await addItem(page, 'bread');
-  await addItem(page, 'milk');
   await expect(strip).toBeHidden();
-  await addItem(page, 'soap');
+  await addItem(page, 'milk');
+  await expect(strip).toContainText('Don’t lose Shoppie');
+  await page.reload();
+  await announce(page, 'accepted');
   await expect(strip).toBeVisible();
 
   await strip.getByRole('button', { name: 'Add' }).click();
@@ -56,6 +60,8 @@ test('keeps quiet for a week after it is closed, but stays in the menu', async (
   await expect(strip).toBeVisible();
   await strip.getByRole('button', { name: 'Add' }).click();
   await expect(strip).toBeHidden();
+  await later(7);
+  await strip.getByRole('button', { name: 'Close' }).click();
   await later(30);
   await expect(strip).toBeHidden();
 
@@ -129,4 +135,28 @@ test('shows an iPhone where to tap, and stops once the app is there', async ({ p
   await safari.locator('#langToggle').click();
   await safari.locator('#installMenu').click();
   await expect(guide).toBeVisible();
+});
+
+test('leaves somebody alone who only opened a link', async ({ phone }) => {
+  const wife = await phone();
+  await addItem(wife, 'bread');
+  await wife.evaluate(() => Object.defineProperty(navigator, 'share', { value: undefined }));
+  await wife.locator('#share').click();
+  await wife.locator('#shareSend').click();
+  await expect(wife.locator('#toast')).toContainText('copied');
+  const link = await wife.evaluate(() => navigator.clipboard.readText());
+
+  const guest = await phone(link, { android: true });
+  const strip = guest.locator('#install');
+  await expect(guest.locator('#list .card')).toHaveCount(1);
+  await announce(guest, 'accepted');
+  for (const name of ['milk', 'soap', 'salt']) await addItem(guest, name);
+  await expect(strip).toBeHidden();
+
+  // A list of their own makes them somebody who keeps lists here.
+  await guest.locator('#newList').click();
+  await guest.locator('#listName').fill('Mine');
+  await guest.locator('#listForm .primary').click();
+  for (const name of ['tea', 'rice']) await addItem(guest, name);
+  await expect(strip).toBeVisible();
 });

@@ -96,6 +96,8 @@ const tr: Record<MessageKey, string> = {
   listDeleted: 'Ortak bir liste herkes için silindi.',
   sharedListGone: 'Bu ortak liste artık yok.',
   installOffer: 'Shoppie’yi ana ekranınıza ekleyin',
+  installKeep: 'Shoppie’yi kaybetmeyin',
+  installWhy: 'Ana ekranınıza ekleyin.',
   installAdd: 'Ekle',
   installMenu: 'Ana ekrana ekle',
   installHow: 'Nasıl?',
