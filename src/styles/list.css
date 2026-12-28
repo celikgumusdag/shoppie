@@ -106,6 +106,9 @@ li.left::before {
   color: var(--mute);
   font-size: 0.85rem;
   text-align: center;
+  /* Swiping on the first line, tapping and holding on the second */
+  white-space: pre-line;
+  text-wrap: balance;
   margin-bottom: 10px;
 }
 

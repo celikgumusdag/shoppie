@@ -6,7 +6,7 @@ const ja: Record<MessageKey, string> = {
   language: '画像検索の言語',
   share: 'リストを共有',
   home: 'ホーム',
-  hint: '買ったら右へ、削除は左へスワイプ。タップで編集、長押しで並べ替え。',
+  hint: '買ったら右へ、削除は左へスワイプ。\nタップで編集、長押しで並べ替え。',
   emptyStrong: 'リストは空です。',
   emptyHint: '「＋」ボタンから最初の商品を追加しましょう。',
   clear: 'リストをすべて空にする',
@@ -45,7 +45,7 @@ const ja: Record<MessageKey, string> = {
     '共有リストになり、相手も商品を追加・変更・削除できます。変更はお互いに表示されます。',
   sharePointLink:
     'リンクを知っている人は誰でもリストを開けます。信頼できる人にだけ送ってください。',
-  sendLink: 'リンクを送る',
+  sendList: 'リストを送る',
   copyLink: 'リンクをコピー',
   shareCopyTitle: 'このリストのコピーを送る',
   shareCopyNote:
@@ -76,7 +76,11 @@ const ja: Record<MessageKey, string> = {
   deleteLabel: '削除',
   itemAria:
     '{name}{status}。Enter で編集、Alt と矢印キーで移動、スペースで購入済み、Delete で削除します。',
-  count: '全{total}点中、残り{remaining}点',
+  toBuy: '買うもの{count}点',
+  oneToBuy: '買うもの{count}点',
+  left: '残り{count}点',
+  oneLeft: '残り{count}点',
+  allBought: '買い物完了 🎉',
   emptyCount: 'リストにはまだ何もありません',
   lists: 'リスト',
   newList: '新しいリスト',

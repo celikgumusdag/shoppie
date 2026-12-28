@@ -12,9 +12,9 @@ test('refuses links to a development server, and opens old links as read-only li
   await expect(app.locator('#sharedNote')).toBeVisible();
   await expect(app.locator('#add')).toBeHidden();
   await swipe(app, 'pears', 200);
-  await expect(app.locator('#count')).toHaveText('1 of 2 left to buy');
+  await expect(app.locator('#count')).toHaveText('1 item left');
   await app.reload();
-  await expect(app.locator('#count')).toHaveText('1 of 2 left to buy');
+  await expect(app.locator('#count')).toHaveText('1 item left');
 
   await app.locator('#share').click();
   await expect(card(app, 'apples')).toBeVisible();

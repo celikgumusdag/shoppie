@@ -90,7 +90,7 @@ test('moves with a mouse and the keyboard, and keeps what is bought at the botto
 }) => {
   for (const name of ['soap', 'bread', 'milk']) await addItem(app, name);
   await swipe(app, 'soap', 200);
-  await expect(app.locator('#count')).toHaveText('2 of 3 left to buy');
+  await expect(app.locator('#count')).toHaveText('2 items left');
   const from = await middle(app, 'milk');
   await app.mouse.move(from.x, from.y);
   await app.mouse.down();

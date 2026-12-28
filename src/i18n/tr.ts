@@ -6,7 +6,7 @@ const tr: Record<MessageKey, string> = {
   language: 'Resim arama dili',
   share: 'Listeyi paylaş',
   home: 'Ana sayfa',
-  hint: 'Alındıysa sağa, silmek için sola kaydırın. Düzenlemek için dokunun, taşımak için basılı tutun.',
+  hint: 'Alındıysa sağa, silmek için sola kaydırın.\nDüzenlemek için dokunun, taşımak için basılı tutun.',
   emptyStrong: 'Listeniz boş.',
   emptyHint: 'İlk ürününüzü eklemek için + düğmesine dokunun.',
   clear: 'Listenin tamamını boşalt',
@@ -44,7 +44,7 @@ const tr: Record<MessageKey, string> = {
     'Bu ortak bir liste olur: karşınızdaki kişi de ürün ekleyebilir, değiştirebilir ve silebilir. Birbirinizin değişikliklerini görürsünüz.',
   sharePointLink:
     'Bağlantıya sahip olan herkes listeyi açabilir. Yalnızca güvendiğiniz kişilere gönderin.',
-  sendLink: 'Bağlantıyı gönder',
+  sendList: 'Listeyi gönder',
   copyLink: 'Bağlantıyı kopyala',
   shareCopyTitle: 'Bu listenin kopyasını gönderin',
   shareCopyNote:
@@ -75,7 +75,11 @@ const tr: Record<MessageKey, string> = {
   deleteLabel: 'Sil',
   itemAria:
     '{name}{status}. Düzenlemek için Enter, taşımak için Alt ve ok tuşu, satın alındı olarak işaretlemek için Boşluk, silmek için Delete.',
-  count: '{total} üründen {remaining} tane alınacak',
+  toBuy: '{count} ürün alınacak',
+  oneToBuy: '{count} ürün alınacak',
+  left: '{count} ürün kaldı',
+  oneLeft: '{count} ürün kaldı',
+  allBought: 'Hepsi alındı 🎉',
   emptyCount: 'Listede henüz ürün yok',
   lists: 'Listeler',
   newList: 'Yeni liste',

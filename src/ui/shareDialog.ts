@@ -1,4 +1,5 @@
 import type { ListItem } from '../domain/ShoppingItem';
+import { countText } from './countText';
 import { createElement } from './createElement';
 import { byId } from './dom';
 import type { Messages } from './Messages';
@@ -28,19 +29,14 @@ export function shareDialog<T>(options: {
   };
 
   byId('shareName').textContent = options.name;
-  byId('shareCount').textContent = items.length
-    ? messages.text('count', {
-        remaining: items.filter((item) => !item.done).length,
-        total: items.length,
-      })
-    : messages.text('emptyCount');
+  byId('shareCount').textContent = countText(items, messages.lang);
   byId('shareItems').replaceChildren(...items.slice(0, SHOWN_ITEMS).map(chip));
   if (items.length > SHOWN_ITEMS) {
     byId('shareItems').append(createElement('li', '', `+${items.length - SHOWN_ITEMS}`));
   }
   // Without a share menu, as on most computers, the link goes to the clipboard.
   button.textContent = messages.text(
-    typeof navigator.share === 'function' ? 'sendLink' : 'copyLink',
+    typeof navigator.share === 'function' ? 'sendList' : 'copyLink',
   );
   button.disabled = true;
   button.onclick = null;

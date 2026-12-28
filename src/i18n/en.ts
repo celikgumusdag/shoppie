@@ -4,7 +4,7 @@ const en = {
   language: 'Picture search language',
   share: 'Share list',
   home: 'Home',
-  hint: 'Swipe right when bought, left to delete. Tap to edit, hold to move.',
+  hint: 'Swipe right when bought, left to delete.\nTap to edit, hold to move.',
   emptyStrong: 'Your list is empty.',
   emptyHint: 'Tap the + button to add your first item.',
   clear: 'Empty the whole list',
@@ -43,7 +43,7 @@ const en = {
   sharePointTogether:
     'This becomes a list you share: the other person can also add, change and delete items. You see each other’s changes.',
   sharePointLink: 'Anyone with the link can open the list, so only send it to people you trust.',
-  sendLink: 'Send link',
+  sendList: 'Send list',
   copyLink: 'Copy link',
   shareCopyTitle: 'Send a copy of this list',
   shareCopyNote:
@@ -72,7 +72,11 @@ const en = {
   deleteLabel: 'Delete',
   itemAria:
     '{name}{status}. Enter edits, Alt with an arrow key moves, Space marks bought, Delete removes.',
-  count: '{remaining} of {total} left to buy',
+  toBuy: '{count} items to buy',
+  oneToBuy: '{count} item to buy',
+  left: '{count} items left',
+  oneLeft: '{count} item left',
+  allBought: 'All done 🎉',
   emptyCount: 'Nothing in the list yet',
   lists: 'Lists',
   newList: 'New list',

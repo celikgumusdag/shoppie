@@ -6,7 +6,7 @@ const nl: Record<MessageKey, string> = {
   language: 'Taal voor afbeeldingen',
   share: 'Lijst delen',
   home: 'Startpagina',
-  hint: 'Veeg naar rechts als gekocht, naar links om te verwijderen. Tik om te bewerken, houd vast om te verplaatsen.',
+  hint: 'Veeg rechts als gekocht, links om te verwijderen.\nTik om te bewerken, houd vast om te verplaatsen.',
   emptyStrong: 'Je lijst is leeg.',
   emptyHint: 'Tik op de + knop om je eerste item toe te voegen.',
   clear: 'Leeg de hele lijst',
@@ -46,7 +46,7 @@ const nl: Record<MessageKey, string> = {
     'Dit wordt een gezamenlijke lijst: de ander kan ook items toevoegen, wijzigen en verwijderen. Jullie zien elkaars wijzigingen.',
   sharePointLink:
     'Iedereen met de link kan de lijst openen. Stuur hem dus alleen naar mensen die je vertrouwt.',
-  sendLink: 'Link versturen',
+  sendList: 'Lijst versturen',
   copyLink: 'Link kopiëren',
   shareCopyTitle: 'Stuur een kopie van deze lijst',
   shareCopyNote:
@@ -77,7 +77,11 @@ const nl: Record<MessageKey, string> = {
   deleteLabel: 'Verwijderen',
   itemAria:
     '{name}{status}. Enter om te bewerken, Alt met een pijltje om te verplaatsen, spatie om gekocht te markeren, Delete om te verwijderen.',
-  count: '{remaining} van {total} nog te kopen',
+  toBuy: '{count} producten te kopen',
+  oneToBuy: '{count} product te kopen',
+  left: 'Nog {count} producten',
+  oneLeft: 'Nog {count} product',
+  allBought: 'Alles gekocht 🎉',
   emptyCount: 'Nog niets in de lijst',
   lists: 'Lijsten',
   newList: 'Nieuwe lijst',

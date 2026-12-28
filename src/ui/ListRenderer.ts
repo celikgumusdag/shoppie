@@ -1,5 +1,6 @@
 import type { ListItem } from '../domain/ShoppingItem';
 import { t } from '../i18n';
+import { countText } from './countText';
 import { byId } from './dom';
 import { attachGestures, type CardActions } from './GestureController';
 import { itemCard, makeZoomable } from './itemCard';
@@ -29,9 +30,7 @@ export function renderList<T extends ListItem>(items: T[], view: ListView<T>): v
 /** The counter, the hint and the empty-list message around the rows. */
 function renderSummary(items: ListItem[], shared: boolean, lang: string): void {
   const remaining = items.filter((item) => !item.done).length;
-  byId('count').textContent = items.length
-    ? t(lang, 'count', { remaining, total: items.length })
-    : t(lang, 'emptyCount');
+  byId('count').textContent = countText(items, lang);
   const progress = byId('progress');
   progress.hidden = !items.length;
   const bar = progress.firstElementChild as HTMLElement;

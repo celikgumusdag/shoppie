@@ -14,10 +14,10 @@ test('marks bought by swiping right and deletes by swiping left', async ({ app }
   await addItem(app, 'bread');
   await addItem(app, 'eggs');
   await swipe(app, 'bread', 200);
-  await expect(app.locator('#count')).toHaveText('1 of 2 left to buy');
+  await expect(app.locator('#count')).toHaveText('1 item left');
   await swipe(app, 'eggs', -200);
   await app.getByRole('button', { name: 'Delete item' }).click();
-  await expect(app.locator('#count')).toHaveText('0 of 1 left to buy');
+  await expect(app.locator('#count')).toHaveText('All done 🎉');
 });
 
 test('edits from the keyboard and empties the list after confirming', async ({ app }) => {
@@ -35,7 +35,7 @@ test('edits from the keyboard and empties the list after confirming', async ({ a
 test('opens the editor when a card is tapped, and not after a swipe', async ({ app }) => {
   await addItem(app, 'rice');
   await swipe(app, 'rice', 200);
-  await expect(app.locator('#count')).toHaveText('0 of 1 left to buy');
+  await expect(app.locator('#count')).toHaveText('All done 🎉');
   await expect(app.locator('#editor')).toBeHidden();
   await card(app, 'rice').click();
   await expect(app.locator('#entry')).toHaveValue('rice');
@@ -95,7 +95,7 @@ test('works in Japanese, also while a name is still being composed', async ({ ap
   await app.locator('#entry').fill('りんご3個');
   await app.locator('#save').click();
   await app.locator('#picks button').first().click();
-  await expect(app.locator('#count')).toHaveText('全1点中、残り1点');
+  await expect(app.locator('#count')).toHaveText('買うもの1点');
 
   await app.locator('#newList').click();
   const keyboard = await app.context().newCDPSession(app);
@@ -164,3 +164,18 @@ for (const { sheet, opener, field } of [
     expect(await box(sheet)).toEqual(before);
   });
 }
+
+test('explains the gestures in two lines, in every language', async ({ app }) => {
+  await app.setViewportSize({ width: 390, height: 700 });
+  await addItem(app, 'soap');
+  for (const language of ['en', 'nl', 'tr', 'ja']) {
+    await app.locator('#langToggle').click();
+    await app.locator(`[data-lang=${language}]`).click();
+    const lines = await app.locator('#hint').evaluate((hint) => {
+      const range = document.createRange();
+      range.selectNodeContents(hint);
+      return new Set(Array.from(range.getClientRects(), (box) => Math.round(box.top))).size;
+    });
+    expect(lines, language).toBe(2);
+  }
+});

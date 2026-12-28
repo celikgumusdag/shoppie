@@ -72,7 +72,7 @@ test('explains what sharing means before the link goes out', async ({ phone }) =
   expect(await sent()).toBeUndefined();
 
   await wife.locator('#share').click();
-  await dialog.getByRole('button', { name: 'Send link' }).click();
+  await dialog.getByRole('button', { name: 'Send list' }).click();
   await expect(dialog).toBeHidden();
   expect(await sent()).toContain('#l=');
 });
@@ -99,11 +99,11 @@ test('two phones keep one list together', async ({ phone }) => {
 
   await addItem(husband, 'bleach');
   await swipe(husband, 'soap', 200);
-  await expect(husband.locator('#count')).toHaveText('1 of 2 left to buy');
+  await expect(husband.locator('#count')).toHaveText('1 item left');
 
   await comeBack(wife);
   await expect(card(wife, 'bleach')).toBeVisible();
-  await expect(wife.locator('#count')).toHaveText('1 of 2 left to buy');
+  await expect(wife.locator('#count')).toHaveText('1 item left');
 
   await swipe(wife, 'bleach', -200);
   await wife.locator('#yes').click();
@@ -128,7 +128,7 @@ test('sends offline changes once there is a connection', async ({ phone }) => {
   await comeBack(husband);
   await expect(husband.locator('#offlineNote')).toBeHidden();
   await comeBack(wife);
-  await expect(wife.locator('#count')).toHaveText('0 of 1 left to buy');
+  await expect(wife.locator('#count')).toHaveText('All done 🎉');
 });
 
 test('joins a list by pasting its link, without losing your own', async ({ phone }) => {
