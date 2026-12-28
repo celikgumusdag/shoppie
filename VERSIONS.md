@@ -2,6 +2,7 @@
 
 | Version | What changed | Code |
 | :---: | :--- | :---: |
+| **1.3.19** | Hold an item to move it, for everyone who shares the list, and tap to edit | [compare](https://github.com/celikgumusdag/shoppie/compare/4eb2e71...fe7f21c) |
 | **1.3.18** | Suggest many more products, with everyday Dutch groceries first | [compare](https://github.com/celikgumusdag/shoppie/compare/e3877a8...fe9ea83) |
 | **1.3.17** | Suggest from 1000 products, plain names first, and know what each one looks like | [compare](https://github.com/celikgumusdag/shoppie/compare/c834a00...964ce34) |
 | **1.3.16** | Suggest item names while typing, your own first | [compare](https://github.com/celikgumusdag/shoppie/compare/65af059...ccf2994) |
