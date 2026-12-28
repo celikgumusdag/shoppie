@@ -64,6 +64,13 @@ export function suggestNames(options: {
   const place = ({ name }: NameSuggestion) => usual.get(foldName(name)) ?? usual.size;
   for (const rank of [ranks[0], ranks[2]]) rank?.sort((a, b) => place(a) - place(b));
   for (const rank of [ranks[1], ranks[3]]) if (rank) shortNamesFirst(rank);
+  // Someone who types an accent means it: sü is for süt, not for su.
+  const accented = options.typed.trim().toLocaleLowerCase(options.language);
+  if (!JAPANESE.test(accented) && accented !== typed) {
+    const meant = ({ name }: NameSuggestion) =>
+      name.toLocaleLowerCase(options.language).startsWith(accented) ? 0 : 1;
+    for (const rank of ranks) rank.sort((a, b) => meant(a) - meant(b));
+  }
   return ranks.flat().slice(0, options.limit);
 }
 

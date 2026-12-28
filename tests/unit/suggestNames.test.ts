@@ -22,8 +22,8 @@ describe('suggesting names', () => {
 
   it('forgives accents, Turkish dots and capitals', () => {
     expect(names('cilek', 'tr')[0]).toBe('Çilek');
-    expect(names('ISP', 'tr')).toEqual(['Ispanak']);
-    expect(names('inc', 'tr')).toEqual(['İncir', 'Kuru incir']);
+    expect(names('ISP', 'tr')[0]).toBe('Ispanak');
+    expect(names('inc', 'tr')[0]).toBe('İncir');
   });
 
   it('puts a plain name before the longer ones that begin with it', () => {
@@ -31,6 +31,17 @@ describe('suggesting names', () => {
     expect(names('choc', 'en')[0]).toBe('Chocolate');
     expect(names('choc', 'nl')[0]).toBe('Chocolade');
     expect(names('チョコ', 'ja')[0]).toBe('チョコレート');
+  });
+
+  it('puts names with the accent that was typed first', () => {
+    expect(names('sü', 'tr')[0]).toBe('Süt');
+    expect(names('su', 'tr')[0]).toBe('Su');
+  });
+
+  it('puts what is bought often in the Netherlands first', () => {
+    expect(names('ru', 'nl')).toContain('Rundergehakt');
+    expect(names('pi', 'nl')).toContain('Pindakaas');
+    expect(names('kip', 'nl').slice(0, 2)).toEqual(['Kip', 'Kipfilet']);
   });
 
   it('waits for the second letter, but not in Japanese', () => {
@@ -51,7 +62,9 @@ describe('suggesting names', () => {
     const own = ['Peynirli börek', 'peynir', 'Beyaz peynir'];
     expect(names('pe', 'tr', { own })).toEqual(['Peynirli börek', 'peynir', 'Peçete']);
     // In a later word only after everything that starts with it.
-    expect(names('peyn', 'tr', { own })).toEqual(['Peynirli börek', 'peynir', 'Beyaz peynir']);
+    const all = names('peyn', 'tr', { own, limit: 20 });
+    expect(all.indexOf('Beyaz peynir')).toBeGreaterThan(all.indexOf('Peynirli çubuk'));
+    expect(all.indexOf('Beyaz peynir')).toBeLessThan(all.indexOf('Kaşar peyniri'));
   });
 
   it('tells what is on the list already', () => {
@@ -85,7 +98,7 @@ describe('suggesting names', () => {
     expect(rows.filter((row) => row.length !== LANGUAGES.length)).toEqual([]);
     LANGUAGES.forEach((language, column) => {
       const all = rows.flatMap((row) => row[column]?.split(',') ?? []).filter(Boolean);
-      expect(all.length).toBeGreaterThan(900);
+      expect(all.length).toBeGreaterThan(1000);
       expect(all.filter((name) => name !== name.trim() || name.length > 40)).toEqual([]);
       const twice = all.filter((name, i) => all.indexOf(name) !== i);
       expect(twice, language).toEqual([]);
