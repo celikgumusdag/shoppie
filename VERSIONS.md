@@ -2,6 +2,7 @@
 
 | Version | What changed | Code |
 | :---: | :--- | :---: |
+| **1.3.17** | Suggest from 1000 products, plain names first, and know what each one looks like | [compare](https://github.com/celikgumusdag/shoppie/compare/c834a00...964ce34) |
 | **1.3.16** | Suggest item names while typing, your own first | [compare](https://github.com/celikgumusdag/shoppie/compare/65af059...ccf2994) |
 | **1.3.15** | Ask for the home screen from the first item or list until Shoppie is there | [compare](https://github.com/celikgumusdag/shoppie/compare/e86b666...1cd843c) |
 | **1.3.14** | Keep the language menu for languages only | [compare](https://github.com/celikgumusdag/shoppie/compare/36dfbd3...cf53dc0) |
