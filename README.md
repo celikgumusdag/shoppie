@@ -298,3 +298,11 @@ scripts/       # Releases, badges, and the product dictionary
 supabase/      # Database setup for shared lists
 index.html     # Markup and the update check
 ```
+
+## Support
+
+<p align="center">Finding this useful? You can support its development.</p>
+
+<p align="center">
+  <a href="https://github.com/sponsors/celikgumusdag"><img src="docs/sponsor.svg" alt="Sponsor me" width="180"></a>
+</p>
