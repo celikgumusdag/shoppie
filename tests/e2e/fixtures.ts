@@ -144,6 +144,17 @@ export async function addItem(page: Page, name: string): Promise<void> {
 }
 
 export async function swipe(page: Page, name: string, distance: number): Promise<void> {
+  // Rows glide to their new places; measured on the way, the finger would land on another one.
+  await expect
+    .poll(() =>
+      page
+        .locator('#list')
+        .evaluate(
+          (list) =>
+            list.getAnimations({ subtree: true }).filter((a) => a.playState === 'running').length,
+        ),
+    )
+    .toBe(0);
   const box = await card(page, name).boundingBox();
   if (!box) throw new Error(`No card for ${name}`);
   const x = box.x + box.width / 2;
