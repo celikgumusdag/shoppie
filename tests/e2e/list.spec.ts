@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 import { addItem, card, expect, swipe, test } from './fixtures';
 
 test('adds an item with a suggested picture and keeps it after a reload', async ({ app }) => {
@@ -178,4 +179,9 @@ test('explains the gestures in two lines, in every language', async ({ app }) =>
     });
     expect(lines, language).toBe(2);
   }
+});
+
+test('shows its version under the Add button', async ({ app }) => {
+  const { version } = JSON.parse(readFileSync('package.json', 'utf8'));
+  await expect(app.locator('#version')).toHaveText(`v${version}`);
 });

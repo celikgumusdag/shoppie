@@ -132,6 +132,10 @@ function installedCheck(): Plugin {
 export default defineConfig({
   // Relative URLs, so the build works under any path (GitHub Pages serves /shoppie/).
   base: './',
+  // Shown small under the Add button.
+  define: {
+    __APP_VERSION__: JSON.stringify(JSON.parse(readFileSync('package.json', 'utf8')).version),
+  },
   plugins: [deploymentVersion(), linkPreviews(), installedCheck(), offlineCopy()],
   // Keeps media queries readable for iPhones older than the Vite default.
   build: { cssTarget: 'safari15' },
