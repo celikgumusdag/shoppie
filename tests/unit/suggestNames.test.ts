@@ -82,7 +82,7 @@ describe('suggesting names', () => {
     const lines = readFileSync('src/names/products.txt', 'utf8').trim().split('\n');
     const unknown: string[] = [];
     for (const line of lines.filter((each) => !each.startsWith('#'))) {
-      for (const [column, entries] of line.split('|').entries()) {
+      for (const [column, entries] of line.split('|').slice(0, LANGUAGES.length).entries()) {
         for (const entry of entries.split(',').filter(Boolean)) {
           const name = entry.split('=')[0] as string;
           if (!(await dictionary.find(name, LANGUAGES[column] as string))) unknown.push(name);
@@ -95,7 +95,9 @@ describe('suggesting names', () => {
   it('has a well-formed list of products', () => {
     const lines = readFileSync('src/names/products.txt', 'utf8').trim().split('\n');
     const rows = lines.filter((line) => !line.startsWith('#')).map((line) => line.split('|'));
-    expect(rows.filter((row) => row.length !== LANGUAGES.length)).toEqual([]);
+    // The four languages, and often an emoji after them.
+    const columns = [LANGUAGES.length, LANGUAGES.length + 1];
+    expect(rows.filter((row) => !columns.includes(row.length))).toEqual([]);
     LANGUAGES.forEach((language, column) => {
       const all = rows.flatMap((row) => row[column]?.split(',') ?? []).filter(Boolean);
       expect(all.length).toBeGreaterThan(1000);

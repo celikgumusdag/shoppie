@@ -115,6 +115,11 @@ li.left::before {
   color: var(--mute);
 }
 
+.pic.emoji {
+  font-size: 1.75rem;
+  line-height: 1;
+}
+
 #hint {
   color: var(--mute);
   font-size: 0.85rem;

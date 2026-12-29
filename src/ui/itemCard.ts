@@ -1,15 +1,26 @@
 import type { ListItem } from '../domain/ShoppingItem';
+import { productEmoji } from '../names/productEmoji';
 import { createElement } from './createElement';
 import { showPicture } from './showPicture';
+
+/** Instead of a picture: what the product looks like, or else its first letter. */
+function placeholder(name: string): HTMLElement {
+  const emoji = productEmoji(name);
+  const element = createElement(
+    'div',
+    emoji ? 'pic emoji' : 'pic',
+    emoji ?? name.charAt(0).toUpperCase(),
+  );
+  element.setAttribute('aria-hidden', 'true');
+  return element;
+}
 
 /** The visual part of one list row. */
 export function itemCard(item: ListItem, ariaLabel: string) {
   const li = createElement('li', item.done ? 'done' : '');
   if (item.id) li.dataset.id = String(item.id);
   const card = createElement('div', 'card');
-  const picture = item.picture
-    ? createElement('img', 'pic')
-    : createElement('div', 'pic', item.name.charAt(0).toUpperCase());
+  const picture = item.picture ? createElement('img', 'pic') : placeholder(item.name);
   if (item.picture && picture instanceof HTMLImageElement) {
     picture.src = item.picture;
     picture.alt = item.name;

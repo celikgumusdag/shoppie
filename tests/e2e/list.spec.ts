@@ -211,3 +211,10 @@ test('shows the hint only the first few times', async ({ app }) => {
   }
   await expect(app.locator('#hint')).toBeHidden();
 });
+
+test('shows what a product looks like when it has no picture', async ({ app }) => {
+  await addItem(app, 'milk');
+  await addItem(app, 'for grandma');
+  await expect(card(app, 'milk').locator('.pic')).toHaveText('🥛');
+  await expect(card(app, 'for grandma').locator('.pic')).toHaveText('F');
+});
