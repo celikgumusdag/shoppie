@@ -3,6 +3,7 @@ import { keepOfflineCopy } from './offline/keepOfflineCopy';
 import { byId } from './ui/dom';
 import { trackKeyboard } from './ui/keyboardInset';
 import { lockBackground } from './ui/lockBackground';
+import { pullToRefresh } from './ui/pullToRefresh';
 
 /** From package.json; Vite fills it in. */
 declare const __APP_VERSION__: string;
@@ -15,5 +16,6 @@ if (navigator.maxTouchPoints > 0) {
 
 trackKeyboard();
 lockBackground();
+pullToRefresh(byId('refresh'), () => location.reload());
 void new App().start();
 keepOfflineCopy();
