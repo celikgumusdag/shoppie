@@ -2,6 +2,7 @@
 
 | Version | What changed | Code |
 | :---: | :--- | :---: |
+| **1.12.0** | Suggest 255 more products and fill missing Turkish and English names | [compare](https://github.com/celikgumusdag/shoppie/compare/7ce742f...fc49e15) |
 | **1.11.0** | An emoji of the product instead of its first letter when there is no picture | [compare](https://github.com/celikgumusdag/shoppie/compare/f49802a...19a59d3) |
 | **1.10.0** | More items on screen, what is bought folds away, hint only at first, clean bottom edge | [compare](https://github.com/celikgumusdag/shoppie/compare/09d5b13...6eea2cc) |
 | **1.9.2** | Swipe only once the rows have stopped moving | [compare](https://github.com/celikgumusdag/shoppie/compare/21c2f2c...e6d4bda) |
