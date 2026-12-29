@@ -17,7 +17,10 @@ export function itemCard(item: ListItem, ariaLabel: string) {
 
   card.tabIndex = 0;
   card.setAttribute('aria-label', ariaLabel);
-  card.append(picture, createElement('span', 'name', item.name));
+  const name = createElement('span', 'name');
+  // The inner span carries the line through the name, over as many lines as it takes.
+  name.append(createElement('span', '', item.name));
+  card.append(picture, name);
   li.append(card);
   return { li, card, picture };
 }

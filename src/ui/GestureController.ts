@@ -24,12 +24,17 @@ export function attachGestures(
   /** The release after a swipe also counts as a click, which shouldn't open the item. */
   let swiped = false;
 
+  /** How far a swipe has to go to count. */
+  const threshold = () =>
+    Math.min(GESTURE.swipeThresholdPx, card.offsetWidth * GESTURE.swipeThresholdRatio);
+
   const reset = () => {
     active = false;
     swiping = false;
     dx = 0;
     card.classList.remove('drag', 'held');
     card.style.transform = '';
+    li.classList.remove('armed');
   };
 
   card.onpointerdown = (event) => {
@@ -61,10 +66,14 @@ export function attachGestures(
     dx = !remove && mx < 0 ? 0 : mx;
     if (dx === 0) {
       card.style.transform = '';
-      li.classList.remove('undo', 'right', 'left');
+      li.classList.remove('undo', 'right', 'left', 'armed');
       return;
     }
     card.style.transform = `translateX(${dx}px)`;
+    // Shows, and on phones that can, lets you feel, that letting go now counts.
+    const armed = Math.abs(dx) > threshold();
+    if (armed && !li.classList.contains('armed')) navigator.vibrate?.(12);
+    li.classList.toggle('armed', armed);
     li.classList.toggle('undo', Boolean(item.done));
     li.classList.toggle('right', dx > 0);
     li.classList.toggle('left', dx < 0);
@@ -77,13 +86,10 @@ export function attachGestures(
 
   card.onpointerup = () => {
     const moved = swiping ? dx : 0;
-    const threshold = Math.min(
-      GESTURE.swipeThresholdPx,
-      card.offsetWidth * GESTURE.swipeThresholdRatio,
-    );
+    const enough = threshold();
     reset();
-    if (moved > threshold) toggle();
-    else if (moved < -threshold) remove?.();
+    if (moved > enough) toggle();
+    else if (moved < -enough) remove?.();
   };
 
   card.onpointercancel = reset;

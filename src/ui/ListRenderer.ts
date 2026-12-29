@@ -1,5 +1,6 @@
 import type { ListItem } from '../domain/ShoppingItem';
 import { t } from '../i18n';
+import { animateRows, rememberRows } from './boughtEffect';
 import { countText } from './countText';
 import { byId } from './dom';
 import { attachGestures, type CardActions } from './GestureController';
@@ -21,9 +22,13 @@ export function renderList<T extends ListItem>(items: T[], view: ListView<T>): v
     const { li, card, picture } = itemCard(item, label);
     makeZoomable(picture, item, t(lang, 'closeLabel'));
     attachGestures(li, card, item, view.actions(item));
+    li.dataset.key = String(item.id ?? item.name);
     return li;
   });
-  byId('list').replaceChildren(...rows);
+  const list = byId('list');
+  const before = rememberRows(list);
+  list.replaceChildren(...rows);
+  animateRows(rows, before);
   renderSummary(items, view.shared, lang);
 }
 

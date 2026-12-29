@@ -33,12 +33,25 @@ li::before {
 }
 
 li.right::before {
-  background: var(--green);
+  content: "✓\2002" attr(data-label);
+  background: var(--tint);
+  color: var(--act);
 }
 
 li.right.undo::before {
-  background: #f5c518;
-  color: #17201c;
+  content: "↺\2002" attr(data-label);
+  background: var(--field);
+  color: var(--ink);
+}
+
+li.right.armed::before {
+  background: var(--green);
+  color: var(--on);
+}
+
+li.right.undo.armed::before {
+  background: var(--mute);
+  color: var(--card);
 }
 
 li.left::before {
@@ -116,6 +129,13 @@ li.left::before {
   .card {
     transition: none;
   }
+
+  li .card,
+  li .card::before,
+  li .card::after,
+  li .name > span {
+    animation: none !important;
+  }
 }
 
 .name {
@@ -130,10 +150,92 @@ li.left::before {
 }
 
 .done .name {
-  text-decoration: line-through;
   color: var(--mute);
+  transition: color 0.3s;
+}
+
+.name > span {
+  background: linear-gradient(currentColor, currentColor) no-repeat 0 55% / 0 2px;
+  -webkit-box-decoration-break: slice;
+  box-decoration-break: slice;
+}
+
+.done .name > span {
+  background-size: 100% 2px;
 }
 
 .done .pic {
   opacity: 0.45;
+  filter: grayscale(1);
+}
+
+/* Just bought: the card bounces, a green wave runs over it and the tick bursts */
+.just-done .card {
+  animation: bought-bounce 0.45s var(--since, 0s) ease-out;
+}
+
+.just-done .card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background: var(--green);
+  opacity: 0;
+  animation: bought-wave 0.7s var(--since, 0s) ease-out;
+}
+
+.just-done .card::after {
+  animation: bought-tick 0.6s var(--since, 0s) cubic-bezier(0.34, 1.8, 0.5, 1) both;
+}
+
+.just-done .name > span {
+  animation: bought-strike 0.45s var(--since, 0s) ease-out both;
+}
+
+.just-undone .card {
+  animation: bought-bounce 0.45s var(--since, 0s) ease-out;
+}
+
+@keyframes bought-bounce {
+  40% {
+    scale: 1.03;
+  }
+  70% {
+    scale: 0.99;
+  }
+}
+
+@keyframes bought-wave {
+  from {
+    opacity: 0.35;
+    clip-path: inset(0 100% 0 0 round 18px);
+  }
+  60% {
+    opacity: 0.22;
+    clip-path: inset(0 0 0 0 round 18px);
+  }
+  to {
+    opacity: 0;
+    clip-path: inset(0 0 0 0 round 18px);
+  }
+}
+
+@keyframes bought-tick {
+  from {
+    scale: 0;
+    rotate: -90deg;
+    box-shadow: 0 0 0 0 var(--green);
+  }
+  to {
+    scale: 1;
+    rotate: 0deg;
+    box-shadow: 0 0 0 16px transparent;
+  }
+}
+
+@keyframes bought-strike {
+  from {
+    background-size: 0 2px;
+  }
 }
