@@ -126,7 +126,7 @@ Tap to edit, hold to move.</p>
 <div id="refresh" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg></div>
 
 <dialog id="editor" class="floating">
-  <form id="form" novalidate>
+  <form id="form" tabindex="-1" autofocus novalidate>
     <h2 id="title"></h2>
     <input id="entry" aria-describedby="entryHint" maxlength="80" required autocomplete="off" autocapitalize="sentences" enterkeyhint="done" placeholder="Item to add" data-i18n-placeholder="namePlaceholder" aria-label="Item to add" data-i18n-aria="namePlaceholder">
     <p id="entryHint" class="hint" role="alert" hidden></p>
@@ -152,7 +152,7 @@ Tap to edit, hold to move.</p>
 </dialog>
 
 <dialog id="listDialog" class="floating">
-  <form id="listForm" novalidate>
+  <form id="listForm" tabindex="-1" autofocus novalidate>
     <h2 id="listTitle"></h2>
     <input id="listName" aria-describedby="listNameHint" required autocomplete="off" autocapitalize="sentences" enterkeyhint="done" placeholder="For example: Grocery" data-i18n-placeholder="listPlaceholder" aria-label="List name" data-i18n-aria="listName">
     <p id="listNameHint" class="hint" role="alert" hidden></p>

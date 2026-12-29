@@ -1,5 +1,6 @@
 import { App } from './app/App';
 import { keepOfflineCopy } from './offline/keepOfflineCopy';
+import { closeOnOutsideTap } from './ui/closeOnOutsideTap';
 import { byId } from './ui/dom';
 import { trackKeyboard } from './ui/keyboardInset';
 import { lockBackground } from './ui/lockBackground';
@@ -16,6 +17,7 @@ if (navigator.maxTouchPoints > 0) {
 
 trackKeyboard();
 lockBackground();
+document.querySelectorAll('dialog').forEach(closeOnOutsideTap);
 pullToRefresh(byId('refresh'), () => location.reload());
 void new App().start();
 keepOfflineCopy();

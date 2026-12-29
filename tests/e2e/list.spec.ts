@@ -99,6 +99,7 @@ test('works in Japanese, also while a name is still being composed', async ({ ap
   await expect(app.locator('#count')).toHaveText('買うもの1点');
 
   await app.locator('#newList').click();
+  await app.locator('#listName').click();
   const keyboard = await app.context().newCDPSession(app);
   const long = 'あ'.repeat(30);
   await keyboard.send('Input.imeSetComposition', {

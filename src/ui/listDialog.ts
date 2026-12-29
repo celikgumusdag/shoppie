@@ -31,7 +31,6 @@ export function listDialog(options: {
   };
   byId('listCancel').onclick = () => dialog.close();
   dialog.showModal();
-  input.select();
 }
 
 /** A link has to fit as well, so only a name is kept short. */

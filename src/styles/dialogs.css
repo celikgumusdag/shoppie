@@ -91,6 +91,11 @@ dialog.floating::backdrop {
   }
 }
 
+/* Holds the focus on opening, so the keyboard waits for a tap in the field */
+dialog form[autofocus] {
+  outline: none;
+}
+
 dialog::backdrop {
   background: #0008;
 }

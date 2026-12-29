@@ -72,6 +72,7 @@ test('leaves the name alone when an item is changed', async ({ app }) => {
 test('suggests Japanese names while they are still being composed', async ({ app }) => {
   await useLanguage(app, 'ja');
   await app.locator('#add').click();
+  await app.locator('#entry').click();
   const keyboard = await app.context().newCDPSession(app);
   await keyboard.send('Input.imeSetComposition', {
     text: 'ぎゅう',

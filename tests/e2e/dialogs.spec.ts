@@ -113,3 +113,30 @@ test('keeps very long names inside the screen', async ({ phone }) => {
   await page.waitForTimeout(400);
   await fits('#ask');
 });
+
+test('waits for a tap in the field before bringing up the keyboard', async ({ app }) => {
+  await app.locator('#add').click();
+  await expect(app.locator('#editor')).toBeVisible();
+  await expect(app.locator('#entry')).not.toBeFocused();
+  await app.locator('#cancel').click();
+  await addItem(app, 'milk');
+  await card(app, 'milk').click();
+  await expect(app.locator('#editor')).toBeVisible();
+  await expect(app.locator('#entry')).not.toBeFocused();
+});
+
+test('closes a dialog on a tap next to it, like Cancel', async ({ app }) => {
+  await addItem(app, 'milk');
+  for (const [open, dialog] of [
+    ['#add', '#editor'],
+    ['#newList', '#listDialog'],
+    ['#clear', '#ask'],
+  ] as const) {
+    await app.locator(open).click();
+    await app.locator(dialog).click({ position: { x: 20, y: 20 } });
+    await expect(app.locator(dialog)).toBeVisible();
+    await app.mouse.click(5, 5);
+    await expect(app.locator(dialog)).toBeHidden();
+  }
+  await expect(card(app, 'milk')).toBeVisible();
+});

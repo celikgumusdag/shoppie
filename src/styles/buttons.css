@@ -70,9 +70,10 @@ button:disabled {
   position: fixed;
   left: 0;
   right: 0;
-  bottom: calc(7px + env(safe-area-inset-bottom));
+  /* As low as it goes, just clear of an iPhone's home indicator */
+  bottom: max(3px, calc(env(safe-area-inset-bottom) - 20px));
   text-align: center;
-  font-size: 0.625rem;
+  font-size: 0.55rem;
   line-height: 1.2;
   color: var(--mute);
   pointer-events: none;
