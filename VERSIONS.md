@@ -2,6 +2,7 @@
 
 | Version | What changed | Code |
 | :---: | :--- | :---: |
+| **1.9.1** | Tap outside a dialog to cancel, keyboard only on tapping a field, smaller version at the very bottom | [compare](https://github.com/celikgumusdag/shoppie/compare/008326f...dc0e103) |
 | **1.9.0** | Suggest a grocery list as the example name of a new list | [compare](https://github.com/celikgumusdag/shoppie/compare/4d0142e...3133835) |
 | **1.8.0** | Pull the page down to refresh it | [compare](https://github.com/celikgumusdag/shoppie/compare/7af059e...361a31d) |
 | **1.7.0** | Show the version under the Add button | [compare](https://github.com/celikgumusdag/shoppie/compare/86541b7...b544183) |
