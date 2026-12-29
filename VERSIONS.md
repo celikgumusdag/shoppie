@@ -2,6 +2,7 @@
 
 | Version | What changed | Code |
 | :---: | :--- | :---: |
+| **1.5.0** | A livelier effect when an item is bought or put back | [compare](https://github.com/celikgumusdag/shoppie/compare/8892473...3ed52dd) |
 | **1.4.0** | Add a Support section with a sponsor button | [compare](https://github.com/celikgumusdag/shoppie/compare/e909f42...6325738) |
 | **1.3.21** | Add FUNDING.yml | [compare](https://github.com/celikgumusdag/shoppie/compare/04899db...dba5d0e) |
 | **1.3.20** | Clearer texts for what is left to buy, the gestures and sending a list | [compare](https://github.com/celikgumusdag/shoppie/compare/1adfd26...837f3fe) |
