@@ -20,7 +20,6 @@ const nl: Record<MessageKey, string> = {
   choosePicture: 'Foto maken of kiezen',
   removePicture: 'Foto verwijderen',
   retry: 'Opnieuw proberen',
-  openGoogle: 'Google Afbeeldingen openen',
   pictureSources:
     'Afbeeldingen: Wikipedia en Wikimedia Commons. Productnamen: Open Food Facts (ODbL).',
   cancel: 'Annuleren',
@@ -32,7 +31,8 @@ const nl: Record<MessageKey, string> = {
   deleteItem: 'Item verwijderen',
   deleteConfirm: '“{name}” verwijderen?',
   searchPictures: 'Foto’s zoeken…',
-  noPictures: 'Geen foto’s gevonden. Probeer een andere naam of voeg je eigen foto toe.',
+  noPictures:
+    'Geen foto van dit product gevonden in onze gegevens. Je kunt je eigen foto toevoegen.',
   tapPicture: 'Tik op een foto om deze bij je item op te slaan.',
   picturesCouldNotLoad:
     'De foto’s konden niet worden geladen. Probeer opnieuw of voeg je eigen foto toe.',

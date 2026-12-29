@@ -29,9 +29,3 @@
 #help {
   margin: 8px 0;
 }
-
-#web {
-  flex: 1;
-  color: var(--ink);
-  text-decoration: none;
-}

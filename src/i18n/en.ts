@@ -18,7 +18,6 @@ const en = {
   choosePicture: 'Take or choose a picture',
   removePicture: 'Remove picture',
   retry: 'Try again',
-  openGoogle: 'Open Google Images',
   pictureSources:
     'Pictures: Wikipedia and Wikimedia Commons. Product names: Open Food Facts (ODbL).',
   cancel: 'Cancel',
@@ -30,7 +29,8 @@ const en = {
   deleteItem: 'Delete item',
   deleteConfirm: 'Delete “{name}”?',
   searchPictures: 'Searching for pictures…',
-  noPictures: 'No pictures found. Try another name, or add your own picture.',
+  noPictures:
+    'No picture of this item was found in our records. You can add your own picture of it.',
   tapPicture: 'Tap a picture to save it with your item.',
   picturesCouldNotLoad: 'The pictures could not load. Try again, or add your own picture.',
   servicesUnavailable:

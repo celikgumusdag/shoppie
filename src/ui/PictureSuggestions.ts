@@ -50,7 +50,11 @@ export class PictureSuggestions {
     try {
       const spare = await this.pictures.findPictures(name, this.language());
       if (id !== this.searchId) return;
-      if (!spare.length) return this.offerHelp(this.messages.text('noPictures'));
+      // Asking again would find nothing again, so there is nothing to offer but the camera above.
+      if (!spare.length) {
+        byId('status').textContent = this.messages.text('noPictures');
+        return;
+      }
 
       byId('status').textContent = this.messages.text('tapPicture');
       const alt = this.messages.text('suggestedPicture');
@@ -92,10 +96,9 @@ export class PictureSuggestions {
     return button;
   }
 
+  /** For a search that failed, which may work the next time. */
   private offerHelp(message: string): void {
     byId('status').textContent = message;
     byId('help').hidden = false;
-    const query = encodeURIComponent(byId<HTMLInputElement>('entry').value.trim());
-    byId<HTMLAnchorElement>('web').href = `https://www.google.com/search?tbm=isch&q=${query}`;
   }
 }

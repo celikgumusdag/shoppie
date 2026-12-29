@@ -20,7 +20,6 @@ const ja: Record<MessageKey, string> = {
   choosePicture: '写真を撮る・選ぶ',
   removePicture: '写真を削除',
   retry: '再試行',
-  openGoogle: 'Google 画像検索を開く',
   pictureSources: '画像：Wikipedia、Wikimedia Commons。商品名：Open Food Facts（ODbL）。',
   cancel: 'キャンセル',
   save: '保存',
@@ -31,7 +30,7 @@ const ja: Record<MessageKey, string> = {
   deleteItem: '商品を削除',
   deleteConfirm: '「{name}」を削除しますか？',
   searchPictures: '画像を検索中…',
-  noPictures: '画像が見つかりません。別の名前で試すか、自分の写真を追加してください。',
+  noPictures: 'この商品の画像は登録されていません。自分の写真を追加できます。',
   tapPicture: '画像をタップすると、商品と一緒に保存されます。',
   picturesCouldNotLoad:
     '画像を読み込めませんでした。もう一度試すか、自分の写真を追加してください。',
