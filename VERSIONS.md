@@ -2,6 +2,7 @@
 
 | Version | What changed | Code |
 | :---: | :--- | :---: |
+| **1.8.0** | Pull the page down to refresh it | [compare](https://github.com/celikgumusdag/shoppie/compare/7af059e...361a31d) |
 | **1.7.0** | Show the version under the Add button | [compare](https://github.com/celikgumusdag/shoppie/compare/86541b7...b544183) |
 | **1.6.0** | Clearer text when no picture is found, without the Google and retry buttons | [compare](https://github.com/celikgumusdag/shoppie/compare/d732d62...5c2db9f) |
 | **1.5.0** | A livelier effect when an item is bought or put back | [compare](https://github.com/celikgumusdag/shoppie/compare/8892473...3ed52dd) |
