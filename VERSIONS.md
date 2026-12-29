@@ -2,6 +2,7 @@
 
 | Version | What changed | Code |
 | :---: | :--- | :---: |
+| **1.6.0** | Clearer text when no picture is found, without the Google and retry buttons | [compare](https://github.com/celikgumusdag/shoppie/compare/d732d62...5c2db9f) |
 | **1.5.0** | A livelier effect when an item is bought or put back | [compare](https://github.com/celikgumusdag/shoppie/compare/8892473...3ed52dd) |
 | **1.4.0** | Add a Support section with a sponsor button | [compare](https://github.com/celikgumusdag/shoppie/compare/e909f42...6325738) |
 | **1.3.21** | Add FUNDING.yml | [compare](https://github.com/celikgumusdag/shoppie/compare/04899db...dba5d0e) |
