@@ -165,4 +165,7 @@ export async function swipe(page: Page, name: string, distance: number): Promise
   await page.mouse.up();
 }
 
+/** Unfolds what is bought. */
+export const showBought = (page: Page) => page.locator('#list .fold button').click();
+
 export { expect };

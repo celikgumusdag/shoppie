@@ -1,5 +1,5 @@
 import type { Page } from '@playwright/test';
-import { addItem, card, expect, HOSTED, swipe, test } from './fixtures';
+import { addItem, card, expect, HOSTED, showBought, swipe, test } from './fixtures';
 
 const tab = (page: Page, name: string) => page.locator('.tab', { hasText: name });
 
@@ -111,6 +111,7 @@ test('two phones keep one list together', async ({ phone }) => {
   // The other phone finds out by itself, and a refresh keeps it that way.
   await expect(card(husband, 'bleach')).toBeHidden({ timeout: 15_000 });
   await husband.reload();
+  await showBought(husband);
   await expect(card(husband, 'soap')).toBeVisible();
   await expect(card(husband, 'bleach')).toBeHidden();
 });

@@ -70,6 +70,7 @@ const ja: Record<MessageKey, string> = {
   suggestedPicture: '候補の画像',
   bought: '購入済み',
   notBought: '未購入',
+  boughtSection: '購入済み（{count}）',
   boughtLabel: '購入済み',
   notBoughtLabel: '未購入',
   deleteLabel: '削除',

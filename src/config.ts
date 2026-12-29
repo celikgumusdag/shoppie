@@ -11,6 +11,8 @@ export const LANGUAGE_STORAGE_KEY = 'shoppie-lang';
 
 export const INSTALL_STORAGE_KEY = 'shoppie-install';
 
+export const HINT_STORAGE_KEY = 'shoppie-opens';
+export const HINT_OPENS = 5;
 export const SELECTED_LIST_STORAGE_KEY = 'shoppie-list';
 
 /** How often the open list looks for changes by others. */

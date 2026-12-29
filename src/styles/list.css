@@ -6,8 +6,8 @@ ul {
 li {
   position: relative;
   overflow: hidden;
-  border-radius: 18px;
-  margin-bottom: 10px;
+  border-radius: 14px;
+  margin-bottom: 6px;
 }
 
 /* Picked up to be moved */
@@ -63,11 +63,11 @@ li.left::before {
   position: relative;
   display: flex;
   align-items: center;
-  gap: 14px;
-  min-height: 84px;
+  gap: 12px;
+  min-height: 60px;
   background: var(--card);
-  border-radius: 18px;
-  padding: 10px 14px 10px 10px;
+  border-radius: 14px;
+  padding: 6px 12px 6px 6px;
   box-shadow: var(--shadow);
   touch-action: pan-y;
   user-select: none;
@@ -93,8 +93,8 @@ li.left::before {
   flex: none;
   display: grid;
   place-items: center;
-  width: 30px;
-  height: 30px;
+  width: 26px;
+  height: 26px;
   border-radius: 50%;
   font-weight: 800;
   background: var(--green);
@@ -102,16 +102,16 @@ li.left::before {
 }
 
 .pic {
-  width: 64px;
-  height: 64px;
-  border-radius: 14px;
+  width: 48px;
+  height: 48px;
+  border-radius: 10px;
   object-fit: cover;
   flex: none;
   background: var(--field);
   display: grid;
   place-items: center;
   font-weight: 800;
-  font-size: 1.5rem;
+  font-size: 1.2rem;
   color: var(--mute);
 }
 
@@ -209,15 +209,15 @@ li.left::before {
 @keyframes bought-wave {
   from {
     opacity: 0.35;
-    clip-path: inset(0 100% 0 0 round 18px);
+    clip-path: inset(0 100% 0 0 round 14px);
   }
   60% {
     opacity: 0.22;
-    clip-path: inset(0 0 0 0 round 18px);
+    clip-path: inset(0 0 0 0 round 14px);
   }
   to {
     opacity: 0;
-    clip-path: inset(0 0 0 0 round 18px);
+    clip-path: inset(0 0 0 0 round 14px);
   }
 }
 
@@ -238,4 +238,50 @@ li.left::before {
   from {
     background-size: 0 2px;
   }
+}
+
+/* What is bought folds away under one row, after its effect has been seen */
+#list:not(.show-bought) li.done:not(.just-done) {
+  display: none;
+}
+
+#list:not(.show-bought) li.just-done {
+  animation: stow 0.25s calc(0.9s + var(--since, 0s)) ease-in both;
+}
+
+@keyframes stow {
+  from {
+    max-height: 120px;
+  }
+  to {
+    max-height: 0;
+    margin-bottom: 0;
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+
+li.fold {
+  border-radius: 0;
+}
+
+li.fold::before {
+  content: none;
+}
+
+li.fold button {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  background: none;
+  color: var(--mute);
+}
+
+li.fold button::after {
+  content: "▾";
+}
+
+li.fold button[aria-expanded="true"]::after {
+  content: "▴";
 }

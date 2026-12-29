@@ -105,7 +105,9 @@ export class OwnListPage implements ListPage {
       name: (each) => this.nameOf(each),
       select: (id) => this.select(id),
     });
-    renderList(this.data.items.listAll(list.id), {
+    const items = this.data.items.listAll(list.id);
+    byId('deleteList').hidden = !items.length && this.data.lists.all().length === 1;
+    renderList(items, {
       shared: false,
       actions: (item) => ({
         toggle: () => void this.toggle(item),

@@ -13,10 +13,12 @@ const changed = new Map<string, number>();
 /** Where the rows are now, and which of them are bought. Call before they are replaced. */
 export function rememberRows(list: HTMLElement): Map<string, Before> {
   return new Map(
-    [...list.querySelectorAll<HTMLElement>('li')].map((li) => [
-      li.dataset.key ?? '',
-      { top: li.getBoundingClientRect().top, done: li.classList.contains('done') },
-    ]),
+    [...list.querySelectorAll<HTMLElement>('li:not(.fold)')]
+      .filter((li) => li.offsetHeight > 0)
+      .map((li) => [
+        li.dataset.key ?? '',
+        { top: li.getBoundingClientRect().top, done: li.classList.contains('done') },
+      ]),
   );
 }
 

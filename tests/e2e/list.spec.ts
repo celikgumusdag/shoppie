@@ -1,5 +1,5 @@
 import { readFileSync } from 'node:fs';
-import { addItem, card, expect, swipe, test } from './fixtures';
+import { addItem, card, expect, showBought, swipe, test } from './fixtures';
 
 test('adds an item with a suggested picture and keeps it after a reload', async ({ app }) => {
   await app.locator('#add').click();
@@ -185,4 +185,29 @@ test('explains the gestures in two lines, in every language', async ({ app }) =>
 test('shows its version under the Add button', async ({ app }) => {
   const { version } = JSON.parse(readFileSync('package.json', 'utf8'));
   await expect(app.locator('#version')).toHaveText(`v${version}`);
+});
+
+test('folds away what is bought, and shows it again on a tap', async ({ app }) => {
+  await addItem(app, 'milk');
+  await addItem(app, 'bread');
+  await swipe(app, 'milk', 200);
+  await expect(card(app, 'milk')).toBeHidden();
+  await expect(card(app, 'bread')).toBeVisible();
+  await expect(app.locator('.fold button')).toHaveText('Bought (1)');
+
+  await showBought(app);
+  await expect(card(app, 'milk')).toBeVisible();
+  await swipe(app, 'milk', 200);
+  await expect(app.locator('.fold')).toHaveCount(0);
+  await expect(card(app, 'milk')).toBeVisible();
+});
+
+test('shows the hint only the first few times', async ({ app }) => {
+  await addItem(app, 'milk');
+  await expect(app.locator('#hint')).toBeVisible();
+  for (let open = 0; open < 5; open += 1) {
+    await app.reload();
+    await expect(card(app, 'milk')).toBeVisible();
+  }
+  await expect(app.locator('#hint')).toBeHidden();
 });

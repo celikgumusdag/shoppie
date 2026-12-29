@@ -72,6 +72,7 @@ const nl: Record<MessageKey, string> = {
   suggestedPicture: 'Voorgestelde foto',
   bought: 'gekocht',
   notBought: 'niet gekocht',
+  boughtSection: 'Gekocht ({count})',
   boughtLabel: 'Gekocht',
   notBoughtLabel: 'Niet gekocht',
   deleteLabel: 'Verwijderen',

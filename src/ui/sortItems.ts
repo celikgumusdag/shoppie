@@ -100,7 +100,7 @@ export function makeItemsSortable(list: HTMLElement, moved: Moved): void {
     if (!event.isPrimary || event.button !== 0) return;
     letGo();
     dropped = false;
-    row = (event.target as Element).closest<HTMLElement>('li');
+    row = (event.target as Element).closest<HTMLElement>('li:not(.fold)');
     startX = event.clientX;
     startY = pointerY = event.clientY;
     if (row) holdTimer = setTimeout(pickUp, GESTURE.holdMs);
@@ -159,7 +159,8 @@ function neighbour(
   side: 'previousElementSibling' | 'nextElementSibling',
 ): HTMLElement | null {
   const next = row[side] as HTMLElement | null;
-  return next?.classList.contains('done') === row.classList.contains('done') ? next : null;
+  if (!next || next.classList.contains('fold')) return null;
+  return next.classList.contains('done') === row.classList.contains('done') ? next : null;
 }
 
 function report(row: HTMLElement, moved: Moved): Promise<void> {

@@ -67,6 +67,7 @@ const en = {
   suggestedPicture: 'Suggested picture',
   bought: 'bought',
   notBought: 'not bought',
+  boughtSection: 'Bought ({count})',
   boughtLabel: 'Bought',
   notBoughtLabel: 'Not bought',
   deleteLabel: 'Delete',

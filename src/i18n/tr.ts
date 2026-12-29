@@ -69,6 +69,7 @@ const tr: Record<MessageKey, string> = {
   suggestedPicture: 'Önerilen resim',
   bought: 'alındı',
   notBought: 'alınmadı',
+  boughtSection: 'Alınanlar ({count})',
   boughtLabel: 'Alındı',
   notBoughtLabel: 'Alınmadı',
   deleteLabel: 'Sil',
