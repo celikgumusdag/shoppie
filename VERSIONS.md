@@ -2,6 +2,7 @@
 
 | Version | What changed | Code |
 | :---: | :--- | :---: |
+| **1.4.0** | Add a Support section with a sponsor button | [compare](https://github.com/celikgumusdag/shoppie/compare/e909f42...6325738) |
 | **1.3.21** | Add FUNDING.yml | [compare](https://github.com/celikgumusdag/shoppie/compare/04899db...dba5d0e) |
 | **1.3.20** | Clearer texts for what is left to buy, the gestures and sending a list | [compare](https://github.com/celikgumusdag/shoppie/compare/1adfd26...837f3fe) |
 | **1.3.19** | Hold an item to move it, for everyone who shares the list, and tap to edit | [compare](https://github.com/celikgumusdag/shoppie/compare/4eb2e71...fe7f21c) |
