@@ -89,7 +89,7 @@ const nl: Record<MessageKey, string> = {
   deleteList: 'Lijst verwijderen',
   defaultList: 'Boodschappen',
   listName: 'Naam van de lijst',
-  listPlaceholder: 'Bijvoorbeeld: Schoonmaak',
+  listPlaceholder: 'Bijvoorbeeld: Supermarkt',
   liveOffline: 'Offline: wijzigingen worden later verstuurd',
   joined: 'Je doet mee met deze lijst. Iedereen ziet elkaars wijzigingen.',
   joinFailed:

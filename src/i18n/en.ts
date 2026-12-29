@@ -84,7 +84,7 @@ const en = {
   deleteList: 'Delete list',
   defaultList: 'Shopping list',
   listName: 'List name',
-  listPlaceholder: 'For example: Cleaning',
+  listPlaceholder: 'For example: Grocery',
   liveOffline: 'Offline: changes will be sent later',
   joined: 'You joined this list. Everyone sees each other’s changes.',
   joinFailed: 'Could not open the shared list. Check your connection and try again.',

@@ -86,7 +86,7 @@ const tr: Record<MessageKey, string> = {
   deleteList: 'Listeyi sil',
   defaultList: 'Alışveriş listesi',
   listName: 'Liste adı',
-  listPlaceholder: 'Örneğin: Temizlik',
+  listPlaceholder: 'Örneğin: Süpermarket',
   liveOffline: 'Çevrimdışı: değişiklikler sonra gönderilecek',
   joined: 'Bu listeye katıldınız. Herkes birbirinin değişikliklerini görür.',
   joinFailed: 'Ortak liste açılamadı. Bağlantınızı kontrol edip yeniden deneyin.',

@@ -87,7 +87,7 @@ const ja: Record<MessageKey, string> = {
   deleteList: 'リストを削除',
   defaultList: '買い物リスト',
   listName: 'リスト名',
-  listPlaceholder: '例：掃除用品',
+  listPlaceholder: '例：スーパー',
   liveOffline: 'オフライン：変更はあとで送信されます',
   joined: 'このリストに参加しました。変更は全員に表示されます。',
   joinFailed: '共有リストを開けませんでした。接続を確認して、もう一度お試しください。',
