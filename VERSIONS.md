@@ -2,6 +2,7 @@
 
 | Version | What changed | Code |
 | :---: | :--- | :---: |
+| **1.11.0** | An emoji of the product instead of its first letter when there is no picture | [compare](https://github.com/celikgumusdag/shoppie/compare/f49802a...19a59d3) |
 | **1.10.0** | More items on screen, what is bought folds away, hint only at first, clean bottom edge | [compare](https://github.com/celikgumusdag/shoppie/compare/09d5b13...6eea2cc) |
 | **1.9.2** | Swipe only once the rows have stopped moving | [compare](https://github.com/celikgumusdag/shoppie/compare/21c2f2c...e6d4bda) |
 | **1.9.1** | Tap outside a dialog to cancel, keyboard only on tapping a field, smaller version at the very bottom | [compare](https://github.com/celikgumusdag/shoppie/compare/008326f...dc0e103) |
