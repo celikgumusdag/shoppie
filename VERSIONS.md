@@ -2,6 +2,7 @@
 
 | Version | What changed | Code |
 | :---: | :--- | :---: |
+| **1.12.1** | Show the app icon on the iPhone Home Screen | [compare](https://github.com/celikgumusdag/shoppie/compare/931be8d...af5d9e4) |
 | **1.12.0** | Suggest 255 more products and fill missing Turkish and English names | [compare](https://github.com/celikgumusdag/shoppie/compare/7ce742f...fc49e15) |
 | **1.11.0** | An emoji of the product instead of its first letter when there is no picture | [compare](https://github.com/celikgumusdag/shoppie/compare/f49802a...19a59d3) |
 | **1.10.0** | More items on screen, what is bought folds away, hint only at first, clean bottom edge | [compare](https://github.com/celikgumusdag/shoppie/compare/09d5b13...6eea2cc) |
