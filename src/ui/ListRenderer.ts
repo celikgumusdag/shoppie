@@ -1,7 +1,7 @@
 import { HINT_OPENS, HINT_STORAGE_KEY } from '../config';
 import type { ListItem } from '../domain/ShoppingItem';
 import { t } from '../i18n';
-import { animateRows, rememberRows } from './boughtEffect';
+import { animateRows, rememberRows, settleRows } from './boughtEffect';
 import { countText } from './countText';
 import { createElement } from './createElement';
 import { byId } from './dom';
@@ -32,7 +32,7 @@ export function renderList<T extends ListItem>(items: T[], view: ListView<T>): v
   const before = rememberRows(list);
   list.replaceChildren(...rows);
   if (bought) list.insertBefore(foldRow(list, bought, lang), rows.find(isDone) ?? null);
-  animateRows(rows, before);
+  animateRows(list, rows, before);
   renderSummary(items, view.shared, lang);
 }
 
@@ -45,6 +45,7 @@ function foldRow(list: HTMLElement, count: number, lang: string): HTMLLIElement 
   button.type = 'button';
   button.setAttribute('aria-expanded', String(list.classList.contains('show-bought')));
   button.onclick = () => {
+    settleRows();
     // Or folding again would play the last effect once more.
     for (const each of list.children) each.classList.remove('just-done', 'just-undone');
     button.setAttribute('aria-expanded', String(list.classList.toggle('show-bought')));

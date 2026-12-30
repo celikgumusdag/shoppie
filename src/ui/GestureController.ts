@@ -88,8 +88,11 @@ export function attachGestures(
     const moved = swiping ? dx : 0;
     const enough = threshold();
     reset();
-    if (moved > enough) toggle();
-    else if (moved < -enough) remove?.();
+    if (moved > enough) {
+      // The effect goes on from where the finger let go, not from where the card started.
+      li.dataset.from = `${moved}px`;
+      toggle();
+    } else if (moved < -enough) remove?.();
   };
 
   card.onpointercancel = reset;

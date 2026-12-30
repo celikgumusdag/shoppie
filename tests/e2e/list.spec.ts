@@ -38,6 +38,7 @@ test('opens the editor when a card is tapped, and not after a swipe', async ({ a
   await swipe(app, 'rice', 200);
   await expect(app.locator('#count')).toHaveText('All done 🎉');
   await expect(app.locator('#editor')).toBeHidden();
+  await showBought(app);
   await card(app, 'rice').click();
   await expect(app.locator('#entry')).toHaveValue('rice');
 });
@@ -217,4 +218,21 @@ test('shows what a product looks like when it has no picture', async ({ app }) =
   await addItem(app, 'for grandma');
   await expect(card(app, 'milk').locator('.pic')).toHaveText('🥛');
   await expect(card(app, 'for grandma').locator('.pic')).toHaveText('F');
+});
+
+test('says goodbye to a bought item where it stands, then puts it away', async ({ app }) => {
+  await addItem(app, 'bread');
+  await addItem(app, 'eggs');
+  const names = () => app.locator('#list li:not(.fold) .name').allInnerTexts();
+  const before = await names();
+  await swipe(app, before[0] ?? '', 200);
+  // Still first, not already down with what was bought before.
+  await expect(app.locator('#list li').first()).toHaveClass(/just-done/);
+  expect(await names()).toEqual(before);
+  await app.waitForTimeout(700);
+  await expect(card(app, before[0] ?? '')).not.toBeInViewport();
+  await expect(app.locator('#list li.just-done')).toBeVisible();
+  // Afterwards it is below the others, under the fold.
+  await expect(app.locator('#list li.just-done')).toHaveCount(0);
+  await expect(app.locator('#list li .name').last()).toHaveText(before[0] ?? '');
 });
