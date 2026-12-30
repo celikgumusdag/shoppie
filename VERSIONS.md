@@ -2,6 +2,7 @@
 
 | Version | What changed | Code |
 | :---: | :--- | :---: |
+| **1.13.2** | Give cards, buttons and the open list a shadow that can be seen | [compare](https://github.com/celikgumusdag/shoppie/compare/95cce00...11ab127) |
 | **1.13.1** | Put translated product names on the right rows, and name the Add item button on an empty list | [compare](https://github.com/celikgumusdag/shoppie/compare/ec9c947...bfeafe9) |
 | **1.13.0** | Send a bought item off the way it was swiped, with a big tick | [compare](https://github.com/celikgumusdag/shoppie/compare/77f3e4b...1591dd5) |
 | **1.12.1** | Show the app icon on the iPhone Home Screen | [compare](https://github.com/celikgumusdag/shoppie/compare/931be8d...af5d9e4) |
