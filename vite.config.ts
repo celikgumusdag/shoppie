@@ -75,7 +75,7 @@ function linkPreviews(): Plugin {
 }
 
 /** Files from public/ that the app needs without a connection. */
-const PUBLIC_FILES = ['device.html', 'icon.svg', 'icon-180.png', 'icon-192.png'];
+const PUBLIC_FILES = ['device.html', 'icon-192.png'];
 
 const DICTIONARY = new RegExp(`^assets/(${LANGUAGES.join('|')})-`);
 
@@ -129,6 +129,29 @@ function installedCheck(): Plugin {
   };
 }
 
+/**
+ * iOS 27 often fails to download the linked icon for "Add to Home Screen" and
+ * shows a letter instead, so the build writes the icon into the page itself.
+ */
+function inlineTouchIcon(): Plugin {
+  const link = /<link rel="apple-touch-icon"[^>]*>/;
+  return {
+    name: 'inline-touch-icon',
+    apply: 'build',
+    transformIndexHtml: {
+      order: 'pre',
+      handler(html) {
+        if (!link.test(html)) throw new Error('index.html has no apple-touch-icon link');
+        const icon = readFileSync('public/icon-180.png', 'base64');
+        return html.replace(
+          link,
+          `<link rel="apple-touch-icon" sizes="180x180" href="data:image/png;base64,${icon}">`,
+        );
+      },
+    },
+  };
+}
+
 export default defineConfig({
   // Relative URLs, so the build works under any path (GitHub Pages serves /shoppie/).
   base: './',
@@ -136,7 +159,13 @@ export default defineConfig({
   define: {
     __APP_VERSION__: JSON.stringify(JSON.parse(readFileSync('package.json', 'utf8')).version),
   },
-  plugins: [deploymentVersion(), linkPreviews(), installedCheck(), offlineCopy()],
+  plugins: [
+    deploymentVersion(),
+    inlineTouchIcon(),
+    linkPreviews(),
+    installedCheck(),
+    offlineCopy(),
+  ],
   // Keeps media queries readable for iPhones older than the Vite default.
   build: { cssTarget: 'safari15' },
   test: { include: ['tests/unit/**/*.test.ts'] },
