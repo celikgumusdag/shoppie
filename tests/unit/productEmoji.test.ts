@@ -23,3 +23,20 @@ describe('productEmoji', () => {
     expect(productEmoji('Something for grandma')).toBeNull();
   });
 });
+
+// Names that once landed on the rows of other products.
+import { expect as check, describe as group, it as test } from 'vitest';
+
+group('what a product looks like, by its everyday name', () => {
+  test.each([
+    ['stroopwafels', '🧇'],
+    ['Karamelli waffle', '🧇'],
+    ['kroepoek', '🍘'],
+    ['detergent', '🧺'],
+    ['kipfilet', '🍗'],
+    ['Tavuk fileto', '🍗'],
+    ['Fıstık ezmesi', '🥜'],
+  ])('%s is %s', (name, emoji) => {
+    check(productEmoji(name)).toBe(emoji);
+  });
+});

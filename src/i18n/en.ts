@@ -6,7 +6,7 @@ const en = {
   home: 'Home',
   hint: 'Swipe right when bought, left to delete.\nTap to edit, hold to move.',
   emptyStrong: 'Your list is empty.',
-  emptyHint: 'Tap the + button to add your first item.',
+  emptyHint: 'Tap “Add item” below to add your first item.',
   clear: 'Empty the whole list',
   addItem: 'Add item',
   editItem: 'Edit item',

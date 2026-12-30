@@ -36,75 +36,75 @@ Fish|Vis|Balık|魚=さかな|🐟
 Olive oil|Olijfolie|Zeytinyağı|オリーブオイル|🫒
 Olives|Olijven|Zeytin|オリーブ|🫒
 Dish soap||Bulaşık deterjanı|食器用洗剤=しょっきようせんざい|🧼
-Laundry detergent|Wasmiddel|Çamaşır deterjanı,Deterjan|洗濯洗剤=せんたくせんざい|🧺
+Laundry detergent,Detergent|Wasmiddel|Çamaşır deterjanı,Deterjan|洗濯洗剤=せんたくせんざい|🧺
 Shampoo|Shampoo|Şampuan|シャンプー|🧴
 Toothpaste|Tandpasta|Diş macunu|歯磨き粉=はみがきこ|🪥
 Paper towels|Keukenpapier,Keukenrol|Kağıt havlu|キッチンペーパー|🧻
 Napkins|Servetten|Peçete|紙ナプキン=かみなぷきん|🧻
 Trash bags,Garbage bags||Çöp poşeti|ゴミ袋=ごみぶくろ|🗑
 Diapers,Nappies|Luiers|Bebek bezi|おむつ|👶
-|Rundergehakt|Kuark peyniri||🥩
-|Kipfilet|||🍗
-Semi-skimmed yogurt|Pindakaas|||🥜
+Minced beef|Rundergehakt|||🥩
+Chicken fillet|Kipfilet|Tavuk fileto||🍗
+|Pindakaas|||🥜
 |Hagelslag|||🍫
-|Vla|Çilekler||🍮
-|Kwark|||🍨
-Luncheon meat|Halfvolle melk|||🥛
-Cooked leg ham|Halfvolle yoghurt|||🍨
-Dutch smoked sausage|Karnemelk|||🥛
-Spiced honey cake|Aardbeien|Baharatlı kek||🍓
-Breakfast bacon|Hamburgers|Kahvaltılık bacon||🍔
-|Boterhamworst|||🌭
-Bolognese|Beenham|||🌭
-|Rookworst|||🌭
-Apple syrup|Ontbijtkoek|Elma pekmezi||🍰
-|Ontbijtspek|||🥓
+Dutch custard|Vla|||🍮
+|Kwark|Kuark peyniri||🍨
+|Halfvolle melk|||🥛
+Semi-skimmed yogurt|Halfvolle yoghurt|||🍨
+|Karnemelk|||🥛
+|Aardbeien|Çilekler||🍓
+|Hamburgers|||🍔
+Luncheon meat|Boterhamworst|||🌭
+Cooked leg ham|Beenham|||🌭
+Dutch smoked sausage|Rookworst|||🌭
+Spiced honey cake|Ontbijtkoek|Baharatlı kek||🍰
+Breakfast bacon|Ontbijtspek|Kahvaltılık bacon||🥓
 |Ontbijtgranen|||🥣
-|Bolognesesaus|||🥫
-Porridge oats|Appelmoes|||🍎
-|Appelstroop|||🍯
-Bami goreng|Pannenkoeken|||🍪
-Nasi goreng|Knäckebröd|||🍘
+Bolognese|Bolognesesaus|||🥫
+|Appelmoes|||🍎
+Apple syrup|Appelstroop|Elma pekmezi||🍯
+|Pannenkoeken|||🍪
+|Knäckebröd|||🍘
 |Crackers|||🍘
-|Havermout|||🥣
-Bitterballen|Muesli|||🥣
-Frikandel|Bami|||🍜
-|Nasi|||🍚
-|Noedels|Balık parmak||🍜
-Cheese soufflés|Kroketten|Kaşarlı kroket||🧆
-Mixed salad|Bitterballen|Karışık salata||🧆
-Winter carrots|Frikandellen|Kışlık havuç||🧆
-Flat beans|Friet|Ayşe kadın fasulyesi||🍟
-|Vissticks|||🐟
-|Kaassoufflés|||🧀
-|Gemengde sla|||🥗
-|Winterpeen|||🥕
-|Snijbonen|||🥗
+Porridge oats|Havermout|||🥣
+|Muesli|||🥣
+Bami goreng|Bami|||🍜
+Nasi goreng|Nasi|||🍚
+|Noedels|||🍜
+|Kroketten|||🧆
+Bitterballen|Bitterballen|||🧆
+Frikandel|Frikandellen|||🧆
+|Friet|||🍟
+|Vissticks|Balık parmak||🐟
+Cheese soufflés|Kaassoufflés|Kaşarlı kroket||🧀
+Mixed salad|Gemengde sla|Karışık salata||🥗
+Winter carrots|Winterpeen|Kışlık havuç||🥕
+Flat beans|Snijbonen|Ayşe kadın fasulyesi||🥗
 |Sperziebonen|||🥗
 |Bloemkool|||🥦
-Coffee pads|Andijvie|Kahve pedi||🥬
-|Witlof|Kahve kapsülü||🥬
-Coffee milk|Boerenkool|Kahve sütü||🥬
+|Andijvie|||🥬
+|Witlof|||🥬
+|Boerenkool|||🥬
 |Spitskool|||🥬
-Chicken thigh fillet|Komkommer|Kemiksiz tavuk but||🥒
-|Koffiepads|||☕
-Currant buns|Koffiecups|Kuş üzümlü çörek||☕
-|Koffiemelk|||🥛
-Satay sauce|Koffiefilters|Satay sosu||☕
-|Kipdijfilet|||🍗
-Slavink|Kruidenboter|||🧈
-Bacon strips|Krentenbollen|Bacon dilimleri||🍞
-Stroopwafels|Kroepoek|Karamelli waffle||🍘
-|Satésaus|||🥫
-Scouring sponges|Sambal|||🥫
-|Slavinken|||🥩
-|Spekreepjes|||🥓
-Moist toilet tissue|Stroopwafels|Islak tuvalet mendili||🧇
+|Komkommer|||🥒
+Coffee pads|Koffiepads|Kahve pedi||☕
+|Koffiecups|Kahve kapsülü||☕
+Coffee milk|Koffiemelk|Kahve sütü||🥛
+|Koffiefilters|||☕
+Chicken thigh fillet|Kipdijfilet|Kemiksiz tavuk but||🍗
+|Kruidenboter|||🧈
+Currant buns|Krentenbollen|Kuş üzümlü çörek||🍞
+|Kroepoek|||🍘
+Satay sauce|Satésaus|Satay sosu||🥫
+|Sambal|||🥫
+Slavink|Slavinken|||🥩
+Bacon strips|Spekreepjes|Bacon dilimleri||🥓
+Stroopwafels|Stroopwafels|Karamelli waffle||🧇
 |Slagroom|||🥛
-|Schuursponsjes|||🧽
+Scouring sponges|Schuursponsjes|||🧽
 |Vaatwastabletten|||🧴
 |Vuilniszakken|||🗑
-|Vochtig toiletpapier|||🧻
+Moist toilet tissue|Vochtig toiletpapier|Islak tuvalet mendili||🧻
 |Wasverzachter|||🧺
 |Wijn|||🍷
 |Wc-papier|||🧻
@@ -126,34 +126,34 @@ Moist toilet tissue|Stroopwafels|Islak tuvalet mendili||🧇
 |Afwasmiddel|||🧼
 |Allesreiniger|||🧴
 |Aluminiumfolie|||📦
-Mature cheese|Chocoladepasta|Olgun kaşar||🍫
+|Chocoladepasta|||🍫
 |Chocolademelk|||🥤
 |Chocoladevla|||🍮
 |Jonge kaas|||🧀
 |Oude kaas|||🧀
-|Belegen kaas|||🧀
+Mature cheese|Belegen kaas|Olgun kaşar||🧀
 |Geraspte kaas|||🧀
-Fat-free yogurt|Kattenbrokken|Yağsız yoğurt||🐱
-Silverskin onions|Kattenbakvulling|Arpacık soğan turşusu||🐱
+|Kattenbrokken|||🐱
+|Kattenbakvulling|||🐱
 |Mandarijnen|||🍊
 |Maandverband|||🩸
 |Magere melk|||🥛
-|Magere yoghurt|||🍨
-|Zilveruitjes|||🧅
-Sugar-free chewing gum|Vleesvervanger|||🌱
+Fat-free yogurt|Magere yoghurt|Yağsız yoğurt||🍨
+Silverskin onions|Zilveruitjes|Arpacık soğan turşusu||🧅
+|Vleesvervanger|||🌱
 |Vruchtensap|||🧃
 |Sinaasappelsap|||🧃
 |Shoarma|||🌯
-Dutch egg cakes|Smeerkaas|||🧀
-Filled cookies|Suikervrije kauwgom|Dolgulu kurabiye||🍬
-Drinking yogurt|Pepermunt|||🍬
+|Smeerkaas|||🧀
+Sugar-free chewing gum|Suikervrije kauwgom|||🍬
+|Pepermunt|||🍬
 |Paracetamol|||💊
-Diet coke|Pils|Diyet kola||🍺
-|Eierkoeken|||🍪
-|Gevulde koeken|||🍪
-|Drinkyoghurt|||🧃
+|Pils|||🍺
+Dutch egg cakes|Eierkoeken|||🍪
+Filled cookies|Gevulde koeken|Dolgulu kurabiye||🍪
+Drinking yogurt|Drinkyoghurt|||🧃
 |Cola zero|||🥤
-|Cola light|||🥤
+Diet coke|Cola light|Diyet kola||🥤
 |Citroenen|||🍋
 |Cherrytomaten|||🍒
 |Champignons|||🍄
@@ -315,10 +315,10 @@ Cooking cream|Kookroom|Yemeklik krema||🥛
 Whipping cream|Verse slagroom|Sıvı krema|ホイップクリーム|🥛
 Clotted cream||Kaymak||🥛
 Sour cream|Zure room|Ekşi krema|サワークリーム|🥛
-Crème fraîche|Crème fraîche|||🥛
+Crème fraîche|Crème fraîche|Krem fraiş||🥛
 Greek yogurt|Griekse yoghurt|Süzme yoğurt|ギリシャヨーグルト|🍨
 Fruit yogurt|Vruchtenyoghurt|Meyveli yoğurt|フルーツヨーグルト|🍨
-Quark||||🍨
+Quark||Kuark||🍨
 Custard||Puding|プリン|🍮
 Buttermilk||Yayık ayranı||🥛
 Kefir|Kefir|Kefir|ケフィア|🥛
@@ -342,7 +342,7 @@ Chicken nuggets|Kipnuggets|Tavuk nugget|チキンナゲット|🍗
 Stewing beef|Runderlappen|Kuşbaşı et||🥩
 Steak|Biefstuk|Biftek|ステーキ|🥩
 Pork|Varkensvlees|Domuz eti|豚肉=ぶたにく|🥩
-Pork chops|Karbonades||豚ロース=ぶたろーす|🥩
+Pork chops|Karbonades|Domuz pirzola|豚ロース=ぶたろーす|🥩
 Pork belly|Speklap||豚バラ肉=ぶたばらにく|🥩
 Lamb|Lamsvlees|Kuzu eti|ラム肉=らむにく|🥩
 Lamb chops|Lamskoteletten|Kuzu pirzola|ラムチョップ|🥩
@@ -400,7 +400,7 @@ White beans|Witte bonen|Kuru fasulye|白いんげん豆=しろいんげんまめ
 Kidney beans|Kidneybonen|Barbunya|キドニービーンズ|🫘
 Black beans|Zwarte bonen|Siyah fasulye|黒豆=くろまめ|🫘
 Baked beans|Witte bonen in tomatensaus|Barbunya pilaki||🥫
-Brown beans|Bruine bonen|||🫘
+Brown beans|Bruine bonen|Kahverengi fasulye||🫘
 Split peas|Spliterwten|Kırık bezelye||🫘
 Corn starch|Maïzena|Nişasta|片栗粉=かたくりこ|🌾
 Corn flour|Maismeel|Mısır unu||🌾
@@ -740,8 +740,8 @@ Tiramisu|Tiramisu|Tiramisu|ティラミス|🍰
 Macarons|Macarons|Makaron|マカロン
 Gingerbread||Zencefilli kurabiye|ジンジャーブレッド|🍪
 Speculoos|Speculaas|||🍪
-|Oliebollen|||🍩
-|Poffertjes|||🥞
+Dutch doughnuts|Oliebollen|||🍩
+Mini pancakes|Poffertjes|Mini pankek||🥞
 Sponge cake|Biscuitdeeg|Pandispanya|カステラ|🍰
 Tart||Tart|タルト|🥧
 Jelly|Gelatinepudding|Jöle|ゼリー|🍯
@@ -761,7 +761,7 @@ Chestnuts|Kastanjes|Kestane||🌰
 Prunes|Gedroogde pruimen|Kuru erik|プルーン|🍑
 Shredded coconut|Geraspte kokos|Rendelenmiş hindistan cevizi|ココナッツフレーク|🥥
 Poppy seeds|Maanzaad|Haşhaş tohumu|けしの実=けしのみ|🧂
-Honeydew melon|Honingmeloen|||🍈
+Honeydew melon|Honingmeloen|Ballı kavun||🍈
 Cantaloupe|Cantaloupe|||🍈
 Lychees|Lychees|Liçi|ライチ|🍈
 Dragon fruit|Drakenfruit|Ejder meyvesi|ドラゴンフルーツ|🍈
@@ -792,12 +792,12 @@ Broad beans|Tuinbonen|Bakla|そら豆=そらまめ|🫘
 Snow peas|Peultjes|Sultani bezelye|さやえんどう|🥗
 Mung beans|Mungbonen|Maş fasulyesi|緑豆=りょくとう|🫘
 Soybeans|Sojabonen|Soya fasulyesi|大豆=だいず|🫘
-Adzuki beans|Adzukibonen|Kereviz tuzu|小豆=あずき|🫘
+Adzuki beans|Adzukibonen||小豆=あずき|🫘
 Shiitake mushrooms|Shiitake|Shiitake mantarı||🍄
 Oyster mushrooms|Oesterzwammen|İstiridye mantarı|ひらたけ|🍄
 Portobello mushrooms|Portobello's|Portobello mantarı|ポートベロー|🍄
 King oyster mushrooms|Koningsoesterzwammen|Kral istiridye mantarı|エリンギ|🍄
-Celery salt|Selderijzout|||🧂
+Celery salt|Selderijzout|Kereviz tuzu||🧂
 Baby corn|Mini-maïs|Bebek mısır|ヤングコーン|🌽
 Bamboo shoots|Bamboescheuten|Bambu filizi|たけのこ|🥗
 Lemongrass|Citroengras|Limon otu|レモングラス|🌿
@@ -856,7 +856,7 @@ Prosciutto|Rauwe ham|Prosciutto|生ハム=なまはむ|🌭
 Pepperoni|Pepperoni|Pepperoni|ペパロニ|🌭
 Liverwurst|Leverworst||レバーペースト|🥩
 Pâté|Paté|Pate|パテ|🌭
-|Filet americain|||🌭
+Filet americain|Filet americain|||🌭
 Beef jerky|Beef jerky|Kurutulmuş et|ビーフジャーキー|🥩
 Rabbit|Konijn|Tavşan eti|うさぎ肉=うさぎにく|🥩
 Mutton|Schapenvlees|Koyun eti|マトン|🥩
@@ -927,7 +927,7 @@ Prawn crackers||Karides cipsi|えびせん|🍘
 Paella|Paella|Paella|パエリア|🍲
 Burritos|Burrito's|Burrito|ブリトー|🌯
 Tacos|Taco's|Taco|タコス|🌮
-Quesadillas|Quesadilla's||ケサディーヤ|🌮
+Quesadillas|Quesadilla's|Kesadiya|ケサディーヤ|🌮
 Sandwich|Boterham|Sandviç|サンドイッチ|🥪
 Quiche|Quiche|Kiş|キッシュ|🥧
 Omelette|Omelet|Omlet|オムレツ|🥚
@@ -972,7 +972,7 @@ Almond butter|Amandelpasta||アーモンドバター|🥜
 Grape juice|Druivensap|Üzüm suyu|ぶどうジュース|🧃
 Pineapple juice|Ananassap|Ananas suyu|パイナップルジュース|🧃
 |Kersensap|Vişne suyu||🧃
-Cranberry juice|Cranberrysap||クランベリージュース|🧃
+Cranberry juice|Cranberrysap|Turna yemişi suyu|クランベリージュース|🧃
 Pomegranate juice|Granaatappelsap|Nar suyu|ざくろジュース|🧃
 ||Şalgam suyu||🥤
 Vegetable juice|Groentesap|Sebze suyu|野菜ジュース=やさいじゅーす|🧃
@@ -995,7 +995,7 @@ Tequila|Tequila|Tekila|テキーラ|🥃
 Brandy|Brandewijn|Brendi|ブランデー|🥃
 Liqueur|Likeur|Likör|リキュール|🥃
 Vermouth|Vermout|Vermut|ベルモット|🍷
-|Jenever|||🥃
+Genever|Jenever|||🥃
 Port wine|Port|Porto şarabı|ポートワイン|🍷
 Electric toothbrush|Elektrische tandenborstel|Elektrikli diş fırçası|電動歯ブラシ=でんどうはぶらし|🪥
 Interdental brushes|Ragers|Arayüz fırçası|歯間ブラシ=しかんぶらし|🪥
@@ -1140,42 +1140,42 @@ Hay|Hooi|Saman|干し草=ほしくさ|🐰
 |||佃煮=つくだに
 |||きな粉=きなこ
 |||あんこ
-Mixed pork and beef mince||Dana domuz karışık kıyma|ほうじ茶=ほうじちゃ
-Mixed mince|||玄米茶=げんまいちゃ
+|||ほうじ茶=ほうじちゃ
+|||玄米茶=げんまいちゃ
 |||甘酒=あまざけ
-Kashkaval|Kashkaval|Baharatlı kıyma||🧀
+Kashkaval|Kashkaval|||🧀
 Lean ground beef||Dana kıyma|牛ひき肉=ぎゅうひきにく|🥩
-Soup meatballs|Half-om-halfgehakt|Çorbalık köfte||🥩
-Cervelat|Gemengd gehakt|Karışık kıyma|合いびき肉=あいびきにく|🥩
+Mixed pork and beef mince|Half-om-halfgehakt|Dana domuz karışık kıyma||🥩
+Mixed mince|Gemengd gehakt|Karışık kıyma|合いびき肉=あいびきにく|🥩
 Ground chicken|Kipgehakt|Tavuk kıyma|鶏ひき肉=とりひきにく|🍗
-|Gebraden gehakt|||🥩
-|Gehaktballetjes|Misket köfte|肉団子=にくだんご|🥩
-|Soepballetjes|||🥣
-|Cervelaat|||🌭
-|Katenspek|||🥓
+Seasoned mince|Gebraden gehakt|Baharatlı kıyma||🥩
+Small meatballs|Gehaktballetjes|Misket köfte|肉団子=にくだんご|🥩
+Soup meatballs|Soepballetjes|Çorbalık köfte||🥣
+Cervelat|Cervelaat|||🌭
+Smoked pork belly|Katenspek|Füme domuz döşü||🥓
 Bacon bits||||🥓
-Diced bacon|Spekblokjes|Serrano jambonu||🥓
+Diced bacon|Spekblokjes|Küp bacon||🥓
 |Speklapjes|||🥓
 |Achterham|||🌭
 |Schouderham|||🌭
 |Yorkham|||🌭
-Serrano ham|Serranoham||ハモンセラーノ|🌭
+Serrano ham|Serranoham|Serrano jambonu|ハモンセラーノ|🌭
 Smoked beef|Rookvlees|Füme et||🥩
 Smoked chicken|Gerookte kipfilet|Füme tavuk|スモークチキン|🍗
 Smoked turkey|Kalkoenfilet|Hindi füme|スモークターキー|🍗
-Liver pâté|Metworst|Ciğer ezmesi||🌭
+|Metworst|||🌭
 |Droge worst|||🌭
 |Ossenworst|||🌭
 |Leverkaas|||🌭
-Pâté spread|Smeerleverworst|||🌭
-|Leverpastei|||🌭
+Pâté spread|Smeerleverworst|Sürülebilir ciğer ezmesi||🌭
+Liver pâté|Leverpastei|Ciğer ezmesi||🌭
 |Zult|||🌭
 Pancetta|Pancetta|Pancetta|パンチェッタ|🥓
 Coppa|Coppa||コッパ|🌭
 Fuet|Fuet|||🌭
 Carpaccio|Carpaccio|Carpaccio|カルパッチョ|🥩
 Corned beef|Corned beef|Konserve sığır eti|コンビーフ|🥩
-|Knakworst|||🌭
+Cocktail sausages|Knakworst|||🌭
 Frankfurters|Frankfurters|Frankfurter sosis|フランクフルト|🌭
 Chipolatas|Chipolata|||🌭
 Merguez|Merguez|||🌭
@@ -1186,14 +1186,14 @@ Chicken sausages|Kipworst|Tavuk sosis|チキンソーセージ|🌭
 |Rundervinken|||🥩
 Pork tenderloin|Varkenshaas||豚ヒレ肉=ぶたひれにく|🥩
 |Hamlappen|||🥩
-|Schouderkarbonade|||🥩
+Pork shoulder chops|Schouderkarbonade|||🥩
 Pork ribs|Ribkarbonade|||🥩
-Stewing meat|Fricandeau|||🥩
+|Fricandeau|||🥩
 Cordon bleu|Cordon bleu|Cordon bleu|コルドンブルー|🥩
 |Rollade|||🥩
 |Sukadelappen|||🥩
-|Riblappen|Haşlamalık et||🥩
-|Stoofvlees|Yahnilik et|シチュー用牛肉=しちゅーようぎゅうにく|🍲
+Braising steak|Riblappen|Haşlamalık et||🥩
+Stewing meat|Stoofvlees|Yahnilik et|シチュー用牛肉=しちゅーようぎゅうにく|🍲
 |Runderpoulet|||🥩
 |Biefstukpuntjes|Et sote||🥩
 Beef shank|Schenkel|İncik|牛すね肉=ぎゅうすねにく|🥩
@@ -1201,50 +1201,50 @@ Ribeye|Ribeye|Dana antrikot|リブロース|🥩
 Beef tenderloin|Ossenhaas|Dana bonfile|牛ヒレ肉=ぎゅうひれにく|🥩
 Beef liver|Runderlever|Dana ciğeri|牛レバー=ぎゅうればー|🥩
 Chicken liver|Kippenlevertjes|Tavuk ciğeri|鶏レバー=とりればー|🍗
-Chicken strips|Kipreepjes|||🍗
+Chicken strips|Kipreepjes|Tavuk şerit||🍗
 Diced chicken|Kipblokjes|Tavuk kuşbaşı||🍗
 Chicken tenders|Kiphaasjes|Tavuk bonfile|ささみ|🍗
 Boneless chicken thighs||Tavuk pirzola||🍗
 Chicken drumsticks|Kipdrumsticks|Tavuk baget|手羽元=てばもと|🍗
 Chicken legs|Kippenbouten|Tavuk bacak|鶏もも骨付き肉=とりももほねつきにく|🍗
-Chicken satay|Kipsaté|||🍗
+Chicken satay|Kipsaté|Tavuk satay||🍗
 Chicken burgers|Kipburgers|Tavuk burger|チキンバーガー|🍔
 Chicken schnitzel|Kipschnitzel|Tavuk şinitzel|チキンカツ|🍗
 Shawarma||Şavurma|シャワルマ|🌯
-Chicken shawarma|Kipshoarma|||🌯
+Chicken shawarma|Kipshoarma|Tavuk döner||🌯
 Gyros|Gyros||ギロス|🌯
 Chicken skewers|Kipspiesjes|Tavuk şiş||🍗
 Rotisserie chicken|Gegrilde kip|Kızarmış tavuk,Piliç çevirme|ローストチキン|🍗
-Pulled chicken|Pulled chicken|Mezgit fileto||🍗
+Pulled chicken|Pulled chicken|||🍗
 |Duitse biefstuk|||🥩
-Angus burgers|Angusburgers|Balık tava||🍔
+Angus burgers|Angusburgers|||🍔
 Salmon fillet|Zalmfilet|Somon fileto|サーモンの切り身=さーもんのきりみ|🐟
 Cod fillet|Kabeljauwfilet|Morina fileto||🐟
-|Koolvisfilet|Tütsülenmiş ringa||🐟
+Pollock fillet|Koolvisfilet|Mezgit fileto||🐟
 Pangasius|Pangasiusfilet|Pangasius fileto||🐟
-|Lekkerbekjes||
+Fried fish|Lekkerbekjes|Balık tava|
 Smoked mackerel|Gerookte makreel|Uskumru füme||🐟
-Smoked eel|Gerookte paling|Yengeç salatası||🐟
-Kippers|Bokking|||🐟
+Smoked eel|Gerookte paling|||🐟
+Kippers|Bokking|Tütsülenmiş ringa||🐟
 Seafood|Zeevruchten|Deniz ürünleri|シーフードミックス|🐟
 Tuna salad|Tonijnsalade|Ton balıklı salata|ツナサラダ|🐟
-|Zalmsalade|||🥗
-Celery salad|Krabsalade|Kereviz salatası||🥗
+Salmon salad|Zalmsalade|Somon salatası||🥗
+Crab salad|Krabsalade|Yengeç salatası||🥗
 Egg salad|Eiersalade|Yumurta salatası|たまごサラダ|🥗
 Chicken salad|Kipsalade|Tavuklu salata|チキンサラダ|🍗
-|Kip-kerriesalade|||🍗
+Chicken curry salad|Kip-kerriesalade|Körili tavuk salatası||🍗
 Russian salad|Huzarensalade|Rus salatası||🥗
-|Selderijsalade|||🥗
+Celery salad|Selderijsalade|Kereviz salatası||🥗
 Pasta salad|Pastasalade|Makarna salatası|パスタサラダ|🥗
 Greek salad|Griekse salade|Çoban salata|ギリシャサラダ|🥗
 Caesar salad|Caesarsalade|Sezar salata|シーザーサラダ|🥗
-|Maaltijdsalade|||🥗
+Meal salad|Maaltijdsalade|Öğün salatası||🥗
 Ragout|Ragout|Yahni|ラグー|🍲
-|Rundvleeskroketten|||🥩
+Beef croquettes|Rundvleeskroketten|Etli kroket||🥩
 |Kipcorn|||🍗
 |Bamischijven|||🍜
 Sausage rolls|Saucijzenbroodjes|Sosisli börek||🥟
-|Worstenbroodjes|||🌭
+Sausage buns|Worstenbroodjes|Sosisli çörek||🌭
 Cheese straws|Kaasstengels|Peynirli çubuk||🥨
 Bao buns|Bapao||肉まん=にくまん|🥟
 |Mini-loempia's|||🥟
@@ -1274,27 +1274,27 @@ Ready-made lasagne|Lasagne bolognese|Hazır lazanya||🍝
 Mac and cheese|Mac and cheese|Peynirli makarna|マカロニチーズ|🍝
 Ready meals|Kant-en-klaarmaaltijden|Hazır yemek|お惣菜=おそうざい|🍲
 Baby carrots|Worteltjes|Bebek havuç|ベビーキャロット|🥕
-|Trostomaten|||🍅
+Vine tomatoes|Trostomaten|Salkım domates||🍅
 Plum tomatoes|Pruimtomaten|Sırık domates||🍅
-|Vastkokende aardappelen|||🥔
-Potato slices|Kruimige aardappelen|Dilim patates||🥔
+Waxy potatoes|Vastkokende aardappelen|||🥔
+Floury potatoes|Kruimige aardappelen|||🥔
 Baby potatoes|Krieltjes|Bebek patates|新じゃが=しんじゃが|🥔
 |Röstirondjes|||🥔
-Peas and carrots|Pommes duchesse|Bezelye havuç||🥔
+|Pommes duchesse|||🥔
 Potato gratin|Aardappelgratin|Patates graten|ポテトグラタン|🥔
-|Aardappelschijfjes|||🥔
-|Aardappelkroketjes|Patates kroket||🧆
+Potato slices|Aardappelschijfjes|Dilim patates||🥔
+Potato croquettes|Aardappelkroketjes|Patates kroket||🧆
 Oven fries|Ovenfriet|Fırın patates||🍟
-|Doperwten en wortelen|||🥕
+Peas and carrots|Doperwten en wortelen|Bezelye havuç||🥕
 Runner beans||||🥗
 Fine green beans|Haricots verts|Ayşe kadın fasulye||🥗
 Yardlong beans|Kousenband|Börülce||🥗
-Pointed cabbage||Karışık mantar||🥬
+Pointed cabbage||||🥬
 Chinese cabbage|Chinese kool|||🥬
 Kimchi|Kimchi|Kimchi||🥬
 Butternut squash|Flespompoen,Butternutpompoen|Balkabağı|バターナッツかぼちゃ|🎃
 Cremini mushrooms|Kastanjechampignons|Kestane mantarı|ブラウンマッシュルーム|🍄
-Mixed mushrooms|Gemengde paddenstoelen|||🍄
+Mixed mushrooms|Gemengde paddenstoelen|Karışık mantar||🍄
 Jalapeños|Jalapeño's|Jalapeno biberi|ハラペーニョ|🌶
 Pickled peppers|Pepers|Biber turşusu||🌶
 Pickled onions||Soğan turşusu||🧅
@@ -1302,40 +1302,40 @@ Pickled onions||Soğan turşusu||🧅
 Fried onions|Gebakken uitjes|Kızarmış soğan|フライドオニオン|🧅
 Piccalilli|Piccalilly|||🥫
 Cassava|Cassave|Manyok|キャッサバ|🍠
-Jackfruit|Jackfruit|Çorbalık sebze|ジャックフルーツ|🍈
+Jackfruit|Jackfruit||ジャックフルーツ|🍈
 Edamame|Edamame|Edamame||🫘
 Cauliflower rice|Bloemkoolrijst|Karnabahar pilavı||🥦
-|Bloemkoolroosjes|||🥦
-|Broccoliroosjes|||🥦
-|Soepgroenten|||🥣
+Cauliflower florets|Bloemkoolroosjes|||🥦
+Broccoli florets|Broccoliroosjes|||🥦
+Soup vegetables|Soepgroenten|Çorbalık sebze||🥣
 Stir-fry vegetables|Roerbakgroente,Wokgroente|Wok sebzesi|カット野菜=かっとやさい|🥬
-Raw vegetables|Rauwkost|||🥬
+Raw vegetables|Rauwkost|Çiğ sebze||🥬
 Mixed salad leaves|Slamix|Karışık yeşillik|ベビーリーフ|🥗
 Butter lettuce|Kropsla|Yağlı marul|サラダ菜=さらだな|🥬
 Radicchio|Radicchio|Radika|ラディッキオ|🥬
 Artichoke hearts|Artisjokharten|Enginar kalbi|アーティチョークの水煮=あーてぃちょーくのみずに|🥗
-|Witte asperges|Beyaz kuşkonmaz|ホワイトアスパラガス
+White asparagus|Witte asperges|Beyaz kuşkonmaz|ホワイトアスパラガス
 Green asparagus|Groene asperges|Yeşil kuşkonmaz||🥗
 Corn on the cob|Maiskolven|Koçan mısır||🌽
-|Maiskorrels|Mısır tanesi||🌽
+Corn kernels|Maiskorrels|Mısır tanesi||🌽
 Baby spinach|Bladspinazie|Bebek ıspanak|サラダほうれん草=さらだほうれんそう|🥬
 Creamed spinach|Spinazie à la crème|||🥬
 Alfalfa sprouts|Alfalfa|Yonca filizi|アルファルファ|🥬
-|Kapucijners|||🫘
+Marrowfat peas|Kapucijners|||🫘
 |Flageolets|||🫘
-|Chilibonen|||🌶
+Chili beans|Chilibonen|Acılı fasulye||🌶
 |Galiameloen|||🍈
-|Cantaloupemeloen|Gala elma||🍈
+|Cantaloupemeloen|Kantalup kavun||🍈
 Pink grapefruit|Roze grapefruit|Pembe greyfurt|ピンクグレープフルーツ|🍊
 Red grapes|Rode druiven|Kırmızı üzüm|赤ぶどう=あかぶどう|🍇
 White grapes|Witte druiven|Beyaz üzüm|白ぶどう=しろぶどう|🍇
 |Perssinaasappelen|Sıkmalık portakal||🍊
-Gala apples|Gala-appels|Kırmızı meyveler||🍎
+Gala apples|Gala-appels|Gala elma||🍎
 |Elstar-appels|||🍎
 |Jonagold-appels|||🍎
 |Conference-peren|||🍐
 Mixed berries|Bosvruchten|Orman meyveleri|ミックスベリー|🫐
-|Rode vruchten|||🍓
+Red fruit|Rode vruchten|Kırmızı meyveler||🍓
 Fruit salad|Fruitsalade|Meyve salatası|フルーツサラダ|🥗
 Pineapple chunks|Ananasstukjes|Ananas dilimleri|パイナップル缶=ぱいなっぷるかん|🍍
 Canned peaches|Perziken in blik|Şeftali konservesi|桃缶=ももかん|🥫
@@ -1345,38 +1345,38 @@ Dried cranberries|Gedroogde cranberry's|Kurutulmuş kızılcık||🫐
 Currants|Krenten|Kuş üzümü||🍇
 Banana chips|Bananenchips|Muz cipsi|バナナチップス|🍌
 Fruit compote|Compote|Komposto|コンポート|🍯
-Soft brown sugar|Appelcompote|||🍯
+Apple compote|Appelcompote|Elma kompostosu||🍯
 Fruit pouches|Knijpfruit|Meyve püresi||🍼
-Pearl sugar|Bloemenhoning|Çiçek balı||🍯
-|Suikerstroop|||🍬
+Blossom honey|Bloemenhoning|Çiçek balı||🍯
+Sugar syrup|Suikerstroop|Şeker şurubu||🍬
 Caster sugar|Kristalsuiker|Toz şeker|グラニュー糖=ぐらにゅーとう|🍬
-|Basterdsuiker|||🍬
+Soft brown sugar|Basterdsuiker|||🍬
 Cane sugar|Rietsuiker|Kamış şekeri|きび砂糖=きびざとう|🍬
-|Parelsuiker|||🍬
+Pearl sugar|Parelsuiker|İri toz şeker||🍬
 Stevia|Stevia|Stevya|ステビア|🍬
-|Zoetjes|||🍬
+Sweetener tablets|Zoetjes|Tablet tatlandırıcı||🍬
 Jam sugar|Geleisuiker|Reçel şekeri||🍬
 Sprinkles|Gekleurde hagelslag|Pasta süsü||🍫
 |Vruchtenhagel|||🍬
 |Hagelslag puur|||🍫
 |Hagelslag melk|||🍫
 |Muisjes|||🍬
-|Chocoladevlokken|||🍫
+Chocolate flakes|Chocoladevlokken|Çikolata parçacıkları||🍫
 Cookie butter|Speculoospasta|Speculoos ezmesi||🍯
-Half loaf|Duopasta|Yarım ekmek||🍫
+|Duopasta|||🍫
 Cashew butter|Cashewpasta|Kaju ezmesi|カシューナッツバター|🥜
-|Sesampasta|Kavuzlu buğday ekmeği||🥜
+|Sesampasta|||🥜
 |Flammkuchen|||🥧
-|Heel brood|||🍞
-Sugar bread|Half brood|Şekerli ekmek||🍞
+Whole loaf|Heel brood|Bütün ekmek||🍞
+Half loaf|Half brood|Yarım ekmek||🍞
 Multigrain bread|Meergranenbrood|Çok tahıllı ekmek|雑穀パン=ざっこくぱん|🍞
-Spelt bread|Speltbrood|Beyaz sandviç ekmeği||🍞
-Tiger bread||Esmer sandviç ekmeği||🍞
+Spelt bread|Speltbrood|Kavuzlu buğday ekmeği||🍞
+Tiger bread||||🍞
 |Tijgerbollen|||🍞
-|Suikerbrood|||🍞
+Sugar bread|Suikerbrood|Şekerli ekmek||🍞
 Stollen|Kerststol|Stollen|シュトーレン|🍰
-|Witte bollen|||🍞
-|Bruine bollen|||🍞
+White rolls|Witte bollen|Beyaz sandviç ekmeği||🍞
+Brown rolls|Bruine bollen|Esmer sandviç ekmeği||🍞
 |Italiaanse bollen|||🍞
 Kaiser rolls|Kaiserbroodjes||カイザーロール|🍞
 |Pistoletjes||
@@ -1386,12 +1386,12 @@ Gluten-free bread|Glutenvrij brood|Glutensiz ekmek|グルテンフリーパン|�
 Low-carb bread|Koolhydraatarm brood|||🍞
 Frozen bread|Afbakbroodjes|Dondurulmuş ekmek|冷凍パン=れいとうぱん|🍞
 Rye crispbread|Volkoren knäckebröd|||🍘
-Gingerbread loaf|Volkoren crackers|||🍘
-|Toastjes|||🍞
+|Volkoren crackers|||🍘
+Mini toasts|Toastjes|Mini kızarmış ekmek||🍞
 Melba toast|Melbatoast|Melba tost|メルバトースト|🍘
 Breadsticks|Soepstengels|Grissini|グリッシーニ|🥨
 |Maïswafels|Mısır patlağı||🍘
-|Peperkoek|||🍪
+Gingerbread loaf|Peperkoek|||🍪
 |Kruidkoek|||🍪
 |Gemberkoek|||🍪
 |Krokante muesli|||🥣
@@ -1412,25 +1412,25 @@ Ladyfingers|Lange vingers|Kedi dili|フィンガービスケット|🍪
 Coconut macaroons|Kokosmakronen|Hindistan cevizli kurabiye||🍪
 |Jan hagel|||🍪
 |Speculaasjes|||🍪
-Syrup cookies|Speculaasbrokken|||🍪
+|Speculaasbrokken|||🍪
 |Roze koeken|||🍪
 |Bokkenpootjes|||🍪
 |Kruidnoten|||🍪
 |Pepernoten|||🍪
-|Stroopkoeken|||🍪
+Syrup cookies|Stroopkoeken|||🍪
 |Mergpijpjes|||🍪
-Dutch butter cake|Kano's|Tereyağlı kek||🍪
-Flan|Tompouces|||🍪
+|Kano's|||🍪
+|Tompouces|||🍪
 |Bossche bollen|||🍞
 Profiteroles|Slagroomsoesjes|Profiterol|シュークリーム|🍩
 Eclairs|Eclairs|Ekler|エクレア|🍩
-|Boterkoek|||🍪
-Apple pie mix|Vlaai|Elmalı turta karışımı||🥧
+Dutch butter cake|Boterkoek|Tereyağlı kek||🍪
+Flan|Vlaai|||🥧
 |Roomboter cake|||🍰
 Marble cake|Marmercake|Mozaik kek|マーブルケーキ|🍰
 Carrot cake|Worteltaart|Havuçlu kek|キャロットケーキ|🍰
 Cake mix|Cakemix|Kek karışımı|ケーキミックス|🍰
-|Appeltaartmix|||🌾
+Apple pie mix|Appeltaartmix|Elmalı turta karışımı||🌾
 Brownie mix|Browniemix|||🍰
 |Slagroomtaart|Kremalı pasta|ショートケーキ|🍰
 Apple strudel|Apfelstrudel|Elmalı strudel|アップルシュトゥルーデル|🥧
@@ -1444,18 +1444,18 @@ Crêpes|Flensjes|Krep|クレープ|🥞
 Chocolate mousse|Chocolademousse|Çikolatalı mus|チョコレートムース|🍮
 Crème brûlée|Crème brûlée|Krem brüle|クリームブリュレ|🍮
 Panna cotta|Panna cotta|Panna cotta|パンナコッタ|🍮
-|Bavarois||ババロア|🍮
-|Toetjes|||🍮
+Bavarian cream|Bavarois||ババロア|🍮
+Desserts|Toetjes|Tatlı||🍮
 Chocolate pudding|Chocoladepudding|Çikolatalı puding|チョコプリン|🍮
 Vanilla pudding|Vanillepudding|Vanilyalı puding||🍮
 |Vanillevla|||🍮
 |Blanke vla|||🍮
-Fruit quark|Hopjesvla|Meyveli kuark||🍮
-Custard powder|Custardpoeder||カスタードパウダー|🍮
-|Magere kwark|||🍨
+|Hopjesvla|||🍮
+Custard powder|Custardpoeder|Puding tozu|カスタードパウダー|🍮
+Low-fat quark|Magere kwark|||🍨
 |Volle kwark|||🍨
 |Franse kwark|||🍨
-|Vruchtenkwark|||🍨
+Fruit quark|Vruchtenkwark|Meyveli kuark||🍨
 Low-fat yogurt||Light yoğurt|低脂肪ヨーグルト=ていしぼうよーぐると|🍨
 ||Yarım yağlı yoğurt|
 Full-fat yogurt|Volle yoghurt|Tam yağlı yoğurt||🍨
@@ -1471,13 +1471,13 @@ Organic milk|Biologische melk|Organik süt|有機牛乳=ゆうきぎゅうにゅ
 |Halfvolle koffiemelk|||🥛
 Salted butter|Gezouten roomboter|Tuzlu tereyağı|有塩バター=ゆうえんばたー|🧈
 Unsalted butter|Ongezouten roomboter|Tuzsuz tereyağı|無塩バター=むえんばたー|🧈
-Squirty cream|Halvarine|||🧈
+|Halvarine|Yağı azaltılmış margarin||🧈
 Herb butter||Baharatlı tereyağı|ハーブバター|🧈
 Garlic butter|Knoflookboter|Sarımsaklı tereyağı|ガーリックバター|🧈
 |Bak en braad||
 Shortening|Frituurvet||ショートニング|🧈
-|Spuitbus slagroom|Sprey krema||🥛
-|Kookroom light|||🥛
+Squirty cream|Spuitbus slagroom|Sprey krema||🥛
+Light cooking cream|Kookroom light|Light krema||🥛
 |Zuivelspread|||🥛
 Herb cream cheese|Roomkaas met kruiden|||🧀
 Young Gouda||Taze gouda||🧀
@@ -1515,19 +1515,19 @@ Glass noodles|Glasnoedels|Cam noodle||🍜
 Ramen|Ramen|Ramen||🍜
 Rice paper|Rijstvellen|Pirinç yufkası|ライスペーパー|🌾
 Pearl couscous|Parelcouscous|Kuskus makarna||🍚
-|Pandanrijst|||🍚
-Wheat flour|Witte rijst|Baldo pirinç||🍚
-|Snelkookrijst|||🍚
+Pandan rice|Pandanrijst|Pandan pirinci||🍚
+White rice|Witte rijst|Baldo pirinç||🍚
+Quick-cooking rice|Snelkookrijst|Çabuk pişen pirinç||🍚
 Microwave rice|Magnetronrijst|Hazır pilav|パックご飯=ぱっくごはん|🍚
 Risotto|Risotto|Risotto||🍚
 Polenta|Polenta|Polenta|ポレンタ|🍚
-|Tarwebloem|Buğday unu||🌾
-Almond paste|Patentbloem|Badem ezmesi macunu||🌾
+Wheat flour|Tarwebloem|Buğday unu||🌾
+|Patentbloem|||🌾
 Self-raising flour|Zelfrijzend bakmeel|Kabartma tozlu un||🌾
 Bread mix|Broodmix|Ekmek karışımı|パンミックス|🍞
 Buckwheat flour|Boekweitmeel|Karabuğday unu|そば粉=そばこ|🍚
 Oat flour|Havermeel|Yulaf unu|オーツ粉=おーつこ|🌾
-|Amandelspijs|||🌾
+Almond paste|Amandelspijs|Badem ezmesi macunu||🌾
 Flaked almonds|Amandelschaafsel|Yaprak badem|アーモンドスライス|🥜
 Fondant|Fondant|Şeker hamuru|フォンダン|🌾
 Cream of tartar|Wijnsteenzuur|Krem tartar||🌾
@@ -1544,19 +1544,19 @@ Passata|Gezeefde tomaten,Passata|Domates püresi|トマトピューレ|🥫
 Bolognese sauce||Bolonez sos|ミートソース|🥫
 Carbonara sauce|Carbonarasaus|Karbonara sos|カルボナーラソース|🥫
 Arrabbiata sauce|Arrabbiatasaus|Arabiata sos|アラビアータソース|🥫
-Curry ketchup|Roomsaus|Kremalı sos|クリームソース|🥫
+|Roomsaus|Kremalı sos|クリームソース|🥫
 Cheese sauce|Kaassaus|Peynir sosu|チーズソース|🥫
 Mushroom sauce|Champignonsaus|Mantar sosu||🥫
 Pepper sauce|Pepersaus|Karabiber sosu|ペッパーソース|🥫
 |Kerriesaus|Köri sosu|カレーソース|🥫
-Salad cream|Curryketchup|||🥫
+Curry ketchup|Curryketchup|Körili ketçap||🥫
 |Joppiesaus|||🥫
 Aioli|Aioli|Aioli|アイオリソース|🥫
 Truffle mayonnaise|Truffelmayonaise|Trüflü mayonez||🥫
 Light mayonnaise|Mayonaise light|Light mayonez||🥫
-|Slasaus|||🥫
+Salad cream|Slasaus|||🥫
 Cocktail sauce|Cocktailsaus,Whiskysaus|Kokteyl sosu|カクテルソース|🥫
-|Shoarmasaus|||🌯
+Shawarma sauce|Shoarmasaus|Döner sosu||🌯
 Burger sauce|Hamburgersaus|Burger sosu||🥫
 Sweet chili sauce|Sweet chilisaus|Tatlı acı sos|スイートチリソース|🥫
 Sweet and sour sauce|Zoetzure saus|Tatlı ekşi sos|甘酢あん=あまずあん|🥫
@@ -1581,7 +1581,7 @@ Cranberry sauce|Cranberrysaus|Kızılcık sosu|クランベリーソース|🥫
 Red curry paste|Rode currypasta|Kırmızı köri ezmesi|レッドカレーペースト|🥫
 Green curry paste|Groene currypasta|Yeşil köri ezmesi|グリーンカレーペースト|🥫
 Yellow curry paste|Gele currypasta|Sarı köri ezmesi|イエローカレーペースト|🥫
-|Boemboe|||🥫
+Spice paste|Boemboe|Baharat ezmesi||🥫
 Chicken stock cubes|Kippenbouillonblokjes||チキンブイヨン,鶏がらスープ=とりがらすーぷ|🥣
 Vegetable stock cubes|Groentebouillonblokjes|Sebze bulyon|野菜ブイヨン=やさいぶいよん|🥣
 Beef stock cubes|Runderbouillonblokjes||ビーフブイヨン|🥣
@@ -1601,7 +1601,7 @@ Italian seasoning|Italiaanse kruiden|İtalyan baharatı|イタリアンハーブ
 Taco seasoning|Tacokruiden|Taco baharatı|タコスシーズニング|🧂
 Chicken seasoning|Kipkruiden|Tavuk baharatı||🧂
 |Gehaktkruiden|Köfte baharatı||🥩
-|Nasikruiden|||🧂
+Nasi seasoning|Nasikruiden|||🧂
 |Shoarmakruiden|Döner baharatı||🌯
 Ras el hanout|Ras el hanout|Ras el hanout|ラスエルハヌート|🧂
 Za'atar|Za'atar|Zahter|ザアタル|🧂
@@ -1613,7 +1613,7 @@ Peppercorns|Peperkorrels|Tane karabiber|粒こしょう=つぶこしょう|🧂
 Cinnamon sticks|Kaneelstokjes|Çubuk tarçın|シナモンスティック|🧂
 Ground ginger|Gemberpoeder|Toz zencefil|しょうがパウダー|🧂
 Ground coriander|Korianderpoeder|Toz kişniş||🧂
-|Speculaaskruiden|||🍪
+Speculaas spices|Speculaaskruiden|||🍪
 Himalayan salt|Himalayazout|Himalaya tuzu|ヒマラヤ岩塩=ひまらやがんえん|🧂
 |Keukenzout|Sofra tuzu|食塩=しょくえん
 Extra virgin olive oil|Extra vierge olijfolie|Sızma zeytinyağı|エクストラバージンオリーブオイル|🫒
@@ -1631,7 +1631,7 @@ Roasted peppers|Gegrilde paprika|Közlenmiş biber||🫑
 Red pepper|Rode paprika|Kırmızı biber|赤パプリカ=あかぱぷりか|🫑
 Yellow pepper|Gele paprika|Sarı biber|黄パプリカ=きぱぷりか|🫑
 Green pepper|Groene paprika|Yeşil biber||🫑
-|Naturel chips|Sade cips|うすしおポテトチップス|🥔
+Plain crisps|Naturel chips|Sade cips|うすしおポテトチップス|🥔
 Paprika chips|Paprikachips|Baharatlı cips||🥔
 Ridged chips|Ribbelchips|Tırtıklı cips||🥔
 Cheese and onion chips|Cheese onion chips|Peynirli soğanlı cips||🥔
@@ -1641,19 +1641,19 @@ Sweet popcorn|Zoete popcorn|Tatlı patlamış mısır||🍿
 Popcorn kernels|Popcornmais|Patlamalık mısır||🍿
 Pretzel sticks|Zoute sticks|||🥨
 Party mix|Borrelmix|Kokteyl çerez|おつまみミックス|🥜
-|Borrelnootjes|||🥜
+Coated peanuts|Borrelnootjes|Soslu fıstık||🥜
 Salted peanuts|Gezouten pinda's|Tuzlu fıstık|塩ピーナッツ=しおぴーなっつ|🥜
 Unsalted peanuts|Ongezouten pinda's|Tuzsuz fıstık||🥜
 |Suikerpinda's|Şekerli fıstık||🍬
-|Doppinda's|Kabuklu fıstık|殻付きピーナッツ=からつきぴーなっつ|🥜
+Peanuts in shell|Doppinda's|Kabuklu fıstık|殻付きピーナッツ=からつきぴーなっつ|🥜
 Chocolate peanuts|Pindarotsjes,Chocoladepinda's|Çikolatalı fıstık|チョコピーナッツ|🍫
 |Ongezouten notenmix|Tuzsuz karışık kuruyemiş|無塩ミックスナッツ=むえんみっくすなっつ|🥜
 Chocolate raisins|Chocoladerozijnen|Çikolatalı kuru üzüm|レーズンチョコ|🍫
 Rice crackers|Rijstzoutjes|Pirinç krakeri||🍘
 |Kroepoek naturel|||🍘
 |Emping|||🥜
-Dark chocolate bar|Reep puur|||🍫
-|Reep melk|||🍫
+Dark chocolate bar|Reep puur|Bitter tablet çikolata||🍫
+Milk chocolate bar|Reep melk|Sütlü tablet çikolata||🍫
 Hazelnut chocolate|Hazelnootchocolade|Fındıklı çikolata|ヘーゼルナッツチョコ|🍫
 Pralines|Pralines|Pralin|プラリネ|🍫
 Chocolate coins|Chocolademunten|Çikolata para||🍫
@@ -1695,9 +1695,9 @@ Raspberry syrup|Frambozensiroop|Ahududu şurubu||🥤
 Grenadine|Grenadine|Nar şurubu,Grenadin|グレナデンシロップ|🥤
 Elderflower cordial|Vlierbloesemsiroop|Mürver çiçeği şurubu|エルダーフラワーシロップ|🥤
 Blackcurrant soda|Cassis|||🥤
-|Multivruchtensap|Karışık meyve suyu|ミックスジュース|🧃
-|Perensap|Armut suyu||🧃
-|Verse jus|Taze portakal suyu|
+Multifruit juice|Multivruchtensap|Karışık meyve suyu|ミックスジュース|🧃
+Pear juice|Perensap|Armut suyu||🧃
+Fresh juice|Verse jus|Taze portakal suyu|
 Peach juice|Perziksap|Şeftali suyu|ピーチジュース|🧃
 Mango juice|Mangosap|Mango suyu|マンゴージュース|🧃
 Carrot juice|Wortelsap|Havuç suyu|にんじんジュース|🧃
@@ -1705,14 +1705,14 @@ Ginger shots|Gembershots|Zencefil shot|ジンジャーショット|🥤
 Mineral water|Mineraalwater|Doğal mineralli su||💧
 Flavored water|Water met smaak|Meyveli soda|フレーバーウォーター|💧
 Protein shake|Proteïneshake|Protein içeceği|プロテインドリンク|🥤
-|Sojadrink|||🥛
-Decaf coffee pads|Haverdrink|Kafeinsiz kahve pedi||🥛
-Filter coffee|Amandeldrink|||🥛
-|Kokosdrink|||🥛
+Soy drink|Sojadrink|Soya içeceği||🥛
+Oat drink|Haverdrink|Yulaf içeceği||🥛
+Almond drink|Amandeldrink|Badem içeceği||🥛
+Coconut drink|Kokosdrink|Hindistan cevizi içeceği||🥛
 |Koffiecups ristretto|||☕
 |Koffiecups lungo|||☕
-|Cafeïnevrije koffiepads|||☕
-|Filterkoffie||ドリップコーヒー|☕
+Decaf coffee pads|Cafeïnevrije koffiepads|Kafeinsiz kahve pedi||☕
+Filter coffee|Filterkoffie||ドリップコーヒー|☕
 Latte|Latte|Latte|カフェラテ|☕
 Latte macchiato|Latte macchiato|Latte macchiato|ラテマキアート|☕
 Chai tea|Chaithee|Masala çayı|チャイ|🍵
@@ -1725,19 +1725,19 @@ Lemon tea|Citroenthee|Limonlu çay|レモンティー|🍵
 Rosehip tea|Rozenbottelthee|Kuşburnu çayı|ローズヒップティー|🍵
 Fennel tea|Venkelthee|Rezene çayı||🍵
 Lager||Pilsen bira|ピルスナー|🍺
-|Krat bier|Kasa bira||🍺
+Crate of beer|Krat bier|Kasa bira||🍺
 Craft beer|Speciaalbier|Butik bira|クラフトビール|🍺
 Wheat beer|Witbier,Weizen|Buğday birası|白ビール=しろびーる|🍺
 IPA|IPA|IPA|IPAビール|🍺
 |Tripel||
 |Quadrupel|||🍺
-House red wine|Dubbel|||🍺
-House white wine|Bokbier|||🍺
+|Dubbel|||🍺
+Bock beer|Bokbier|||🍺
 Stout|Stout|Siyah bira|スタウト|🍺
 Fruit beer|Fruitbier,Kriek|Meyveli bira||🍺
 Shandy,Radler|Radler|Radler|シャンディガフ|🍺
-|Huiswijn rood|||🍷
-|Huiswijn wit|||🍷
+House red wine|Huiswijn rood|||🍷
+House white wine|Huiswijn wit|||🍷
 Chardonnay|Chardonnay|Chardonnay|シャルドネ|🍷
 Sauvignon blanc|Sauvignon blanc|Sauvignon blanc|ソーヴィニヨン・ブラン|🍷
 Pinot grigio|Pinot grigio|Pinot grigio|ピノ・グリージョ|🍷
@@ -1762,19 +1762,19 @@ Gin and tonic|Gin-tonic|Cin tonik|ジントニック|🍸
 Mojito|Mojito|Mojito|モヒート|🍹
 Piña colada|Piña colada|Pina colada|ピニャコラーダ|🍹
 |Spritz|Spritz||🍷
-Cheese schnitzels|Vegetarische burger|Peynirli şnitzel||🍔
+|Vegetarische burger|||🍔
 Meat substitute||Bitkisel et|大豆ミート=だいずみーと|🌱
 Vegetarian mince|Vegetarisch gehakt|Bitkisel kıyma||🌱
 Vegetarian sausages|Vegetarische worst|Vegan sosis||🌱
 Vegetarian nuggets|Vegetarische nuggets|Vegan nugget||🌱
-Baby porridge|Kaasschnitzels|Bebek lapası||🧀
-|Groenteburgers|Sebze burger||🍔
+Cheese schnitzels|Kaasschnitzels|Peynirli şnitzel||🧀
+Vegetable burgers|Groenteburgers|Sebze burger||🍔
 Follow-on milk|Opvolgmelk||フォローアップミルク|🍼
-|Peutermelk|||🥛
+Toddler milk|Peutermelk|||🥛
 Baby snacks|Babysnacks,Babykoekjes|Bebek bisküvisi|ベビーおやつ|🍼
-|Babypap||
+Baby porridge|Babypap|Bebek lapası|
 Diaper pants|Luierbroekjes|Külot bez|パンツタイプおむつ|👶
-|Flessenspenen|Biberon emziği||👶
+Bottle teats|Flessenspenen|Biberon emziği||👶
 Baby oil|Babyolie|Bebek yağı|ベビーオイル|👶
 Baby lotion|Babylotion|Bebek losyonu|ベビーローション|👶
 Anti-dandruff shampoo|Antiroosshampoo|Kepek şampuanı|ふけ用シャンプー=ふけようしゃんぷー|🧴
@@ -1797,7 +1797,7 @@ Sheet masks|Gezichtsmasker|Yüz maskesi|フェイスパック|💄
 Body scrub|Bodyscrub|Vücut peelingi|ボディスクラブ|🧴
 Face wash|Gezichtsreiniger|Yüz temizleme jeli|洗顔料=せんがんりょう|🧴
 Face serum|Gezichtsserum|Yüz serumu|美容液=びようえき|🧴
-|Desinfecterende handgel||
+Disinfecting hand gel|Desinfecterende handgel||
 After sun|Aftersun|Güneş sonrası krem|アフターサンローション|🧴
 Self-tanner|Zelfbruiner|Bronzlaştırıcı|セルフタンニング|🧴
 Shaving gel|Scheergel|Tıraş jeli|シェービングジェル|🧴
@@ -1829,7 +1829,7 @@ Detergent for darks|Wasmiddel zwart|Siyahlar için deterjan||🧺
 Wool detergent|Wolwasmiddel|Yün deterjanı|おしゃれ着用洗剤=おしゃれぎようせんざい|🧺
 Washing machine cleaner|Wasmachinereiniger|Çamaşır makinesi temizleyici|洗濯槽クリーナー=せんたくそうくりーなー|🧺
 Dishwasher cleaner|Vaatwasserreiniger|Bulaşık makinesi temizleyici|食洗機クリーナー=しょくせんきくりーなー|🧴
-|Vaatwasmiddel|Bulaşık makinesi deterjanı||🧺
+Dishwasher detergent|Vaatwasmiddel|Bulaşık makinesi deterjanı||🧺
 Kitchen cleaner|Keukenreiniger|Mutfak temizleyici|キッチンクリーナー|🧴
 Oven cleaner|Ovenreiniger|Fırın temizleyici|オーブンクリーナー|🧴
 Cleaning spray|Schoonmaakspray|Temizlik spreyi||🧴
@@ -1837,17 +1837,17 @@ Cleaning spray|Schoonmaakspray|Temizlik spreyi||🧴
 Cleaning wipes|Hygiënische doekjes|Yüzey temizlik mendili|お掃除シート=おそうじしーと|🧴
 Toilet blocks|Toiletblokjes|Klozet bloğu|トイレ洗浄剤=といれせんじょうざい|🚽
 Scouring pads||Oluklu sünger||🧽
-Pedal bin bags|Sponsdoekjes|||🧽
+Sponge cloths|Sponsdoekjes|Sünger bez||🧽
 Mop refills|Dweildoekjes|Paspas yedeği|モップ替え=もっぷがえ|🧹
 |Afwasborstel|Bulaşık fırçası|食器用ブラシ=しょっきようぶらし|🧽
-|Vaatdoekjes|||🧽
+Dishcloths|Vaatdoekjes|Bulaşık bezi||🧽
 Disposable gloves|Wegwerphandschoenen|Tek kullanımlık eldiven|使い捨て手袋=つかいすててぶくろ|🧤
-Cake decorations|Pedaalemmerzakken|Banyo çöp poşeti||🗑
-|Containerzakken|||🗑
+Pedal bin bags|Pedaalemmerzakken|Banyo çöp poşeti||🗑
+Wheelie bin liners|Containerzakken|Büyük çöp poşeti||🗑
 Compost bags|Composteerbare zakken|Biyobozunur çöp poşeti||🗑
 Car air freshener|Autogeurtje|Oto kokusu|車用芳香剤=くるまようほうこうざい|🌸
 Reed diffuser|Geurstokjes|Çubuklu oda kokusu|リードディフューザー|🌸
-|Bakdecoratie|Pasta süsleme|
+Cake decorations|Bakdecoratie|Pasta süsleme|
 |IJsblokjeszakjes|Buz torbası|
 Disposable barbecue|Wegwerpbarbecue|Tek kullanımlık mangal||🔥
 Disposable plates|Wegwerpborden|Tek kullanımlık tabak||🍽
@@ -1857,7 +1857,7 @@ AAA batteries|AAA-batterijen|İnce pil|単4電池=たんよんでんち|🔋
 AA batteries|AA-batterijen|Kalem pil|単3電池=たんさんでんち|🔋
 Button batteries|Knoopcelbatterijen|Düğme pil|ボタン電池=ぼたんでんち|🔋
 Advent calendar|Adventskalender|Noel takvimi|アドベントカレンダー|🎄
-|Paaseitjes||
+Chocolate eggs|Paaseitjes|Çikolata yumurta|
 Dry cat food||Kuru kedi maması||🐱
 Dry dog food|Hondenbrokken|Kuru köpek maması||🐶
 Wet dog food|Natvoer hond|Yaş köpek maması||🐶
@@ -1870,7 +1870,7 @@ Wood shavings|Houtkorrels|Talaş||🐰
 Orchid|Orchidee|Orkide|蘭=らん|🪴
 Bouquet|Boeket|Çiçek buketi|花束=はなたば|💐
 Fresh herbs|Verse kruiden|Taze otlar|ハーブ|🌿
-|Potje basilicum|Saksıda fesleğen||🌿
+Potted basil|Potje basilicum|Saksıda fesleğen||🌿
 Baby cucumbers|Snackkomkommers|Badem salatalık||🥒
 Snack tomatoes||Atıştırmalık domates||🍅
 Snack peppers|Snoeppaprika|Tatlı mini biber||🫑

@@ -8,7 +8,7 @@ const nl: Record<MessageKey, string> = {
   home: 'Startpagina',
   hint: 'Veeg rechts als gekocht, links om te verwijderen.\nTik om te bewerken, houd vast om te verplaatsen.',
   emptyStrong: 'Je lijst is leeg.',
-  emptyHint: 'Tik op de + knop om je eerste item toe te voegen.',
+  emptyHint: 'Tik onderaan op “Item toevoegen” om je eerste item toe te voegen.',
   clear: 'Leeg de hele lijst',
   addItem: 'Item toevoegen',
   editItem: 'Item bewerken',

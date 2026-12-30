@@ -1305,91 +1305,176 @@ Orchid|Orchid|Orchidee|Orkide|蘭
 Flower bouquet|Bouquet|Boeket|Çiçek buketi|花束
 Herb||Verse kruiden,Potje basilicum|Taze otlar,Saksıda fesleğen|
 # Added with the suggestion list, December 2026
-Ground beef|||Kuark peyniri|
-Peanut butter|Semi-skimmed yogurt|||
-Vla|||Çilekler|
-Q10572454|Luncheon meat|||
-Yogurt|Cooked leg ham|||
-Q106612|Dutch smoked sausage|||
-Strawberry|Spiced honey cake||Baharatlı kek|
-Q6663|Breakfast bacon||Kahvaltılık bacon|
-Ham|Bolognese|||
-Gingerbread|Apple syrup||Elma pekmezi|
-Q618345|Porridge oats|||
-Q12200|Bami goreng|||
-Q251981|Nasi goreng|||
-Q52406|Bitterballen|||
-Bami goreng|Frikandel|||
-Noodle|||Balık parmak|
-Q70125|Cheese soufflés||Kaşarlı kroket|
-Bitterballen|Mixed salad||Karışık salata|
-Frikandel|Winter carrots||Kışlık havuç|
-French fries|Flat beans||Ayşe kadın fasulyesi|
-Q178547|Coffee pads||Kahve pedi|
-Q1474|||Kahve kapsülü|
-Q45989|Coffee milk||Kahve sütü|
-Cucumber|Chicken thigh fillet||Kemiksiz tavuk but|
-Single-serve coffee container|Currant buns||Kuş üzümlü çörek|
-Q1541241|Satay sauce||Satay sosu|
-Butter|Slavink|||
-Raisin bread|Bacon strips||Bacon dilimleri|
-Prawn cracker|Stroopwafels||Karamelli waffle|
-Sambal|Scouring sponges|||
-Q267877|Moist toilet tissue||Islak tuvalet mendili|
-Chocolate spread|Mature cheese||Olgun kaşar|
-Cat food|Fat-free yogurt||Yağsız yoğurt|
-Cat litter|Silverskin onions||Arpacık soğan turşusu|
-Meat analogue|Sugar-free chewing gum|||
-Cream cheese|Dutch egg cakes|||
-Chewing gum|Filled cookies||Dolgulu kurabiye|
-Q156037|Drinking yogurt|||
-Pilsner|Diet coke||Diyet kola|
-Adzuki bean|||Kereviz tuzu|
-Hōjicha|Mixed pork and beef mince||Dana domuz karışık kıyma|
-Genmaicha|Mixed mince|||
-Kashkaval|||Baharatlı kıyma|
-Ground meat|Soup meatballs||Çorbalık köfte|
-Ground meat|Cervelat|||
-Bacon|||Serrano jambonu|
-Metworst|Liver pâté||Ciğer ezmesi|
-Pork|Stewing meat|||
-Pulled pork|||Mezgit fileto|
-Angus beef|||Balık tava|
-Pollock|||Tütsülenmiş ringa|
-Eel as food|||Yengeç salatası|
-Surimi|Celery salad||Kereviz salatası|
-Potato|Potato slices||Dilim patates|
-Pommes dauphine|Peas and carrots||Bezelye havuç|
-Q7225623|||Karışık mantar|
-Jackfruit|||Çorbalık sebze|
-Cantaloupe|||Gala elma|
-Q494259|||Kırmızı meyveler|
-Applesauce|Soft brown sugar|||
-Honey|Pearl sugar|||
-Nutella|Half loaf||Yarım ekmek|
-Tahini|||Kavuzlu buğday ekmeği|
-Bread|Sugar bread||Şekerli ekmek|
-Spelt bread|||Beyaz sandviç ekmeği|
-Tiger bread|||Esmer sandviç ekmeği|
-Cracker (food)|Gingerbread loaf|||
-Speculaas|Syrup cookies|||
-Kano (pastry)|Dutch butter cake||Tereyağlı kek|
-Q12491|Flan|||
-Vlaai|Apple pie mix||Elmalı turta karışımı|
-Vla|Fruit quark||Meyveli kuark|
-Margarine|Squirty cream|||
-Q2674257|Wheat flour|||
-Flour|Almond paste||Badem ezmesi macunu|
-Alfredo sauce|Curry ketchup|||
-Q2148721|Salad cream|||
-Oat milk|Decaf coffee pads||Kafeinsiz kahve pedi|
-Almond milk|Filter coffee|||
-Dubbel|House red wine|||
-Bock|House white wine|||
-Veggie burger|Cheese schnitzels||Peynirli şnitzel|
-Cheese|Baby porridge||Bebek lapası|
-Sponge (tool)|Pedal bin bags|||
-Bin bag|Cake decorations|||
+Ground beef|Minced beef|||
+Chicken as food|Chicken fillet||Tavuk fileto|
+Vla|Dutch custard|||
+Q259642|||Kuark peyniri|
+Yogurt|Semi-skimmed yogurt|||
+Strawberry|||Çilekler|
+Boterhamworst|Luncheon meat|||
+Ham|Cooked leg ham|||
+Rookworst|Dutch smoked sausage|||
+Gingerbread|Spiced honey cake||Baharatlı kek|
+Q4839219|Breakfast bacon||Kahvaltılık bacon|
+Q1162965|Bolognese|||
+Apple butter|Apple syrup||Elma pekmezi|
+Oat|Porridge oats|||
+Bami goreng|Bami goreng|||
+Nasi goreng|Nasi goreng|||
+Bitterballen|Bitterballen|||
+Frikandel|Frikandel|||
+Q1420441|||Balık parmak|
+Kaassoufflé|Cheese soufflés||Kaşarlı kroket|
+Mesclun|Mixed salad||Karışık salata|
+Carrot|Winter carrots||Kışlık havuç|
+Runner bean|Flat beans||Ayşe kadın fasulyesi|
+Single-serve coffee container|Coffee pads||Kahve pedi|
+Single-serve coffee container|||Kahve kapsülü|
+Q13417087|Coffee milk||Kahve sütü|
+Chicken as food|Chicken thigh fillet||Kemiksiz tavuk but|
+Raisin bread|Currant buns||Kuş üzümlü çörek|
+Peanut sauce|Satay sauce||Satay sosu|
+Slavink|Slavink|||
+Q3217888|Bacon strips||Bacon dilimleri|
+Q267877|Stroopwafels||Karamelli waffle|
+Sponge (tool)|Scouring sponges|||
+Toilet paper|Moist toilet tissue||Islak tuvalet mendili|
+Gouda cheese|Mature cheese||Olgun kaşar|
+Yogurt|Fat-free yogurt||Yağsız yoğurt|
+Q2477614|Silverskin onions||Arpacık soğan turşusu|
+Chewing gum|Sugar-free chewing gum|||
+Eierkoek|Dutch egg cakes|||
+Gevulde koek|Filled cookies||Dolgulu kurabiye|
+Yogurt drink|Drinking yogurt|||
+Diet Coke|Diet coke||Diyet kola|
+Crème fraîche|||Krem fraiş|
+Q259642|||Kuark|
+Pork chop|||Domuz pirzola|
+Pinto bean|||Kahverengi fasulye|
+Oliebol|Dutch doughnuts|||
+Q283740|Mini pancakes||Mini pankek|
+Honeydew (melon)|||Ballı kavun|
+Celery salt|||Kereviz tuzu|
+Q22348764|Filet americain|||
+Quesadilla|||Kesadiya|
+Q865448|||Turna yemişi suyu|
+Jenever|Genever|||
+Ground meat|Mixed pork and beef mince||Dana domuz karışık kıyma|
+Ground meat|Mixed mince|||
+Ground meat|Seasoned mince||Baharatlı kıyma|
+Meatball|Small meatballs|||
+Meatball|Soup meatballs||Çorbalık köfte|
+Q673154|Cervelat|||
+Bacon|Smoked pork belly||Füme domuz döşü|
+Bacon|||Küp bacon|
+Q584324|||Serrano jambonu|
+Liverwurst|||Sürülebilir ciğer ezmesi|
+Liverwurst|Liver pâté||Ciğer ezmesi|
+Hot dog|Cocktail sausages|||
+Pork|Pork shoulder chops|||
+Beef|Braising steak|||
+Beef|Stewing meat|||
+Chicken as food|||Tavuk şerit|
+Satay|||Tavuk satay|
+Shawarma|||Tavuk döner|
+Pollock|Pollock fillet||Mezgit fileto|
+Fried fish|Fried fish||Balık tava|
+Kipper|||Tütsülenmiş ringa|
+Salmon|Salmon salad||Somon salatası|
+Surimi|Crab salad||Yengeç salatası|
+Curry|Chicken curry salad||Körili tavuk salatası|
+Celeriac|Celery salad||Kereviz salatası|
+Salad|Meal salad||Öğün salatası|
+Croquette|Beef croquettes||Etli kroket|
+Worstenbroodje|Sausage buns||Sosisli çörek|
+Cherry tomato|Vine tomatoes||Salkım domates|
+Potato|Waxy potatoes|||
+Potato|Floury potatoes|||
+Home fries|Potato slices||Dilim patates|
+Croquette|Potato croquettes|||
+Snow pea|Peas and carrots||Bezelye havuç|
+Mushroom|||Karışık mantar|
+Cauliflower|Cauliflower florets|||
+Broccoli|Broccoli florets|||
+Vegetable|Soup vegetables||Çorbalık sebze|
+Q2142465|||Çiğ sebze|
+Asparagus|White asparagus|||
+Q3936020|Corn kernels|||
+Marrowfat peas|Marrowfat peas|||
+Baked beans|Chili beans||Acılı fasulye|
+Cantaloupe|||Kantalup kavun|
+Q494259|||Gala elma|
+Redcurrant|Red fruit||Kırmızı meyveler|
+Applesauce|Apple compote||Elma kompostosu|
+Honey|Blossom honey|||
+Treacle|Sugar syrup||Şeker şurubu|
+Q11190742|Soft brown sugar|||
+Q914538|Pearl sugar||İri toz şeker|
+Sugar substitute|Sweetener tablets||Tablet tatlandırıcı|
+Hagelslag|Chocolate flakes||Çikolata parçacıkları|
+Bread|Whole loaf||Bütün ekmek|
+Bread|Half loaf||Yarım ekmek|
+Spelt bread|||Kavuzlu buğday ekmeği|
+Suikerbrood|Sugar bread||Şekerli ekmek|
+Bread roll|White rolls||Beyaz sandviç ekmeği|
+Bread roll|Brown rolls||Esmer sandviç ekmeği|
+Toast (food)|Mini toasts||Mini kızarmış ekmek|
+Q17052976|Gingerbread loaf|||
+Stroopwafel|Syrup cookies|||
+Boterkoek|Dutch butter cake||Tereyağlı kek|
+Vlaai|Flan|||
+Apple pie|Apple pie mix||Elmalı turta karışımı|
+Bavarian cream|Bavarian cream|||
+Q182940|Desserts||Tatlı|
+Custard|||Puding tozu|
+Quark (dairy product)|Low-fat quark|||
+Quark (dairy product)|Fruit quark||Meyveli kuark|
+Margarine|||Yağı azaltılmış margarin|
+Whipped cream|Squirty cream|||
+Cream|Light cooking cream||Light krema|
+Jasmine rice|Pandan rice||Pandan pirinci|
+Q2674257|White rice|||
+Rice|Quick-cooking rice||Çabuk pişen pirinç|
+Q2249305|Wheat flour|||
+Marzipan|Almond paste||Badem ezmesi macunu|
+Q2148721|Curry ketchup||Körili ketçap|
+Mayonnaise|Salad cream|||
+Shawarma|Shawarma sauce||Döner sosu|
+Bumbu (seasoning)|Spice paste||Baharat ezmesi|
+Seasoning|Nasi seasoning|||
+Speculaas|Speculaas spices|||
+Potato chip|Plain crisps|||
+Borrelnootjes|Coated peanuts||Soslu fıstık|
+Peanut|Peanuts in shell|||
+Chocolate bar|||Bitter tablet çikolata|
+Milk chocolate|Milk chocolate bar||Sütlü tablet çikolata|
+Juice|Multifruit juice|||
+Q2461726|Pear juice|||
+Orange juice|Fresh juice|||
+Soy milk|Soy drink||Soya içeceği|
+Oat milk|Oat drink||Yulaf içeceği|
+Almond milk|Almond drink||Badem içeceği|
+Coconut milk|Coconut drink||Hindistan cevizi içeceği|
+Decaffeination|Decaf coffee pads||Kafeinsiz kahve pedi|
+Coffee|Filter coffee|||
+Beer|Crate of beer|||
+Bock|Bock beer|||
+Red wine|House red wine|||
+White wine|House white wine|||
+Cheese|Cheese schnitzels||Peynirli şnitzel|
+Veggie burger|Vegetable burgers|||
+Infant formula|Toddler milk|||
+Porridge|Baby porridge||Bebek lapası|
+Baby bottle|Bottle teats|||
+Hand sanitizer|Disinfecting hand gel|||
+Dishwasher detergent|Dishwasher detergent|||
+Sponge (tool)|Sponge cloths||Sünger bez|
+Dishcloth|Dishcloths||Bulaşık bezi|
+Bin bag|Pedal bin bags|||
+Bin bag|Wheelie bin liners||Büyük çöp poşeti|
+Food coloring|Cake decorations|||
+Easter egg|Chocolate eggs||Çikolata yumurta|
+Herb|Potted basil|||
 Cucumber|Baby cucumbers|Snackkomkommers|Badem salatalık|
 Tomato|Snack tomatoes||Atıştırmalık domates|
 Bell pepper|Snack peppers|Snoeppaprika|Tatlı mini biber|
