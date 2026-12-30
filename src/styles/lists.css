@@ -13,6 +13,9 @@
   min-width: 0;
   overflow-x: auto;
   scrollbar-width: none;
+  /* Room for the shadow of the open list, which scrolling would otherwise cut off */
+  padding: 4px 4px 10px;
+  margin: -4px -4px -10px;
 }
 
 #tabs::-webkit-scrollbar {
@@ -57,6 +60,7 @@
 .tab[aria-current] {
   background: var(--green);
   color: var(--on);
+  box-shadow: 0 4px 10px #0b3d2a40;
 }
 
 .badge {

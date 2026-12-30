@@ -13,7 +13,7 @@
   --act: #14704f;
   --tint: #e0eee8;
   --red: #c0392f;
-  --shadow: 0 1px 2px #1018120d, 0 6px 16px #1018120f;
+  --shadow: 0 1px 2px #10181224, 0 4px 12px #1018121a;
 }
 
 @media (prefers-color-scheme: dark) {
