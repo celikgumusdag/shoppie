@@ -133,7 +133,9 @@ test('closes a dialog on a tap next to it, like Cancel', async ({ app }) => {
     ['#clear', '#ask'],
   ] as const) {
     await app.locator(open).click();
-    await app.locator(dialog).click({ position: { x: 20, y: 20 } });
+    // Around the card of the editor there is nothing to see, so a tap has to be on the card.
+    const card = dialog === '#editor' ? '#form' : dialog;
+    await app.locator(card).click({ position: { x: 20, y: 10 } });
     await expect(app.locator(dialog)).toBeVisible();
     await app.mouse.click(5, 5);
     await expect(app.locator(dialog)).toBeHidden();

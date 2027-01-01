@@ -56,13 +56,27 @@ test('names the open list when it is empty and when an item is added', async ({ 
   await addItem(app, 'soap');
   await app.locator('#add').click();
   await expect(label).toHaveText('Cleaning1');
+  const box = async (selector: string) => {
+    await app.locator('#editor').evaluate(async (element) => {
+      await Promise.all(element.getAnimations().map((animation) => animation.finished));
+    });
+    const found = await app.locator(selector).boundingBox();
+    if (!found) throw new Error(`${selector} is not visible`);
+    return found;
+  };
+  const [name, form] = [await box('#editorList'), await box('#form')];
+  // In the middle, and above the card instead of on it.
+  expect(name.x + name.width / 2).toBeCloseTo(form.x + form.width / 2, 0);
+  expect(name.y + name.height).toBeLessThan(form.y);
   const look = (selector: string) =>
     app.locator(selector).evaluate((element) => {
       const { backgroundColor, color, font, borderRadius, height } = getComputedStyle(element);
       return { backgroundColor, color, font, borderRadius, height };
     });
   expect(await look('#editorList')).toEqual(await look('.tab[aria-current]'));
-  await app.locator('#cancel').click();
+  // Next to the name is outside the card.
+  await app.mouse.click(form.x + 10, name.y + 10);
+  await expect(app.locator('#editor')).toBeHidden();
   await card(app, 'soap').click();
   await expect(app.locator('#editor')).toBeVisible();
   await expect(label).toBeHidden();

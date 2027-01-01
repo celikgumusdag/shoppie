@@ -58,9 +58,27 @@ dialog.floating {
   box-shadow: 0 2px 6px #0b3d2a1f, 0 24px 60px #0b3d2a52;
 }
 
-/* A bit higher, as the name of the list takes a line: Save stays clear of the keyboard */
-#editor {
+/*
+ * Two blocks: the name of the list, and the card below it. The dialog around them
+ * can't be seen. It starts a bit higher, so Save stays clear of the keyboard, and
+ * its padding leaves room for the shadow of the card.
+ */
+dialog#editor {
+  width: 100%;
+  max-width: 512px;
+  max-height: calc(var(--visible-height, 100dvh) - var(--top));
+  padding: 0 16px 16px;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
   --top: calc(env(safe-area-inset-top) + clamp(16px, 40svh - 234px, 88px));
+}
+
+#form {
+  padding: 18px;
+  border-radius: 28px;
+  background: var(--card);
+  box-shadow: 0 2px 6px #0b3d2a1f, 0 4px 12px #0b3d2a40;
 }
 
 dialog.floating[open] {

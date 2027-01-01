@@ -69,7 +69,7 @@
 /* Which list an item is added to: looks like the open list above the items */
 .pill {
   width: fit-content;
-  margin-bottom: 12px;
+  margin: 0 auto 12px;
   font: 700 0.95rem Manrope, system-ui, sans-serif;
 }
 

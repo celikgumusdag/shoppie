@@ -5,6 +5,8 @@ export function closeOnOutsideTap(dialog: HTMLDialogElement): void {
 
   // The dimmed part belongs to the dialog element, so look at where the finger is.
   const outside = (event: MouseEvent) => {
+    // Nothing of this dialog itself can be seen, only the blocks in it.
+    if (dialog.id === 'editor') return event.target === dialog;
     const box = dialog.getBoundingClientRect();
     return (
       event.target === dialog &&
