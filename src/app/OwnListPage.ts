@@ -11,6 +11,7 @@ import { LiveLists, liveListUrl, readLiveListId } from '../share/LiveLists';
 import type { ShareSheet } from '../share/ShareSheet';
 import { confirmDialog } from '../ui/confirmDialog';
 import { byId } from '../ui/dom';
+import { emptyText } from '../ui/emptyText';
 import type { ItemDraft, ItemEditor } from '../ui/ItemEditor';
 import { renderList } from '../ui/ListRenderer';
 import { renderTabs } from '../ui/ListTabs';
@@ -115,6 +116,7 @@ export class OwnListPage implements ListPage {
         remove: () => this.confirmDelete(item),
       }),
     });
+    byId('emptyTitle').textContent = emptyText(this.nameOf(list), this.messages.lang);
     byId('listActions').hidden = false;
     this.install.render();
     byId('offlineNote').hidden = !this.offline;
@@ -151,6 +153,12 @@ export class OwnListPage implements ListPage {
     const { items } = this.data;
     const onList = items.listUnboughtItems(this.current().id).map(({ name }) => name);
     return { own: items.names.all(), onList };
+  }
+
+  /** Shown while an item is added, which covers the tabs. */
+  openList(): { name: string; remaining: number } {
+    const list = this.current();
+    return { name: this.nameOf(list), remaining: list.remaining };
   }
 
   async save({ id, name, picture }: ItemDraft): Promise<void> {

@@ -23,6 +23,7 @@
 }
 
 .tab,
+.pill,
 #newList {
   display: flex;
   align-items: center;
@@ -40,7 +41,8 @@
   text-overflow: ellipsis;
 }
 
-.tab {
+.tab,
+.pill {
   max-width: min(220px, 100%);
   padding: 0 16px;
 }
@@ -57,10 +59,22 @@
   box-shadow: 0 6px 16px #0004;
 }
 
-.tab[aria-current] {
+.tab[aria-current],
+.pill {
   background: var(--green);
   color: var(--on);
   box-shadow: 0 4px 10px #0b3d2a40;
+}
+
+/* Which list an item is added to: looks like the open list above the items */
+.pill {
+  width: fit-content;
+  margin-bottom: 12px;
+  font: 700 0.95rem Manrope, system-ui, sans-serif;
+}
+
+.pill[hidden] {
+  display: none;
 }
 
 .badge {

@@ -58,6 +58,11 @@ dialog.floating {
   box-shadow: 0 2px 6px #0b3d2a1f, 0 24px 60px #0b3d2a52;
 }
 
+/* A bit higher, as the name of the list takes a line: Save stays clear of the keyboard */
+#editor {
+  --top: calc(env(safe-area-inset-top) + clamp(16px, 40svh - 234px, 88px));
+}
+
 dialog.floating[open] {
   animation: card-in 0.26s cubic-bezier(0.2, 0.9, 0.3, 1.15);
 }

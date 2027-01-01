@@ -2,6 +2,7 @@ import type { ShoppingItem } from '../domain/ShoppingItem';
 import type { ImageProcessor } from '../media/ImageProcessor';
 import type { PictureSuggestService } from '../media/PictureSuggestService';
 import { byId } from './dom';
+import { listLabel } from './ListTabs';
 import type { Messages } from './Messages';
 import { NameSuggestions } from './NameSuggestions';
 import { PictureSuggestions } from './PictureSuggestions';
@@ -22,6 +23,7 @@ export class ItemEditor {
   private readonly names: NameSuggestions;
   private readonly images: ImageProcessor;
   private readonly messages: Messages;
+  private readonly openList: () => { name: string; remaining: number } | null;
   private readonly save: (draft: ItemDraft) => Promise<void>;
   private readonly saved: () => void;
 
@@ -32,12 +34,15 @@ export class ItemEditor {
     language: () => string;
     /** Names to suggest: used before, and still to buy on the open list. */
     knownNames: () => { own: string[]; onList: string[] };
+    /** The list a new item goes to. */
+    openList: () => { name: string; remaining: number } | null;
     save: (draft: ItemDraft) => Promise<void>;
     /** Called once the dialog is closed, so the list can be redrawn. */
     saved: () => void;
   }) {
     this.images = options.images;
     this.messages = options.messages;
+    this.openList = options.openList;
     this.save = options.save;
     this.saved = options.saved;
     this.suggestions = new PictureSuggestions({
@@ -75,6 +80,7 @@ export class ItemEditor {
     const title = byId('title');
     title.textContent = this.messages.text(item ? 'editItem' : 'addItem');
     title.hidden = !item;
+    this.showList(item ? null : this.openList());
     byId<HTMLFormElement>('form').reset();
     this.nameInput.value = item ? item.name : '';
     clearHint(this.nameInput);
@@ -82,6 +88,12 @@ export class ItemEditor {
     this.setPicture(item ? item.picture : null);
     this.names.start();
     this.dialog.showModal();
+  }
+
+  private showList(list: { name: string; remaining: number } | null): void {
+    const label = byId('editorList');
+    label.hidden = !list;
+    label.replaceChildren(...(list ? listLabel(list.name, list.remaining) : []));
   }
 
   resetSuggestions(): void {

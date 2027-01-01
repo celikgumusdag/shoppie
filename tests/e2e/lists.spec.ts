@@ -46,6 +46,28 @@ test('keeps several lists apart, and renames and deletes them', async ({ app }) 
   await expect(card(app, 'bread')).toBeVisible();
 });
 
+test('names the open list when it is empty and when an item is added', async ({ app }) => {
+  const label = app.locator('#editorList');
+  await newList(app, 'Cleaning');
+  await expect(app.locator('#empty')).toContainText('Your Cleaning list is empty.');
+  await app.locator('#add').click();
+  await expect(label).toHaveText('Cleaning');
+  await app.locator('#cancel').click();
+  await addItem(app, 'soap');
+  await app.locator('#add').click();
+  await expect(label).toHaveText('Cleaning1');
+  const look = (selector: string) =>
+    app.locator(selector).evaluate((element) => {
+      const { backgroundColor, color, font, borderRadius, height } = getComputedStyle(element);
+      return { backgroundColor, color, font, borderRadius, height };
+    });
+  expect(await look('#editorList')).toEqual(await look('.tab[aria-current]'));
+  await app.locator('#cancel').click();
+  await card(app, 'soap').click();
+  await expect(app.locator('#editor')).toBeVisible();
+  await expect(label).toBeHidden();
+});
+
 test('explains what sharing means before the link goes out', async ({ phone }) => {
   const wife = await phone();
   await newList(wife, 'Cleaning');

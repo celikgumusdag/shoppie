@@ -8,6 +8,7 @@ const tr: Record<MessageKey, string> = {
   home: 'Ana sayfa',
   hint: 'Alındıysa sağa, silmek için sola kaydırın.\nDüzenlemek için dokunun, taşımak için basılı tutun.',
   emptyStrong: 'Listeniz boş.',
+  emptyNamed: '{name} listeniz boş.',
   emptyHint: 'İlk ürününüzü eklemek için alttaki “Ürün ekle” düğmesine dokunun.',
   clear: 'Listenin tamamını boşalt',
   addItem: 'Ürün ekle',

@@ -2,6 +2,13 @@ import type { ShoppingList } from '../domain/ShoppingList';
 import { createElement } from './createElement';
 import { byId } from './dom';
 
+/** The name of a list, with how much there is left to buy: in its tab, and where items are added. */
+export function listLabel(name: string, remaining: number): HTMLElement[] {
+  const label = [createElement('span', 'tab-name', name)];
+  if (remaining) label.push(createElement('span', 'badge', String(remaining)));
+  return label;
+}
+
 /** The row with all lists under the header, one tap away from each other. */
 export function renderTabs(
   lists: ShoppingList[],
@@ -15,13 +22,12 @@ export function renderTabs(
   const tabs = lists.map((list) => {
     const tab = createElement('button', 'tab');
     tab.type = 'button';
-    tab.append(createElement('span', 'tab-name', options.name(list)));
+    tab.append(...listLabel(options.name(list), list.remaining));
     tab.dataset.id = String(list.id);
     if (list.id === selectedId) {
       tab.setAttribute('aria-current', 'true');
       current = tab;
     }
-    if (list.remaining) tab.append(createElement('span', 'badge', String(list.remaining)));
     tab.onclick = () => options.select(list.id);
     return tab;
   });

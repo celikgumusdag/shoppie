@@ -8,6 +8,7 @@ const ja: Record<MessageKey, string> = {
   home: 'ホーム',
   hint: '買ったら右へ、削除は左へスワイプ。\nタップで編集、長押しで並べ替え。',
   emptyStrong: 'リストは空です。',
+  emptyNamed: '「{name}」は空です。',
   emptyHint: '下の「商品を追加」ボタンから最初の商品を追加しましょう。',
   clear: 'リストをすべて空にする',
   addItem: '商品を追加',

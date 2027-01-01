@@ -30,6 +30,7 @@ export class App {
     messages: this.messages,
     language: this.language,
     knownNames: () => this.ownList?.knownNames() ?? { own: [], onList: [] },
+    openList: () => this.ownList?.openList() ?? null,
     save: async (draft) => this.ownList?.save(draft),
     saved: () => this.ownList?.render(),
   });
