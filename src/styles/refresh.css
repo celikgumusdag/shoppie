@@ -18,7 +18,7 @@ body {
   background: var(--card);
   color: var(--act);
   box-shadow: var(--shadow);
-  translate: 0 var(--pull, 0);
+  translate: var(--pull, none);
   opacity: 0;
   pointer-events: none;
   transition:
@@ -26,11 +26,23 @@ body {
     opacity 0.25s;
 }
 
+/* The page makes room for the indicator; the Add button stays at the bottom */
+header,
+main {
+  translate: var(--pull, none);
+  transition: translate 0.25s;
+}
+
+.pulling header,
+.pulling main {
+  transition: none;
+}
+
 #refresh svg {
   rotate: var(--turn, 0deg);
 }
 
-#refresh.pulling {
+.pulling #refresh {
   opacity: 1;
   transition: none;
 }

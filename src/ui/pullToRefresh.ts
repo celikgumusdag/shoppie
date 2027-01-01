@@ -1,3 +1,5 @@
+const page = document.documentElement;
+
 /** How far the indicator has to come down before letting go refreshes. */
 const TRIGGER_PX = 70;
 /** It never comes down further than this. */
@@ -8,7 +10,7 @@ const RESISTANCE = 0.5;
 const SPIN_MS = 500;
 
 /**
- * Pulling the page down from the top reloads it. A home screen app on an iPhone has
+ * Pulling the page down from the top moves it down with the indicator, and reloads it. A home screen app on an iPhone has
  * no such thing of its own, and the browser's is turned off in the stylesheet.
  */
 export function pullToRefresh(indicator: HTMLElement, refresh: () => void): void {
@@ -20,14 +22,16 @@ export function pullToRefresh(indicator: HTMLElement, refresh: () => void): void
 
   const show = (px: number) => {
     distance = px;
-    indicator.style.setProperty('--pull', `${px}px`);
+    // Without a pull the header and the items aren't moved at all, not even by 0.
+    if (px) page.style.setProperty('--pull', `0 ${px}px`);
+    else page.style.removeProperty('--pull');
     indicator.style.setProperty('--turn', `${(px / TRIGGER_PX) * 300}deg`);
     indicator.classList.toggle('ready', px >= TRIGGER_PX);
   };
 
   const stop = () => {
     tracking = false;
-    indicator.classList.remove('pulling');
+    page.classList.remove('pulling');
     show(0);
   };
 
@@ -56,7 +60,7 @@ export function pullToRefresh(indicator: HTMLElement, refresh: () => void): void
       const other = document.querySelector('.lift, .card.drag') || scrollY > 0;
       if (other || (!distance && Math.abs(x) > Math.abs(y))) return stop();
       if (y <= 0) return show(0);
-      indicator.classList.add('pulling');
+      page.classList.add('pulling');
       show(Math.min(y * RESISTANCE, MOST_PX));
       if (event.cancelable) event.preventDefault();
     },
@@ -66,7 +70,7 @@ export function pullToRefresh(indicator: HTMLElement, refresh: () => void): void
     if (!tracking || distance < TRIGGER_PX) return stop();
     tracking = false;
     refreshing = true;
-    indicator.classList.remove('pulling');
+    page.classList.remove('pulling');
     show(TRIGGER_PX);
     indicator.classList.add('spinning');
     setTimeout(refresh, SPIN_MS);
